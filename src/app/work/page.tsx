@@ -17,8 +17,6 @@ export async function generateMetadata() {
 
 export default function Work() {
   const projects = getProjects();
-  const tools = projects.filter((p) => p.metadata.status !== "Homelab");
-  const homelab = projects.filter((p) => p.metadata.status === "Homelab");
   return (
     <div className="cy-page">
       <Schema
@@ -37,31 +35,13 @@ export default function Work() {
       <section id="projects" style={{ paddingTop: "1.5rem" }}>
         <SectionHeading as="h1" size="xl" kicker={work.kicker} title={work.heading} intro={work.intro} />
         <Stagger className="cy-grid">
-          {tools.map((p, i) => (
+          {projects.map((p, i) => (
             <StaggerItem key={p.slug}>
               <ProjectCard slug={p.slug} metadata={p.metadata} priority={i < 2} />
             </StaggerItem>
           ))}
         </Stagger>
       </section>
-
-      {homelab.length > 0 && (
-        <section id="homelab">
-          <SectionHeading
-            kicker="Homelab"
-            title="Infrastructure projects"
-            size="m"
-            intro="Personal infrastructure I run off the clock."
-          />
-          <Stagger className="cy-grid">
-            {homelab.map((p) => (
-              <StaggerItem key={p.slug}>
-                <ProjectCard slug={p.slug} metadata={p.metadata} />
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </section>
-      )}
 
       <ContactCTA />
     </div>

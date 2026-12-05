@@ -13,9 +13,9 @@ import {
 } from "@/types";
 import { home, person, social } from "./content";
 
-// IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-// TODO: set to the final domain (e.g. your custom domain or https://<project>.pages.dev)
-const baseURL: string = "https://joshua-marcum-portfolio.pages.dev";
+// Used for SEO in meta tags, schema, sitemap and robots.
+// Change this one constant when a custom domain is added.
+const baseURL: string = "https://jmarcum-com-portfolio.pages.dev";
 
 const routes: RoutesConfig = {
   "/": true,

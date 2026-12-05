@@ -12,7 +12,7 @@ Personal portfolio for **Joshua Marcum, Senior Security Engineer**. It combines:
 
 > **Licence / attribution:** Magic Portfolio is © Once UI / Lorant One and licensed
 > **CC BY-NC 4.0** (see `LICENSE`). Attribution with a licence link and a "modified" note is
-> kept in the footer and here. **Changes were made** (see below). Once UI's component
+> kept in the footer and here. **Changes were made** (see below). This site is showcase-only and non-commercial: it presents work Joshua built, and is not used to sell those tools. Once UI's component
 > library (`@once-ui-system/core`) and `motion` are MIT-licensed.
 
 ## Quick start
@@ -42,8 +42,7 @@ Requires Node.js 20.9+ (22 recommended; pinned in `.node-version`).
 | Screenshots of projects (already redacted) | `public/images/projects/<slug>/` |
 | Security headers / caching, redirects | `public/_headers`, `public/_redirects` |
 
-Only **EDLforge** carries a "Coming soon" badge (`status` in its MDX). Homelab projects use
-`status: "Homelab"` and are listed in their own section on `/work`.
+Only **EDLforge** carries a "Coming soon" badge (`status` in its MDX).
 
 Anything rendered in **tan italic "TODO: …"** still needs real content.
 
@@ -85,8 +84,11 @@ npx wrangler login                 # once
 npx wrangler pages deploy out      # project name comes from wrangler.toml
 ```
 
-`wrangler.toml` sets `name = "joshua-marcum-portfolio"` and
-`pages_build_output_dir = "out"`. No Functions, bindings or environment variables are needed.
+`wrangler.toml` sets `name = "jmarcum-com-portfolio"` and
+`pages_build_output_dir = "out"`. The site's `baseURL` in `src/resources/once-ui.config.ts`
+is currently `https://jmarcum-com-portfolio.pages.dev` (Pages names can't contain dots, so
+the project is `jmarcum-com-portfolio` rather than `jmarcum.com-portfolio`). Change that
+one constant when a custom domain is added. No Functions, bindings or environment variables are needed.
 
 ## What changed vs. upstream (static / Cloudflare compatibility)
 
@@ -117,7 +119,7 @@ npx wrangler pages deploy out      # project name comes from wrangler.toml
 - **Fonts:** Outfit (headings/body/labels), Bebas Neue display lines (`.font-display`),
   Geist Mono for code.
 - **Pages rebuilt in the cyber look on the Magic structure:** Home (hero with greyscale
-  headshot, stats, featured tools, contact), Projects (card grid + homelab section), project
+  headshot, stats, featured tools, contact), Projects (card grid of the five tools), project
   pages (gallery + lightbox, MDX body, "Built with", more tools), About (sticky portrait and
   contents rail, intro, career-history timeline, education, skills), 404.
 - **Fixed top bar:** JM monogram, uppercase links with a sliding active pill, "Let's talk".

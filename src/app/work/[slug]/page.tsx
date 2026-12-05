@@ -60,7 +60,7 @@ export default async function Project({
 
   const { metadata } = post;
   const related = getProjects()
-    .filter((p) => p.slug !== post.slug && p.metadata.status !== "Homelab")
+    .filter((p) => p.slug !== post.slug)
     .slice(0, 2);
 
   return (

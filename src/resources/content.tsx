@@ -54,7 +54,6 @@ const social: Social = [
     essential: true,
   },
   {
-    // TODO: confirm this is the GitHub profile you want public
     name: "GitHub",
     icon: "github",
     link: "https://github.com/securityengineerd",

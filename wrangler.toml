@@ -1,6 +1,6 @@
 # Cloudflare Pages configuration (static site — no Functions / Workers runtime needed).
 # Deploy:  npm run build && npx wrangler pages deploy out
 # Local:   npx wrangler pages dev out
-name = "joshua-marcum-portfolio"
+name = "jmarcum-com-portfolio"
 pages_build_output_dir = "out"
 compatibility_date = "2026-11-01"
