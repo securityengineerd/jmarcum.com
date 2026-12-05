@@ -7,3 +7,4 @@ export { Stats } from "./Stats";
 export { SectionHeading } from "./SectionHeading";
 export { ContactCTA } from "./ContactCTA";
 export { Timeline } from "./Timeline";
+export { ProjectModules } from "./ProjectModules";

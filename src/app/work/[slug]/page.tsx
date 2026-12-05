@@ -10,6 +10,7 @@ import {
   HeroItem,
   HeroSequence,
   ProjectCard,
+  ProjectModules,
   ProjectShots,
   ProjectVisual,
   Reveal,
@@ -110,7 +111,7 @@ export default async function Project({
           )}
         </Reveal>
 
-        <div className="cy-project-body">
+        <div className={`cy-project-body${metadata.stack.length === 0 ? " is-solo" : ""}`}>
           <Reveal className="cy-article">
             <CustomMDX source={post.content} />
           </Reveal>
@@ -128,6 +129,8 @@ export default async function Project({
             </Reveal>
           )}
         </div>
+
+        {metadata.modules.length > 0 && <ProjectModules modules={metadata.modules} />}
       </article>
 
       {related.length > 0 && (

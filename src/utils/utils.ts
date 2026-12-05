@@ -11,6 +11,19 @@ type Team = {
 
 export type Shot = { webp: string; jpg: string; alt: string };
 
+export type ProjectModule = {
+  id: string;
+  title: string;
+  /** Shown once, e.g. "formerly EDLforge". */
+  formerly?: string;
+  /** Badge for this module only, e.g. "Coming soon". */
+  status?: string;
+  description?: string;
+  features: string[];
+  shots: Shot[];
+};
+
+
 export type Metadata = {
   title: string;
   /** Sort position on the site (1 = first). */
@@ -25,6 +38,10 @@ export type Metadata = {
   stack: string[];
   /** Redacted screenshots (webp + jpg fallback). */
   shots: Shot[];
+  /** Short card note, e.g. "Includes EDLforge and PK-Fidelity". */
+  includes?: string;
+  /** Named modules on a combined project page (each may have its own gallery). */
+  modules: ProjectModule[];
   subtitle?: string;
   publishedAt: string;
   summary: string;
@@ -61,6 +78,8 @@ function readMDXFile(filePath: string) {
     features: data.features || [],
     stack: data.stack || [],
     shots: data.shots || [],
+    includes: data.includes || undefined,
+    modules: data.modules || [],
     subtitle: data.subtitle || "",
     publishedAt: data.publishedAt,
     summary: data.summary || "",

@@ -44,6 +44,7 @@ export function ProjectCard({
           {metadata.status && <span className="cy-status">{metadata.status}</span>}
         </div>
         {showSubtitle && <p className="cy-card-tagline">{metadata.subtitle}</p>}
+        {metadata.includes && <p className="cy-card-includes">{metadata.includes}</p>}
         {!compact && metadata.summary && <p className="cy-card-summary">{metadata.summary}</p>}
         {!compact && metadata.features.length > 0 && (
           <ul className="cy-bullets">

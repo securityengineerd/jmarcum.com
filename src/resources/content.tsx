@@ -83,8 +83,11 @@ const home: Home = {
    * Stats (same figures and reasoning as the cyber portfolio):
    *   • 10+ years in security — LinkedIn About ("10+ years in security
    *     engineering and architecture").
-   *   • 4 security tools built — Master Forge, EDLforge, PKIforge, OPCON
+   *   • 4 security tools built — Master Forge (including its EDL and PKI
+   *     modules, formerly standalone as EDLforge and PKIforge) and OPCON
    *     (SnapPass Pro is a modified upstream project and not counted).
+   *     The figure is unchanged: the tools were merged for presentation, not
+   *     dropped.
    *   • 6 employers — civilian only (Army not counted): Isagenix, Blue Cross
    *     Blue Shield, Lumen, Apex Systems / Wells Fargo, University of Phoenix,
    *     Brinkster Communications.
@@ -98,8 +101,8 @@ const home: Home = {
   ],
   featured: {
     display: true,
-    title: <>EDLforge · Coming soon</>,
-    href: "/work/edlforge",
+    title: <>Master Forge · includes EDLforge and PK-Fidelity</>,
+    href: "/work/masterforge",
   },
   subline: (
     <>
@@ -145,7 +148,7 @@ const about: About = {
         <p>
           I like problems where security and engineering meet: hardening Linux fleets, wiring
           identity (Okta, Microsoft Entra ID) into the tools people use every day, automating
-          certificate and blocklist lifecycles, and building platforms like EDLforge and OPCON when
+          certificate and blocklist lifecycles, and building platforms like Master Forge and OPCON when
           the off-the-shelf option doesn't fit.
         </p>
         <p>
@@ -417,7 +420,7 @@ const about: About = {
       },
       {
         title: "Development",
-        description: <>The stacks behind EDLforge, OPCON and internal tooling.</>,
+        description: <>The stacks behind Master Forge, OPCON and internal tooling.</>,
         tags: [
           { name: "TypeScript", icon: "typescript" },
           { name: "React", icon: "react" },

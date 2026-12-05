@@ -61,15 +61,14 @@ for (const vp of viewports) {
     await page.screenshot({ path: file, fullPage: true });
     written.push(file);
   }
-  // EDLforge lightbox (animated open), viewport-sized.
-  await page.goto(base + "/work/edlforge/", { waitUntil: "networkidle" });
-  await page.evaluate(() => window.scrollTo(0, 1200));
+  // Master Forge EDL-module lightbox (animated open), viewport-sized.
+  await page.goto(base + "/work/masterforge/", { waitUntil: "networkidle" });
+  const edl = page.locator("#edl-management .cy-shots-main");
+  await edl.scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await page.waitForTimeout(500);
-  await page.click(".cy-shots-main");
+  await edl.click();
   await page.waitForTimeout(1500);
-  const lb = path.join(outDir, `edlforge-lightbox-${vp.w}.png`);
+  const lb = path.join(outDir, `masterforge-lightbox-${vp.w}.png`);
   await page.screenshot({ path: lb });
   written.push(lb);
   await ctx.close();
