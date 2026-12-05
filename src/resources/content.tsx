@@ -1,0 +1,376 @@
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  SITE CONTENT — Joshua Marcum
+ *
+ *  Ported from the earlier custom site (src/content/profile.ts), which was built
+ *  from the public LinkedIn profile linkedin.com/in/securityengineerd and
+ *  Joshua's own product descriptions.
+ *
+ *  Anything wrapped in <Todo> renders in amber on the page — fill it in (or
+ *  delete it) before publishing. Search this file for "TODO".
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
+import { Line, Row, Text } from "@once-ui-system/core";
+
+/** Visible placeholder for content that still needs Joshua's input. */
+const Todo = ({ children }: { children: React.ReactNode }) => (
+  <span className="todo">TODO: {children}</span>
+);
+
+const person: Person = {
+  firstName: "Joshua",
+  lastName: "Marcum",
+  name: "Joshua Marcum",
+  role: "Senior Security Engineer",
+  avatar: "/images/avatar.png", // generated initials placeholder — swap for a headshot if you like
+  email: "", // TODO: add a contact email (an Email button appears once this is set)
+  location: "America/Phoenix", // IANA time zone, used for the clock in the header
+  locationLabel: "Mesa, Arizona",
+  languages: [], // TODO (optional): e.g. ["English"]
+  locale: "en",
+};
+
+const newsletter: Newsletter = {
+  // Disabled: there is no newsletter. (The form posts to Aveiro, which would
+  // still work on a static host if you ever want it.)
+  display: false,
+  title: <>Subscribe to {person.firstName}'s Newsletter</>,
+  description: <>Notes on security engineering and the tools I build</>,
+};
+
+const social: Social = [
+  // Links are automatically displayed. Icons live in src/resources/icons.ts.
+  // essential: true = also shown on the About page.
+  {
+    name: "LinkedIn",
+    icon: "linkedin",
+    link: "https://linkedin.com/in/securityengineerd",
+    essential: true,
+  },
+  {
+    // TODO: confirm this is the GitHub profile you want public
+    name: "GitHub",
+    icon: "github",
+    link: "https://github.com/securityengineerd",
+    essential: true,
+  },
+  // Email is only listed once person.email is filled in.
+  ...(person.email
+    ? [
+        {
+          name: "Email",
+          icon: "email" as const,
+          link: `mailto:${person.email}`,
+          essential: true,
+        },
+      ]
+    : []),
+];
+
+const home: Home = {
+  path: "/",
+  image: "/images/og/home.png",
+  label: "Home",
+  title: `${person.name} — ${person.role}`,
+  description:
+    "Security engineer with 10+ years in security engineering and architecture. Tools, projects and work history.",
+  headline: <>Security architecture, detection &amp; response, and the tools that run them</>,
+  featured: {
+    display: true,
+    title: (
+      <Row gap="12" vertical="center">
+        <strong className="ml-4">OPCON</strong>{" "}
+        <Line background="brand-alpha-strong" vert height="20" />
+        <Text marginRight="4" onBackground="brand-medium">
+          Coming soon
+        </Text>
+      </Row>
+    ),
+    href: "/work/opcon",
+  },
+  subline: (
+    <>
+      I'm {person.firstName}, a {person.role.toLowerCase()} in the Phoenix metro. I design
+      defensible infrastructure, build the tooling that keeps it running, and turn noisy telemetry
+      into response workflows teams actually use. Open to security architecture and senior security
+      engineering roles.
+    </>
+  ),
+};
+
+const about: About = {
+  path: "/about",
+  label: "About",
+  title: `About – ${person.name}`,
+  description: `Meet ${person.name}, ${person.role} based in Mesa, Arizona`,
+  tableOfContent: {
+    display: true,
+    subItems: false,
+  },
+  avatar: {
+    display: true,
+  },
+  calendar: {
+    display: false, // TODO (optional): set a booking link (e.g. cal.com) and turn this on
+    link: "",
+  },
+  intro: {
+    display: true,
+    title: "Introduction",
+    description: (
+      <>
+        <p>
+          Security engineer with 10+ years in security engineering and architecture (13+ years of
+          total experience). I design defensible infrastructure, build the tooling that keeps it
+          running, and turn noisy telemetry into response workflows teams actually use.
+        </p>
+        <p>
+          I've spent more than a decade on the defensive side of enterprise security — from Wells
+          Fargo infrastructure projects and multi-cloud incident response at Lumen, to modernizing
+          cyber-defense platforms at Blue Cross Blue Shield and senior security engineering at
+          Isagenix.
+        </p>
+        <p>
+          I like problems where security and engineering meet: hardening Linux fleets, wiring
+          identity (Okta, Microsoft Entra ID) into the tools people use every day, automating
+          certificate and blocklist lifecycles, and building platforms like EDLforge and OPCON when
+          the off-the-shelf option doesn't fit.
+        </p>
+        <p>
+          Off the clock I run Arch and NixOS on ZFS with Secure Boot, and a self-hosted Traefik /
+          Prometheus / Grafana stack — the same habits of reproducibility and observability I bring
+          to production.
+        </p>
+        <p>
+          <Todo>add a sentence about what you're looking for next (team size, remote/hybrid, domains).</Todo>
+        </p>
+      </>
+    ),
+  },
+  work: {
+    display: true,
+    title: "Work Experience",
+    experiences: [
+      {
+        company: "Isagenix",
+        timeframe: "Oct 2025 – Present",
+        role: "Senior Security Engineer · Gilbert, AZ",
+        achievements: [
+          <Todo key="1">one-line summary of your scope at Isagenix.</Todo>,
+          <Todo key="2">highlight #1 (the LinkedIn description for this role wasn't publicly visible).</Todo>,
+          <Todo key="3">highlight #2</Todo>,
+          <Todo key="4">highlight #3</Todo>,
+        ],
+        images: [],
+      },
+      {
+        company: "Blue Cross Blue Shield",
+        timeframe: "Mar 2024 – Mar 2025",
+        role: "Security Operations Engineer · United States",
+        achievements: [
+          <>
+            Led modernization of cyber-defense infrastructure, upgrading legacy systems off
+            unsupported RHEL releases to improve security and compliance.
+          </>,
+          <>
+            Maintained and upgraded critical defense platforms — RSA NetWitness, Imperva
+            SecureSphere, Cofense Triage, Proofpoint and Splunk.
+          </>,
+          <>
+            Migrated cyber-defense certificates to AppViewX, automating renewals and reducing outage
+            risk from expired certificates.
+          </>,
+          <>
+            Ran a gap analysis on the Imperva SecureSphere deployment and led remediation to restore
+            full monitoring of critical database assets.
+          </>,
+          <>
+            Containerized a Flask / Redis / Nginx credential-sharing app with Docker Compose,
+            redesigned its UI, and authored AWS CloudFormation templates for EC2 deployment.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "Lumen Technologies",
+        timeframe: "Dec 2019 – Nov 2023",
+        role: "Security Engineer II · Tempe, AZ",
+        achievements: [
+          <>
+            Investigated security alerts across Office 365, Azure and AWS for three distinct business
+            entities and led remediation.
+          </>,
+          <>
+            Operated Cortex XSOAR, CrowdStrike, FireEye, Wiz, Axonius, ExtraHop, GuardDuty and
+            Microsoft Defender across hybrid cloud.
+          </>,
+          <>
+            Performed forensic log analysis on compromised Linux assets to reconstruct attack
+            timelines, initial access and impact.
+          </>,
+          <>Managed the vulnerability lifecycle with RiskSense, Qualys and Nessus.</>,
+          <>
+            Built custom automation and scripting tools for the team, cutting manual workload and
+            improving accuracy.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "Apex Systems — client: Wells Fargo",
+        timeframe: "Mar 2019 – Aug 2019",
+        role: "Information Security Engineer · Chandler, AZ",
+        achievements: [
+          <>
+            Led deployment of SiteMinder, Apache, Tomcat, MongoDB and MongoDB BI Connector across
+            dev, staging and production.
+          </>,
+          <>Implemented Tripwire file-integrity monitoring on critical project assets to enforce compliance.</>,
+          <>Helped stand up CI/CD automation with UrbanCode Deploy and Jenkins.</>,
+          <>
+            Advised on infrastructure design and authored implementation documentation for
+            repeatable deployments.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "Earlier roles",
+        timeframe: "Before 2019",
+        role: "",
+        achievements: [
+          <Todo key="pre">
+            LinkedIn lists ~13 years of total experience, but roles before 2019 weren't retrievable.
+            Add earlier positions here in the same shape.
+          </Todo>,
+        ],
+        images: [],
+      },
+    ],
+  },
+  studies: {
+    display: true,
+    title: "Education & Certifications",
+    institutions: [
+      {
+        name: "Certifications",
+        description: (
+          <Todo>add certifications and education (none were retrievable from LinkedIn), or set studies.display to false.</Todo>
+        ),
+      },
+    ],
+  },
+  technical: {
+    display: true,
+    title: "Technical skills",
+    skills: [
+      {
+        title: "Security operations",
+        description: (
+          <>SIEM, vulnerability management, incident response and certificate lifecycle work.</>
+        ),
+        tags: [
+          { name: "Splunk", icon: "splunk" },
+          { name: "Firewall EDLs", icon: "network" },
+          { name: "Qualys", icon: "qualys" },
+          { name: "Incident response", icon: "pulse" },
+          { name: "Vulnerability mgmt", icon: "clipboard" },
+          { name: "PKI / certificates", icon: "certificate" },
+        ],
+        images: [],
+      },
+      {
+        title: "Identity & access",
+        description: <>Single sign-on, MFA and boot-chain integrity.</>,
+        tags: [
+          { name: "Okta", icon: "okta" },
+          { name: "Microsoft Entra ID", icon: "microsoft" },
+          { name: "TOTP / MFA", icon: "key" },
+          { name: "Secure Boot", icon: "lock" },
+        ],
+        images: [],
+      },
+      {
+        title: "Linux & infrastructure",
+        description: <>Hardened, reproducible Linux builds and automation.</>,
+        tags: [
+          { name: "Linux", icon: "linux" },
+          { name: "Arch Linux", icon: "arch" },
+          { name: "NixOS", icon: "nixos" },
+          { name: "RHEL", icon: "redhat" },
+          { name: "OpenZFS", icon: "zfs" },
+          { name: "Bash", icon: "bash" },
+          { name: "Ansible", icon: "ansible" },
+        ],
+        images: [],
+      },
+      {
+        title: "Cloud & containers",
+        description: <>Hybrid-cloud operations, containers and edge/reverse proxies.</>,
+        tags: [
+          { name: "Docker / Compose", icon: "docker" },
+          { name: "AWS", icon: "aws" },
+          { name: "Azure", icon: "azure" },
+          { name: "Cloudflare", icon: "cloudflare" },
+          { name: "Traefik", icon: "traefik" },
+          { name: "Nginx", icon: "nginx" },
+        ],
+        images: [],
+      },
+      {
+        title: "Observability",
+        description: <>Metrics, dashboards and alerting.</>,
+        tags: [
+          { name: "Prometheus", icon: "prometheus" },
+          { name: "Grafana", icon: "grafana" },
+          { name: "Zabbix", icon: "zabbix" },
+        ],
+        images: [],
+      },
+      {
+        title: "Development",
+        description: <>The stacks behind EDLforge, OPCON and internal tooling.</>,
+        tags: [
+          { name: "TypeScript", icon: "typescript" },
+          { name: "React", icon: "react" },
+          { name: "Next.js", icon: "nextjs" },
+          { name: "Java / JavaFX", icon: "java" },
+          { name: "Python / Flask", icon: "python" },
+          { name: "PostgreSQL", icon: "postgres" },
+          { name: "Redis", icon: "redis" },
+          { name: "Git", icon: "git" },
+        ],
+        images: [],
+      },
+    ],
+  },
+};
+
+// Blog is disabled (route set to false in once-ui.config.ts and the pages were
+// removed). Kept so the shared types/config still compile.
+const blog: Blog = {
+  path: "/blog",
+  label: "Blog",
+  title: "Writing",
+  description: `Writing by ${person.name}`,
+};
+
+const work: Work = {
+  path: "/work",
+  label: "Work",
+  title: `Tools & projects – ${person.name}`,
+  description: `Security tools, upcoming SaaS products and infrastructure projects by ${person.name}`,
+  // Add a project by creating a new .mdx file in src/app/work/projects.
+};
+
+// Gallery is disabled (route set to false and the page removed).
+const gallery: Gallery = {
+  path: "/gallery",
+  label: "Gallery",
+  title: `Gallery – ${person.name}`,
+  description: `Images by ${person.name}`,
+  images: [],
+};
+
+export { person, social, newsletter, home, about, blog, work, gallery };

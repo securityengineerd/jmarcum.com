@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects — https://developers.cloudflare.com/pages/configuration/redirects/
+# Handy short links
+/linkedin   https://linkedin.com/in/securityengineerd   302
+/github     https://github.com/securityengineerd        302
+# Blog and gallery from the original template are disabled; send old links home.
+/blog       /   302
+/gallery    /   302
+/blog/*     /   302
+/gallery/*  /   302

@@ -1,0 +1,65 @@
+@use "./breakpoints.scss" as breakpoints;
+
+// Fixed top bar. Height is mirrored by .header-spacer in custom.css.
+.bar {
+    padding-top: env(safe-area-inset-top, 0px);
+    background: color-mix(in srgb, var(--page-background) 72%, transparent);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    border-bottom: 1px solid var(--neutral-alpha-weak);
+    transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.scrolled {
+    background: color-mix(in srgb, var(--page-background) 90%, transparent);
+    border-bottom-color: var(--brand-alpha-medium);
+    box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    text-decoration: none;
+    min-width: 0;
+    flex: 1 1 0;
+}
+
+.monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--brand-alpha-strong);
+    color: var(--brand-on-background-medium);
+    background: var(--brand-alpha-weak);
+    font-family: var(--font-code);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.brandName {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.meta {
+    flex: 1 1 0;
+    white-space: nowrap;
+}
+
+.time {
+    font-family: var(--font-code);
+    color: var(--brand-on-background-weak);
+}
+
+@media (max-width: breakpoints.$s) {
+    .brandName {
+        display: none;
+    }
+}
