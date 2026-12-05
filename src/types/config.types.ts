@@ -46,7 +46,7 @@ export type FontsConfig = {
  */
 export type StyleConfig = {
   theme: Theme;
-  neutral: NeutralColor;
+  neutral: NeutralColor | "custom";
   brand: Schemes | "custom";
   accent: Schemes;
   solid: SolidType;

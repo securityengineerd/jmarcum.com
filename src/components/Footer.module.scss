@@ -1,7 +1,56 @@
 @use "./breakpoints.scss" as breakpoints;
 
-@media (max-width: breakpoints.$s) {
-    .mobile {
-        text-align: center;
+.footer {
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.inner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.copy {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--cy-silver);
+}
+
+.dim {
+  color: var(--cy-dim);
+}
+
+.credit {
+  color: var(--cy-dim);
+
+  a {
+    color: var(--cy-muted);
+    text-decoration: none;
+    transition: color 160ms ease;
+
+    &:hover {
+      color: var(--cy-accent);
     }
+  }
+}
+
+.social {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: breakpoints.$s) {
+  .inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem 1rem 2rem;
+  }
 }

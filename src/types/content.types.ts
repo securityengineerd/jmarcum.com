@@ -94,6 +94,16 @@ export interface BasePageConfig {
  * Home page configuration.
  */
 export interface Home extends BasePageConfig {
+  /** Small uppercase line above the headline */
+  eyebrow: string;
+  /** Display headline lines (Bebas Neue, brushed silver) */
+  headlineLines: readonly string[];
+  /** One-line tagline under the headline */
+  tagline: string;
+  /** Hero stats strip */
+  stats: Array<{ value: string; label: string; icon: IconName }>;
+  /** Text beside the headshot */
+  availability: { kicker: string; highlight: string };
   /** The image to be displayed in metadata
    *
    * The image needs to be put inside `/public/images/` directory
@@ -158,6 +168,16 @@ export interface About extends BasePageConfig {
       timeframe: string;
       /** Role or job title */
       role: string;
+      /** City / region (optional) */
+      location?: string;
+      /** Prior company name after a rebrand (optional) */
+      formerly?: string;
+      /** One-paragraph summary of the engagement (optional) */
+      summary?: React.ReactNode;
+      /** Short tool / domain tags (optional) */
+      tags?: string[];
+      /** Marks the current role */
+      current?: boolean;
       /** Achievements at the company */
       achievements: React.ReactNode[];
       /** Images related to the experience */
@@ -185,6 +205,8 @@ export interface About extends BasePageConfig {
       name: string;
       /** Description of studies */
       description: React.ReactNode;
+      /** Year or timeframe (optional) */
+      timeframe?: string;
     }>;
   };
   /** Technical skills section */
@@ -229,7 +251,14 @@ export interface Blog extends BasePageConfig {}
  * Work/projects page configuration.
  * @description Configuration for the Work/Projects page, including metadata and navigation label.
  */
-export interface Work extends BasePageConfig {}
+export interface Work extends BasePageConfig {
+  /** Small uppercase line above the page heading */
+  kicker: string;
+  /** Page heading */
+  heading: string;
+  /** Intro sentence */
+  intro: string;
+}
 
 /**
  * Gallery page configuration.

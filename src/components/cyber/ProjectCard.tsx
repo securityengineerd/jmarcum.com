@@ -1,0 +1,74 @@
+import Link from "next/link";
+import { Icon } from "@once-ui-system/core";
+import { iconLabels, type IconName } from "@/resources/icons";
+import type { Metadata } from "@/utils/utils";
+import { HoverCard } from "./motion";
+import { ProjectShots } from "./ProjectShots";
+import { ProjectVisual } from "./ProjectVisual";
+
+/** Glass project card in the cyber style (screenshot/gallery on top, details below). */
+export function ProjectCard({
+  slug,
+  metadata,
+  priority,
+  compact,
+}: {
+  slug: string;
+  metadata: Metadata;
+  priority?: boolean;
+  compact?: boolean;
+}) {
+  const href = `/work/${slug}`;
+  const showSubtitle = metadata.subtitle && metadata.subtitle !== metadata.status;
+  return (
+    <HoverCard className="cy-card glass">
+      <div className="cy-card-media">
+        {metadata.shots.length > 0 ? (
+          <ProjectShots shots={metadata.shots} label={metadata.title} eager={priority} />
+        ) : (
+          <ProjectVisual slug={slug} title={metadata.title} icon={metadata.icon} />
+        )}
+      </div>
+      <div className="cy-card-body">
+        <div className="cy-card-titlerow">
+          <h3 className="cy-card-title">
+            {metadata.icon && (
+              <span className="cy-icon-badge">
+                <Icon name={metadata.icon as IconName} size="xs" />
+              </span>
+            )}
+            <Link href={href} className="cy-card-link">
+              {metadata.title}
+            </Link>
+          </h3>
+          {metadata.status && <span className="cy-status">{metadata.status}</span>}
+        </div>
+        {showSubtitle && <p className="cy-card-tagline">{metadata.subtitle}</p>}
+        {!compact && metadata.summary && <p className="cy-card-summary">{metadata.summary}</p>}
+        {!compact && metadata.features.length > 0 && (
+          <ul className="cy-bullets">
+            {metadata.features.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        )}
+        <div className="cy-card-foot">
+          {metadata.stack.length > 0 ? (
+            <ul className="cy-stack" aria-label="Built with">
+              {metadata.stack.map((s) => (
+                <li key={s} title={iconLabels[s as IconName] ?? s}>
+                  <Icon name={s as IconName} size="xs" aria-label={iconLabels[s as IconName] ?? s} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <span />
+          )}
+          <Link href={href} className="cy-more">
+            View project <Icon name="arrowRight" size="xs" />
+          </Link>
+        </div>
+      </div>
+    </HoverCard>
+  );
+}

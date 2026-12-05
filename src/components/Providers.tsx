@@ -18,6 +18,7 @@ import { LayoutProvider } from "@once-ui-system/core/next";
 import type { ChartMode, ChartVariant } from "@once-ui-system/core/data";
 import { style, dataStyle } from "../resources";
 import { iconLibrary } from "../resources/icons";
+import { MotionProvider } from "./cyber/motion";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -47,7 +48,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
           }}
         >
           <ToastProvider>
-            <IconProvider icons={iconLibrary}>{children}</IconProvider>
+            <IconProvider icons={iconLibrary}>
+              <MotionProvider>{children}</MotionProvider>
+            </IconProvider>
           </ToastProvider>
         </DataThemeProvider>
       </ThemeProvider>

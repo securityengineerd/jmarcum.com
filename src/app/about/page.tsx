@@ -1,21 +1,17 @@
-import {
-  Avatar,
-  Button,
-  Column,
-  Heading,
-  Icon,
-  IconButton,
-  Media,
-  Tag,
-  Text,
-  Meta,
-  Schema,
-  Row,
-} from "@once-ui-system/core";
+import { Icon, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, person, social } from "@/resources";
-import TableOfContents from "@/components/about/TableOfContents";
-import styles from "@/components/about/about.module.scss";
-import React from "react";
+import {
+  ContactCTA,
+  Headshot,
+  HeroItem,
+  HeroSequence,
+  PillButton,
+  Reveal,
+  SectionHeading,
+  Stagger,
+  StaggerItem,
+  Timeline,
+} from "@/components/cyber";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
@@ -29,31 +25,18 @@ export async function generateMetadata() {
   return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
 }
 
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 export default function About() {
-  const structure = [
-    {
-      title: about.intro.title,
-      display: about.intro.display,
-      items: [],
-    },
-    {
-      title: about.work.title,
-      display: about.work.display,
-      items: about.work.experiences.map((experience) => experience.company),
-    },
-    {
-      title: about.studies.title,
-      display: about.studies.display,
-      items: about.studies.institutions.map((institution) => institution.name),
-    },
-    {
-      title: about.technical.title,
-      display: about.technical.display,
-      items: about.technical.skills.map((skill) => skill.title),
-    },
-  ];
+  const sections = [
+    { title: about.intro.title, display: about.intro.display },
+    { title: about.work.title, display: about.work.display },
+    { title: about.studies.title, display: about.studies.display },
+    { title: about.technical.title, display: about.technical.display },
+  ].filter((s) => s.display);
+
   return (
-    <Column maxWidth="m">
+    <div className="cy-page">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -67,280 +50,112 @@ export default function About() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      {about.tableOfContent.display && (
-        <Column
-          left="0"
-          style={{ top: "50%", transform: "translateY(-50%)" }}
-          position="fixed"
-          paddingLeft="24"
-          gap="32"
-          s={{ hide: true }}
-        >
-          <TableOfContents structure={structure} about={about} />
-        </Column>
-      )}
-      <Row fillWidth s={{ direction: "column" }} horizontal="center">
-        {about.avatar.display && (
-          <Column
-            className={styles.avatar}
-            top="64"
-            fitHeight
-            position="sticky"
-            s={{ position: "relative", style: { top: "auto" } }}
-            xs={{ style: { top: "auto" } }}
-            minWidth="160"
-            paddingX="l"
-            paddingBottom="xl"
-            gap="m"
-            flex={3}
-            horizontal="center"
-          >
-            <Avatar src={person.avatar} size="xl" aria-label={person.name} />
-            <Row gap="8" vertical="center">
-              <Icon onBackground="accent-weak" name="globe" />
-              {person.locationLabel ?? person.location}
-            </Row>
-            {person.languages && person.languages.length > 0 && (
-              <Row wrap gap="8">
-                {person.languages.map((language, index) => (
-                  <Tag key={index} size="l">
-                    {language}
-                  </Tag>
+      <div className="cy-about">
+        {/* Left rail (Magic Portfolio layout): portrait, location, contents. */}
+        <aside className="cy-about-aside">
+          <HeroSequence style={{ width: "100%" }}>
+            <HeroItem>
+              <div className="cy-about-portrait">
+                <Headshot />
+              </div>
+            </HeroItem>
+          </HeroSequence>
+          <p className="cy-meta-line">
+            <Icon name="globe" size="xs" />
+            {person.locationLabel} · Phoenix metro
+          </p>
+          {about.tableOfContent.display && (
+            <nav aria-label="On this page">
+              <ul className="cy-toc">
+                {sections.map((s) => (
+                  <li key={s.title}>
+                    <a href={`#${slug(s.title)}`}>{s.title}</a>
+                  </li>
                 ))}
-              </Row>
-            )}
-          </Column>
-        )}
-        <Column className={styles.blockAlign} flex={9} maxWidth={40}>
-          <Column
-            id={about.intro.title}
-            fillWidth
-            minHeight="160"
-            vertical="center"
-            marginBottom="32"
-          >
-            {about.calendar.display && (
-              <Row
-                fitWidth
-                border="brand-alpha-medium"
-                background="brand-alpha-weak"
-                radius="full"
-                padding="4"
-                gap="8"
-                marginBottom="m"
-                vertical="center"
-                className={styles.blockAlign}
-                style={{
-                  backdropFilter: "blur(var(--static-space-1))",
-                }}
-              >
-                <Icon paddingLeft="12" name="calendar" onBackground="brand-weak" />
-                <Row paddingX="8">Schedule a call</Row>
-                <IconButton
-                  href={about.calendar.link}
-                  data-border="rounded"
-                  variant="secondary"
-                  icon="chevronRight"
-                  aria-label="Schedule a call"
-                />
-              </Row>
-            )}
-            <Heading className={styles.textAlign} variant="display-strong-xl">
-              {person.name}
-            </Heading>
-            <Text
-              className={styles.textAlign}
-              variant="display-default-xs"
-              onBackground="neutral-weak"
-            >
-              {person.role}
-            </Text>
-            {social.length > 0 && (
-              <Row
-                className={styles.blockAlign}
-                paddingTop="20"
-                paddingBottom="8"
-                gap="8"
-                wrap
-                horizontal="center"
-                fitWidth
-                data-border="rounded"
-              >
-                {social
-                  .filter((item) => item.essential)
-                  .map(
-                    (item) =>
-                      item.link && (
-                        <React.Fragment key={item.name}>
-                          <Row s={{ hide: true }}>
-                            <Button
-                              key={item.name}
-                              href={item.link}
-                              prefixIcon={item.icon}
-                              label={item.name}
-                              size="s"
-                              weight="default"
-                              variant="secondary"
-                            />
-                          </Row>
-                          <Row hide s={{ hide: false }}>
-                            <IconButton
-                              size="l"
-                              key={`${item.name}-icon`}
-                              href={item.link}
-                              icon={item.icon}
-                              variant="secondary"
-                              aria-label={item.name}
-                            />
-                          </Row>
-                        </React.Fragment>
-                      ),
-                  )}
-              </Row>
-            )}
-          </Column>
+              </ul>
+            </nav>
+          )}
+        </aside>
+
+        <div className="cy-about-main">
+          <HeroSequence>
+            <HeroItem>
+              <p className="section-kicker">About</p>
+            </HeroItem>
+            <HeroItem>
+              <h1 className="font-display metal-text cy-h cy-h-xl">{person.name}</h1>
+            </HeroItem>
+            <HeroItem>
+              <p className="cy-about-role">{person.role}</p>
+            </HeroItem>
+            <HeroItem className="cy-actions" style={{ marginTop: "1.5rem" }}>
+              {social
+                .filter((s) => s.essential && s.link)
+                .map((s, i) => (
+                  <PillButton key={s.name} href={s.link} variant={i === 0 ? "solid" : "ghost"}>
+                    <Icon name={s.icon} size="xs" />
+                    {s.name === "Email" ? person.email : s.name}
+                  </PillButton>
+                ))}
+            </HeroItem>
+          </HeroSequence>
 
           {about.intro.display && (
-            <Column textVariant="body-default-l" fillWidth gap="m" marginBottom="xl">
-              {about.intro.description}
-            </Column>
+            <section id={slug(about.intro.title)}>
+              <SectionHeading kicker="Introduction" title="Who I am" size="m" />
+              <Reveal className="cy-prose">{about.intro.description}</Reveal>
+            </section>
           )}
 
           {about.work.display && (
-            <>
-              <Heading as="h2" id={about.work.title} variant="display-strong-s" marginBottom="m">
-                {about.work.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.work.experiences.map((experience, index) => (
-                  <Column key={`${experience.company}-${experience.role}-${index}`} fillWidth>
-                    <Row fillWidth horizontal="between" vertical="end" marginBottom="4">
-                      <Text id={experience.company} variant="heading-strong-l">
-                        {experience.company}
-                      </Text>
-                      <Text variant="heading-default-xs" onBackground="neutral-weak">
-                        {experience.timeframe}
-                      </Text>
-                    </Row>
-                    <Text variant="body-default-s" onBackground="brand-weak" marginBottom="m">
-                      {experience.role}
-                    </Text>
-                    <Column as="ul" gap="16">
-                      {experience.achievements.map(
-                        (achievement: React.ReactNode, index: number) => (
-                          <Text
-                            as="li"
-                            variant="body-default-m"
-                            key={`${experience.company}-${index}`}
-                          >
-                            {achievement}
-                          </Text>
-                        ),
-                      )}
-                    </Column>
-                    {experience.images && experience.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" paddingLeft="40" gap="12" wrap>
-                        {experience.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              sizes={image.width.toString()}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
-                      </Row>
-                    )}
-                  </Column>
-                ))}
-              </Column>
-            </>
+            <section id={slug(about.work.title)}>
+              <SectionHeading kicker="Experience" title="Career history" size="l" />
+              <Timeline />
+            </section>
           )}
 
           {about.studies.display && (
-            <>
-              <Heading as="h2" id={about.studies.title} variant="display-strong-s" marginBottom="m">
-                {about.studies.title}
-              </Heading>
-              <Column fillWidth gap="l" marginBottom="40">
-                {about.studies.institutions.map((institution, index) => (
-                  <Column key={`${institution.name}-${index}`} fillWidth gap="4">
-                    <Text id={institution.name} variant="heading-strong-l">
-                      {institution.name}
-                    </Text>
-                    <Text variant="heading-default-xs" onBackground="neutral-weak">
-                      {institution.description}
-                    </Text>
-                  </Column>
+            <section id={slug(about.studies.title)}>
+              <SectionHeading kicker="Education" title={about.studies.title} size="m" />
+              <Stagger as="ul" className="cy-edu">
+                {about.studies.institutions.map((inst) => (
+                  <StaggerItem as="li" key={inst.name} className="glass">
+                    <p className="cy-edu-name">{inst.name}</p>
+                    <p className="cy-edu-desc">{inst.description}</p>
+                    {inst.timeframe && <p className="cy-edu-year">{inst.timeframe}</p>}
+                  </StaggerItem>
                 ))}
-              </Column>
-            </>
+              </Stagger>
+            </section>
           )}
 
           {about.technical.display && (
-            <>
-              <Heading
-                as="h2"
-                id={about.technical.title}
-                variant="display-strong-s"
-                marginBottom="40"
-              >
-                {about.technical.title}
-              </Heading>
-              <Column fillWidth gap="l">
-                {about.technical.skills.map((skill, index) => (
-                  <Column key={`${skill}-${index}`} fillWidth gap="4">
-                    <Text id={skill.title} variant="heading-strong-l">
-                      {skill.title}
-                    </Text>
-                    <Text variant="body-default-m" onBackground="neutral-weak">
-                      {skill.description}
-                    </Text>
+            <section id={slug(about.technical.title)}>
+              <SectionHeading kicker="Skills" title={about.technical.title} size="m" />
+              <Stagger className="cy-skills">
+                {about.technical.skills.map((skill) => (
+                  <StaggerItem key={skill.title} className="cy-skill glass">
+                    <h3>{skill.title}</h3>
+                    {skill.description && <p>{skill.description}</p>}
                     {skill.tags && skill.tags.length > 0 && (
-                      <Row wrap gap="8" paddingTop="8">
-                        {skill.tags.map((tag, tagIndex) => (
-                          <Tag key={`${skill.title}-${tagIndex}`} size="l" prefixIcon={tag.icon}>
+                      <ul className="cy-skill-tags">
+                        {skill.tags.map((tag) => (
+                          <li key={tag.name}>
+                            {tag.icon && <Icon name={tag.icon} size="xs" />}
                             {tag.name}
-                          </Tag>
+                          </li>
                         ))}
-                      </Row>
+                      </ul>
                     )}
-                    {skill.images && skill.images.length > 0 && (
-                      <Row fillWidth paddingTop="m" gap="12" wrap>
-                        {skill.images.map((image, index) => (
-                          <Row
-                            key={index}
-                            border="neutral-medium"
-                            radius="m"
-                            minWidth={image.width}
-                            height={image.height}
-                          >
-                            <Media
-                              enlarge
-                              radius="m"
-                              sizes={image.width.toString()}
-                              alt={image.alt}
-                              src={image.src}
-                            />
-                          </Row>
-                        ))}
-                      </Row>
-                    )}
-                  </Column>
+                  </StaggerItem>
                 ))}
-              </Column>
-            </>
+              </Stagger>
+            </section>
           )}
-        </Column>
-      </Row>
-    </Column>
+        </div>
+      </div>
+
+      <ContactCTA />
+    </div>
   );
 }

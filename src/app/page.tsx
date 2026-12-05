@@ -1,17 +1,20 @@
+import Link from "next/link";
+import { Icon, Meta, Schema } from "@once-ui-system/core";
+import { home, about, person, baseURL, work } from "@/resources";
+import { getProjects } from "@/utils/utils";
 import {
-  Heading,
-  Text,
-  Button,
-  Avatar,
-  RevealFx,
-  Column,
-  Badge,
-  Row,
-  Schema,
-  Meta,
-} from "@once-ui-system/core";
-import { home, about, person, baseURL } from "@/resources";
-import { Projects } from "@/components/work/Projects";
+  ContactCTA,
+  Headshot,
+  HeroItem,
+  HeroSequence,
+  PillButton,
+  ProjectCard,
+  SectionHeading,
+  Sparkle,
+  Stagger,
+  StaggerItem,
+  Stats,
+} from "@/components/cyber";
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
@@ -26,8 +29,10 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
+  // Home shows the first two projects (Master Forge, EDLforge); /work has all.
+  const featured = getProjects().slice(0, 2);
   return (
-    <Column maxWidth="m" gap="xl" paddingY="12" horizontal="center">
+    <div className="cy-page">
       <Schema
         as="webPage"
         baseURL={baseURL}
@@ -41,69 +46,68 @@ export default function Home() {
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column fillWidth horizontal="center" gap="m">
-        <Column maxWidth="s" horizontal="center" align="center">
-          {home.featured.display && (
-            <RevealFx
-              fillWidth
-              horizontal="center"
-              paddingTop="16"
-              paddingBottom="32"
-              paddingLeft="12"
-            >
-              <Badge
-                background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
-                onBackground="neutral-strong"
-                textVariant="label-default-s"
-                arrow={false}
-                href={home.featured.href}
-              >
-                <Row paddingY="2">{home.featured.title}</Row>
-              </Badge>
-            </RevealFx>
-          )}
-          <RevealFx translateY="4" fillWidth horizontal="center" paddingBottom="16">
-            <Heading wrap="balance" variant="display-strong-l">
-              {home.headline}
-            </Heading>
-          </RevealFx>
-          <RevealFx translateY="8" delay={200} fillWidth horizontal="center" paddingBottom="32">
-            <Text wrap="balance" onBackground="neutral-weak" variant="heading-default-xl">
-              {home.subline}
-            </Text>
-          </RevealFx>
-          <RevealFx paddingTop="12" delay={400} horizontal="center" paddingLeft="12">
-            <Button
-              id="about"
-              data-border="rounded"
-              href={about.path}
-              variant="secondary"
-              size="m"
-              weight="default"
-              arrowIcon
-            >
-              <Row gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                    aria-hidden
-                  />
-                )}
-                {about.title}
-              </Row>
-            </Button>
-          </RevealFx>
-        </Column>
-      </Column>
-      <RevealFx translateY="16" delay={600}>
-        <Projects range={[1, 1]} />
-      </RevealFx>
-      <Projects range={[2]} />
-    </Column>
+
+      <section>
+        <HeroSequence className="cy-hero">
+          <div style={{ minWidth: 0 }}>
+            <HeroItem>
+              <p className="section-kicker">{home.eyebrow}</p>
+            </HeroItem>
+            <HeroItem>
+              <h1 className="font-display metal-text cy-hero-title">
+                {home.headlineLines.map((line) => (
+                  <span key={line}>{line}</span>
+                ))}
+              </h1>
+            </HeroItem>
+            <HeroItem>
+              <p className="cy-hero-tagline">{home.tagline}</p>
+            </HeroItem>
+            <HeroItem className="cy-actions">
+              <PillButton href={work.path}>View projects</PillButton>
+              <PillButton href={about.path} variant="ghost">
+                About &amp; experience
+              </PillButton>
+            </HeroItem>
+          </div>
+          <HeroItem className="cy-hero-side">
+            <div className="cy-hero-portrait">
+              <Headshot />
+              <Sparkle className="cy-sparkle" />
+            </div>
+            <div className="cy-availability">
+              <p className="section-kicker">{home.availability.kicker}</p>
+              <p className="font-display cy-availability-highlight">{home.availability.highlight}</p>
+            </div>
+          </HeroItem>
+        </HeroSequence>
+        <div style={{ marginTop: "2.5rem" }}>
+          <Stats />
+        </div>
+      </section>
+
+      <section aria-labelledby="featured-projects">
+        <SectionHeading
+          id="featured-projects"
+          kicker={work.kicker}
+          title="Featured tools"
+          intro={work.intro}
+        />
+        <Stagger className="cy-grid">
+          {featured.map((p, i) => (
+            <StaggerItem key={p.slug}>
+              <ProjectCard slug={p.slug} metadata={p.metadata} priority={i === 0} />
+            </StaggerItem>
+          ))}
+        </Stagger>
+        <div style={{ marginTop: "1.75rem", display: "flex", justifyContent: "center" }}>
+          <Link href={work.path} className="cy-more">
+            All projects <Icon name="arrowRight" size="xs" />
+          </Link>
+        </div>
+      </section>
+
+      <ContactCTA />
+    </div>
   );
 }

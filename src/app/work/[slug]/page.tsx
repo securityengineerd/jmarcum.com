@@ -1,34 +1,34 @@
 import { notFound } from "next/navigation";
-import "katex/dist/katex.min.css";
-import { getPosts } from "@/utils/utils";
-import {
-  Meta,
-  Schema,
-  AvatarGroup,
-  Button,
-  Column,
-  Flex,
-  Heading,
-  Media,
-  Text,
-  SmartLink,
-  Row,
-  Avatar,
-  Line,
-} from "@once-ui-system/core";
+import Link from "next/link";
+import { getProjects } from "@/utils/utils";
+import { Icon, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, person, work } from "@/resources";
+import { iconLabels, type IconName } from "@/resources/icons";
 import { ScrollToHash, CustomMDX } from "@/components";
+import {
+  ContactCTA,
+  HeroItem,
+  HeroSequence,
+  ProjectCard,
+  ProjectShots,
+  ProjectVisual,
+  Reveal,
+  SectionHeading,
+  Stagger,
+  StaggerItem,
+} from "@/components/cyber";
 import { Metadata } from "next";
-import { Projects } from "@/components/work/Projects";
 
 // Static export: only the slugs returned below are built; anything else is a 404.
 export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const posts = getPosts(["src", "app", "work", "projects"]);
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+  return getProjects().map((post) => ({ slug: post.slug }));
+}
+
+function findProject(slug: string | string[]) {
+  const slugPath = Array.isArray(slug) ? slug.join("/") : slug || "";
+  return getProjects().find((post) => post.slug === slugPath);
 }
 
 export async function generateMetadata({
@@ -36,14 +36,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ slug: string | string[] }>;
 }): Promise<Metadata> {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
-
-  const posts = getPosts(["src", "app", "work", "projects"]);
-  let post = posts.find((post) => post.slug === slugPath);
-
+  const post = findProject((await params).slug);
   if (!post) return {};
 
   const metadata = Meta.generate({
@@ -62,80 +55,96 @@ export default async function Project({
 }: {
   params: Promise<{ slug: string | string[] }>;
 }) {
-  const routeParams = await params;
-  const slugPath = Array.isArray(routeParams.slug)
-    ? routeParams.slug.join("/")
-    : routeParams.slug || "";
+  const post = findProject((await params).slug);
+  if (!post) notFound();
 
-  let post = getPosts(["src", "app", "work", "projects"]).find((post) => post.slug === slugPath);
-
-  if (!post) {
-    notFound();
-  }
-
-  const avatars =
-    post.metadata.team?.map((person) => ({
-      src: person.avatar,
-      "aria-label": person.name,
-    })) || [];
+  const { metadata } = post;
+  const related = getProjects()
+    .filter((p) => p.slug !== post.slug && p.metadata.status !== "Homelab")
+    .slice(0, 2);
 
   return (
-    <Column as="section" maxWidth="m" horizontal="center" gap="l">
+    <div className="cy-page">
       <Schema
         as="blogPosting"
         baseURL={baseURL}
         path={`${work.path}/${post.slug}`}
-        title={post.metadata.title}
-        description={post.metadata.summary}
-        datePublished={post.metadata.publishedAt}
-        dateModified={post.metadata.publishedAt}
-        image={post.metadata.image || post.metadata.images[0] || "/images/og/work.png"}
+        title={metadata.title}
+        description={metadata.summary}
+        datePublished={metadata.publishedAt}
+        dateModified={metadata.publishedAt}
+        image={metadata.image || metadata.images[0] || "/images/og/work.png"}
         author={{
           name: person.name,
           url: `${baseURL}${about.path}`,
           image: `${baseURL}${person.avatar}`,
         }}
       />
-      <Column maxWidth="s" gap="16" horizontal="center" align="center">
-        <SmartLink href="/work">
-          <Text variant="label-strong-m">Projects</Text>
-        </SmartLink>
-        <Text variant="body-default-xs" onBackground="neutral-weak" marginBottom="12">
-          {post.metadata.tag}
-        </Text>
-        <Heading variant="display-strong-m">{post.metadata.title}</Heading>
-      </Column>
-      <Row marginBottom="32" horizontal="center">
-        <Row gap="16" vertical="center">
-          {post.metadata.team && <AvatarGroup reverse avatars={avatars} size="s" />}
-          <Text variant="label-default-m" onBackground="brand-weak">
-            {post.metadata.team?.map((member, idx) => (
-              <span key={idx}>
-                {idx > 0 && (
-                  <Text as="span" onBackground="neutral-weak">
-                    ,{" "}
-                  </Text>
-                )}
-                <SmartLink href={member.linkedIn}>{member.name}</SmartLink>
-              </span>
+      <article className="cy-project">
+        <HeroSequence className="cy-project-head">
+          <HeroItem>
+            <Link href={work.path} className="cy-back">
+              <Icon name="chevronLeft" size="xs" /> {work.label}
+            </Link>
+          </HeroItem>
+          {metadata.status && (
+            <HeroItem>
+              <span className="cy-status">{metadata.status}</span>
+            </HeroItem>
+          )}
+          <HeroItem>
+            <h1 className="font-display metal-text cy-h cy-h-xl">{metadata.title}</h1>
+          </HeroItem>
+          {metadata.subtitle && metadata.subtitle !== metadata.status && (
+            <HeroItem>
+              <p className="cy-project-tagline">{metadata.subtitle}</p>
+            </HeroItem>
+          )}
+        </HeroSequence>
+
+        <Reveal className="cy-project-media glass" delay={0.15}>
+          {metadata.shots.length > 0 ? (
+            <ProjectShots shots={metadata.shots} label={metadata.title} eager />
+          ) : (
+            <ProjectVisual slug={post.slug} title={metadata.title} icon={metadata.icon} />
+          )}
+        </Reveal>
+
+        <div className="cy-project-body">
+          <Reveal className="cy-article">
+            <CustomMDX source={post.content} />
+          </Reveal>
+          {metadata.stack.length > 0 && (
+            <Reveal className="cy-project-side glass" delay={0.1}>
+              <p className="section-kicker">Built with</p>
+              <ul className="cy-skill-tags">
+                {metadata.stack.map((s) => (
+                  <li key={s}>
+                    <Icon name={s as IconName} size="xs" />
+                    {iconLabels[s as IconName] ?? s}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
+        </div>
+      </article>
+
+      {related.length > 0 && (
+        <section aria-labelledby="related">
+          <SectionHeading id="related" kicker={work.kicker} title="More tools" size="m" />
+          <Stagger className="cy-grid">
+            {related.map((p) => (
+              <StaggerItem key={p.slug}>
+                <ProjectCard slug={p.slug} metadata={p.metadata} compact />
+              </StaggerItem>
             ))}
-          </Text>
-        </Row>
-      </Row>
-      {post.metadata.images.length > 0 && (
-        <Media priority aspectRatio="16 / 9" radius="m" alt="image" src={post.metadata.images[0]} />
+          </Stagger>
+        </section>
       )}
-      <Column style={{ margin: "auto" }} as="article" maxWidth="xs">
-        <CustomMDX source={post.content} />
-      </Column>
-      <Column fillWidth gap="40" horizontal="center" marginTop="40">
-        <Line maxWidth="40" />
-        <Heading as="h2" variant="heading-strong-xl" marginBottom="24">
-          Related projects
-        </Heading>
-        <Projects exclude={[post.slug]} range={[2]} />
-      </Column>
+
+      <ContactCTA />
       <ScrollToHash />
-    </Column>
+    </div>
   );
 }

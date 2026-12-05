@@ -28,33 +28,35 @@ const routes: RoutesConfig = {
   "/gallery": false,
 };
 
-const display: DisplayConfig = {
+const displayConfig: DisplayConfig = {
   location: true,
-  time: true,
-  themeSwitcher: true,
+  time: false,
+  // Dark-only site: no theme switcher.
+  themeSwitcher: false,
 };
 
 // Password-protected routes were removed: they need API routes, a signed
 // cookie and middleware, none of which exist in a static Cloudflare Pages export.
 const protectedRoutes: ProtectedRoutesConfig = {};
 
-// Import and set font for each variant
-import { Geist } from "next/font/google";
-import { Geist_Mono } from "next/font/google";
+// Fonts from the cyber portfolio: Outfit for headings/body/labels, Bebas Neue
+// for display lines (exposed as --font-display, used by .font-display), and
+// Geist Mono for code.
+import { Bebas_Neue, Geist_Mono, Outfit } from "next/font/google";
 
-const heading = Geist({
+const heading = Outfit({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
 });
 
-const body = Geist({
+const body = Outfit({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const label = Geist({
+const label = Outfit({
   variable: "--font-label",
   subsets: ["latin"],
   display: "swap",
@@ -66,19 +68,27 @@ const code = Geist_Mono({
   display: "swap",
 });
 
-const fonts: FontsConfig = {
+const display = Bebas_Neue({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+const fonts: FontsConfig & { display: typeof display } = {
   heading: heading,
   body: body,
   label: label,
   code: code,
+  display: display,
 };
 
 // default customization applied to the HTML in the main layout.tsx
 const style: StyleConfig = {
-  theme: "dark", // dark | light | system
-  neutral: "gray", // sand | gray | slate | mint | rose | dusk | custom
-  brand: "custom", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
-  accent: "cyan", // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
+  theme: "dark", // forced: the site is dark-only (see layout.tsx)
+  neutral: "custom", // cyber greys, defined in custom.css // sand | gray | slate | mint | rose | dusk | custom
+  brand: "custom", // brushed silver, defined in custom.css — blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
+  accent: "cyan", // matches the cyber accent (#00feff), used sparingly // blue | indigo | violet | magenta | pink | red | orange | yellow | moss | green | emerald | aqua | cyan | custom
   solid: "contrast", // color | contrast
   solidStyle: "flat", // flat | plastic
   border: "rounded", // rounded | playful | conservative | sharp
@@ -109,18 +119,19 @@ const effects: EffectsConfig = {
     radius: 100,
   },
   gradient: {
-    display: false,
-    opacity: 100,
-    x: 50,
-    y: 60,
-    width: 100,
-    height: 50,
+    // Soft silver glow top-left, like the cyber hero's radial highlight.
+    display: true,
+    opacity: 30,
+    x: 20,
+    y: 0,
+    width: 90,
+    height: 60,
     tilt: 0,
-    colorStart: "accent-background-strong",
-    colorEnd: "page-background",
+    colorStart: "neutral-alpha-medium",
+    colorEnd: "static-transparent",
   },
   dots: {
-    display: true,
+    display: false,
     opacity: 40,
     size: "2",
     color: "brand-background-strong",
@@ -222,7 +233,7 @@ const socialSharing: SocialSharingConfig = {
 };
 
 export {
-  display,
+  displayConfig as display,
   newsletterForm,
   routes,
   protectedRoutes,

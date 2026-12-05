@@ -1,110 +1,215 @@
-/* :root {
-  /*
-  /* Override default variables here */
-/*
-  --font-size-display-multiplier:   1;
-  --font-size-heading-multiplier:   1;
-  --font-size-body-multiplier:      1;
-  --font-size-label-multiplier:     1;
-
-  --line-height-display-multiplier: 1;
-  --line-height-heading-multiplier: 1;
-  --line-height-body-multiplier:    1;
-  --line-height-label-multiplier:   1;
-
-  --default-border:        var(--neutral-border-medium);
-
-  /*
-  /* Example setup for custom colors */
-/* Generate at: https://once-ui.com/customize */
-/*
-  --scheme-brand-100: #08002f;
-  --scheme-brand-200:  #04025c;
-  --scheme-brand-300:  #1f398e;
-  --scheme-brand-400:  #3856ae;
-  --scheme-brand-500:  #5071cc;
-  --scheme-brand-600:  #6f94f1;
-  --scheme-brand-700:  #8db3ff;
-  --scheme-brand-800:  #b2dbff;
-  --scheme-brand-900:  #bfe8ff;
-  --scheme-brand-1000: #ccf6ff;
-  --scheme-brand-1100: #d2fcff;
-  --scheme-brand-1200: #d2fcff;
-  --scheme-brand-600-10: rgba(111,148,241,0.1);
-  --scheme-brand-600-30: rgba(111,148,241,0.3);
-  --scheme-brand-600-50: rgba(111,148,241,0.5);
-
-  --scheme-accent-100:  #030b10;
-  --scheme-accent-200:  #0d181d;
-  --scheme-accent-300:  #364248;
-  --scheme-accent-400:  #505d64;
-  --scheme-accent-500:  #69777e;
-  --scheme-accent-600:  #8a989f;
-  --scheme-accent-700:  #a8b7bf;
-  --scheme-accent-800:  #c8d7df;
-  --scheme-accent-900:  #d5e4ec;
-  --scheme-accent-1000: #e2f1f9;
-  --scheme-accent-1100: #e9f8ff;
-  --scheme-accent-1200: #efffff;
-  --scheme-accent-600-10: rgba(138,152,159,0.1);
-  --scheme-accent-600-30: rgba(138,152,159,0.3);
-  --scheme-accent-600-50: rgba(138,152,159,0.5);
-
-  --scheme-neutral-100:  #020b10;
-  --scheme-neutral-200:  #0b181d;
-  --scheme-neutral-300:  #344248;
-  --scheme-neutral-400:  #4f5d64;
-  --scheme-neutral-500:  #68777e;
-  --scheme-neutral-600:  #89989f;
-  --scheme-neutral-700:  #a7b7be;
-  --scheme-neutral-800:  #c7d7df;
-  --scheme-neutral-900:  #d4e4ec;
-  --scheme-neutral-1000: #e1f2f9;
-  --scheme-neutral-1100: #e7f8ff;
-  --scheme-neutral-1200: #eeffff;
-  --scheme-neutral-600-10: rgba(137,152,159,0.1);
-  --scheme-neutral-600-30: rgba(137,152,159,0.3);
-  --scheme-neutral-600-50: rgba(137,152,159,0.5);
-  /*
-}*/
-
 /* ───────────────────────────────────────────────────────────────────────────
-   Joshua Marcum — custom brand scale built around #00FEFF (cyan).
-   Used because once-ui.config.ts sets `brand: "custom"`.
-   Step 900 (brand-on-background-medium in dark mode) is exactly #00FEFF.
+   Cyber styling for Magic Portfolio (Once UI)
+
+   Design tokens ported from cyber-portfolio/src/app/globals.css:
+     bg #101012 · bg-soft #161619 · card #1a1a1e
+     line rgba(255,255,255,.08) · line-strong rgba(255,255,255,.16)
+     silver #e8e8ed · muted #9a9aa3 · dim #6e6e78 · accent #00feff (focus only)
+     fonts: Outfit (body/UI), Bebas Neue (display), Geist Mono (code)
+
+   Once UI is driven by `neutral: "custom"` and `brand: "custom"` in
+   once-ui.config.ts, so the scales below re-tint every Once UI component.
+   The site is dark-only (theme forced in layout.tsx; no theme switcher).
    ─────────────────────────────────────────────────────────────────────────── */
+
 :root {
-  --scheme-brand-100: oklch(0.14 0.02 196);
-  --scheme-brand-200: oklch(0.20 0.04 196);
-  --scheme-brand-300: oklch(0.33 0.07 196);
-  --scheme-brand-400: oklch(0.44 0.09 196);
-  --scheme-brand-500: oklch(0.55 0.11 196);
-  --scheme-brand-600: oklch(0.68 0.13 195);
-  --scheme-brand-700: oklch(0.80 0.145 195);
-  --scheme-brand-800: oklch(0.86 0.15 195);
-  --scheme-brand-900: #00feff;
-  --scheme-brand-1000: oklch(0.94 0.08 196);
-  --scheme-brand-1100: oklch(0.965 0.045 196);
-  --scheme-brand-1200: oklch(0.985 0.015 196);
-  --scheme-brand-600-15: oklch(0.68 0.13 195 / 0.15);
-  --scheme-brand-600-30: oklch(0.68 0.13 195 / 0.3);
-  --scheme-brand-600-50: oklch(0.68 0.13 195 / 0.5);
+  --cy-bg: #101012;
+  --cy-bg-soft: #161619;
+  --cy-bg-card: #1a1a1e;
+  --cy-line: rgba(255, 255, 255, 0.08);
+  --cy-line-strong: rgba(255, 255, 255, 0.16);
+  --cy-silver: #e8e8ed;
+  --cy-muted: #9a9aa3;
+  --cy-dim: #6e6e78;
+  --cy-accent: #00feff;
+  --cy-todo: #d4b896;
+  --cy-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Neutral scale: cool charcoal → silver (cyber greys). */
+  --scheme-neutral-100: #101012;
+  --scheme-neutral-200: #161619;
+  --scheme-neutral-300: #2a2a2f;
+  --scheme-neutral-400: #3e3e45;
+  --scheme-neutral-500: #6e6e78;
+  --scheme-neutral-600: #85858f;
+  --scheme-neutral-700: #9a9aa3;
+  --scheme-neutral-800: #c4c4cc;
+  --scheme-neutral-900: #e8e8ed;
+  --scheme-neutral-1000: #efeff3;
+  --scheme-neutral-1100: #f5f5f8;
+  --scheme-neutral-1200: #fafafc;
+  --scheme-neutral-600-15: rgba(255, 255, 255, 0.08);
+  --scheme-neutral-600-30: rgba(255, 255, 255, 0.16);
+  --scheme-neutral-600-50: rgba(255, 255, 255, 0.28);
+
+  /* Brand scale: brushed silver (replaces the old cyan brand). */
+  --scheme-brand-100: #121214;
+  --scheme-brand-200: #1c1c20;
+  --scheme-brand-300: #2e2e34;
+  --scheme-brand-400: #4a4a52;
+  --scheme-brand-500: #6a6a72;
+  --scheme-brand-600: #8f8f97;
+  --scheme-brand-700: #a8a8b0;
+  --scheme-brand-800: #c4c4cc;
+  --scheme-brand-900: #e8e8ed;
+  --scheme-brand-1000: #efeff3;
+  --scheme-brand-1100: #f7f7f9;
+  --scheme-brand-1200: #ffffff;
+  --scheme-brand-600-15: rgba(232, 232, 237, 0.08);
+  --scheme-brand-600-30: rgba(232, 232, 237, 0.16);
+  --scheme-brand-600-50: rgba(232, 232, 237, 0.32);
 }
 
-/* Spacer that reserves room for the fixed top navigation bar (Header.tsx). */
-.header-spacer {
-  height: calc(3.5rem + env(safe-area-inset-top, 0px));
-  min-height: calc(3.5rem + env(safe-area-inset-top, 0px));
-  flex-shrink: 0;
+/* Pin the semantic surfaces to the exact cyber values. */
+[data-theme="dark"] {
+  --page-background: var(--cy-bg);
+  --surface-background: var(--cy-bg-soft);
+  --default-border: var(--cy-line);
+  color-scheme: dark;
 }
 
-/* Anchor jumps (table of contents, headings) land below the fixed bar. */
 html {
-  scroll-padding-top: 4.5rem;
+  background: var(--cy-bg);
+  scroll-padding-top: 5.5rem;
+  /* Reserve the scrollbar so locking scroll (lightbox) never shifts layout. */
+  scrollbar-gutter: stable;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Film grain over everything, as on the cyber site. */
+body::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--cy-accent) 35%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cy-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ── Shared cyber treatments ─────────────────────────────────────────────── */
+
+.font-display {
+  font-family: var(--font-display), var(--font-heading), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.metal-text {
+  background-image: linear-gradient(
+    115deg,
+    #8a8a92 0%,
+    #f7f7f9 18%,
+    #c4c4cc 34%,
+    #7a7a82 50%,
+    #efeff3 68%,
+    #a8a8b0 84%,
+    #dcdce2 100%
+  );
+  background-size: 140% 140%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.metal-panel {
+  background-image: linear-gradient(
+    135deg,
+    #2a2a2e 0%,
+    #8f8f97 18%,
+    #d8d8de 32%,
+    #6a6a72 48%,
+    #cfcfd6 64%,
+    #3e3e44 82%,
+    #b8b8c0 100%
+  );
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
+  border: 1px solid var(--cy-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 40px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.section-kicker {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cy-dim);
+  font-weight: 500;
 }
 
 /* Visible marker for content Joshua still needs to fill in. */
 .todo {
-  color: #ffb000;
+  color: var(--cy-todo);
   font-style: italic;
+}
+
+/* Spacer that reserves room for the fixed top navigation bar (Header.tsx). */
+.header-spacer {
+  height: calc(4.25rem + env(safe-area-inset-top, 0px));
+  min-height: calc(4.25rem + env(safe-area-inset-top, 0px));
+  flex-shrink: 0;
+}
+
+/* Once UI Tag / Badge: hairline silver pills like the cyber site. */
+[data-theme="dark"] .cy-tags [class*="Tag"],
+[data-theme="dark"] .cy-tags [class*="tag"] {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--cy-line);
+  color: var(--cy-muted);
+}
+
+/* MDX article typography on project pages. */
+.cy-article {
+  color: var(--cy-muted);
+}
+.cy-article h2,
+.cy-article h3 {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cy-silver);
+}
+.cy-article strong {
+  color: var(--cy-silver);
+  font-weight: 500;
+}
+.cy-article li::marker {
+  color: rgba(255, 255, 255, 0.3);
 }

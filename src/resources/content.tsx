@@ -2,16 +2,21 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  SITE CONTENT — Joshua Marcum
  *
- *  Ported from the earlier custom site (src/content/profile.ts), which was built
- *  from the public LinkedIn profile linkedin.com/in/securityengineerd and
- *  Joshua's own product descriptions.
+ *  Combined site: Magic Portfolio (Once UI) structure + cyber-portfolio styling.
+ *  Content is ported from cyber-portfolio/src/content/profile.ts, which was
+ *  built from the public LinkedIn profile linkedin.com/in/securityengineerd,
+ *  Joshua's earlier résumé and his own product descriptions.
  *
- *  Anything wrapped in <Todo> renders in amber on the page — fill it in (or
+ *  Do not invent accomplishments, metrics, certifications, employers, dates or
+ *  contact details. Keep the phone number and home address off the site.
+ *
+ *  Anything wrapped in <Todo> renders as an italic tan note — fill it in (or
  *  delete it) before publishing. Search this file for "TODO".
+ *
+ *  Projects live in src/app/work/projects/*.mdx (one file per project).
  * ─────────────────────────────────────────────────────────────────────────────
  */
 import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
-import { Line, Row, Text } from "@once-ui-system/core";
 
 /** Visible placeholder for content that still needs Joshua's input. */
 const Todo = ({ children }: { children: React.ReactNode }) => (
@@ -23,24 +28,24 @@ const person: Person = {
   lastName: "Marcum",
   name: "Joshua Marcum",
   role: "Senior Security Engineer",
-  avatar: "/images/avatar.png", // generated initials placeholder — swap for a headshot if you like
-  email: "", // TODO: add a contact email (an Email button appears once this is set)
+  // Greyscale, silver-tinted headshot from the cyber portfolio (jpg fallback;
+  // webp/avif siblings are used by <Headshot>).
+  avatar: "/images/headshot/joshua-marcum.jpg",
+  email: "josh@jmarcum.com", // Public contact address Joshua chose.
   location: "America/Phoenix", // IANA time zone, used for the clock in the header
   locationLabel: "Mesa, Arizona",
-  languages: [], // TODO (optional): e.g. ["English"]
+  languages: [],
   locale: "en",
 };
 
 const newsletter: Newsletter = {
-  // Disabled: there is no newsletter. (The form posts to Aveiro, which would
-  // still work on a static host if you ever want it.)
+  // Disabled: there is no newsletter.
   display: false,
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
   description: <>Notes on security engineering and the tools I build</>,
 };
 
 const social: Social = [
-  // Links are automatically displayed. Icons live in src/resources/icons.ts.
   // essential: true = also shown on the About page.
   {
     name: "LinkedIn",
@@ -55,17 +60,12 @@ const social: Social = [
     link: "https://github.com/securityengineerd",
     essential: true,
   },
-  // Email is only listed once person.email is filled in.
-  ...(person.email
-    ? [
-        {
-          name: "Email",
-          icon: "email" as const,
-          link: `mailto:${person.email}`,
-          essential: true,
-        },
-      ]
-    : []),
+  {
+    name: "Email",
+    icon: "email",
+    link: `mailto:${person.email}`,
+    essential: true,
+  },
 ];
 
 const home: Home = {
@@ -74,27 +74,39 @@ const home: Home = {
   label: "Home",
   title: `${person.name} — ${person.role}`,
   description:
-    "Security engineer with 10+ years in security engineering and architecture. Tools, projects and work history.",
+    "Security engineer with 10+ years in security engineering and architecture. Security tools, projects and work history.",
+  eyebrow: "Cybersecurity portfolio",
+  headlineLines: ["Security engineer", "Security architect"],
+  tagline: "Security architecture · Detection & response · Linux automation",
   headline: <>Security architecture, detection &amp; response, and the tools that run them</>,
+  availability: { kicker: "Available for", highlight: "New opportunities" },
+  /**
+   * Stats (same figures and reasoning as the cyber portfolio):
+   *   • 10+ years in security — LinkedIn About ("10+ years in security
+   *     engineering and architecture").
+   *   • 4 security tools built — Master Forge, EDLforge, PKIforge, OPCON
+   *     (SnapPass Pro is a modified upstream project and not counted).
+   *   • 6 employers — civilian only (Army not counted): Isagenix, Blue Cross
+   *     Blue Shield, Lumen, Apex Systems / Wells Fargo, University of Phoenix,
+   *     Brinkster Communications.
+   *   • 15+ years total experience — Brinkster (2011) to present, Army excluded.
+   */
+  stats: [
+    { value: "10+", label: "years in security", icon: "shield" },
+    { value: "4", label: "security tools built", icon: "bolt" },
+    { value: "6", label: "employers", icon: "server" },
+    { value: "15+", label: "years total experience", icon: "chart" },
+  ],
   featured: {
     display: true,
-    title: (
-      <Row gap="12" vertical="center">
-        <strong className="ml-4">OPCON</strong>{" "}
-        <Line background="brand-alpha-strong" vert height="20" />
-        <Text marginRight="4" onBackground="brand-medium">
-          Coming soon
-        </Text>
-      </Row>
-    ),
-    href: "/work/opcon",
+    title: <>EDLforge · Coming soon</>,
+    href: "/work/edlforge",
   },
   subline: (
     <>
-      I'm {person.firstName}, a {person.role.toLowerCase()} in the Phoenix metro. I design
+      Security engineer with 10+ years in security engineering and architecture. I design
       defensible infrastructure, build the tooling that keeps it running, and turn noisy telemetry
-      into response workflows teams actually use. Open to security architecture and senior security
-      engineering roles.
+      into response workflows teams actually use.
     </>
   ),
 };
@@ -121,15 +133,15 @@ const about: About = {
     description: (
       <>
         <p>
-          Security engineer with 10+ years in security engineering and architecture (13+ years of
-          total experience). I design defensible infrastructure, build the tooling that keeps it
-          running, and turn noisy telemetry into response workflows teams actually use.
+          Security engineer with 10+ years in security engineering and architecture. I design
+          defensible infrastructure, build the tooling that keeps it running, and turn noisy
+          telemetry into response workflows teams actually use.
         </p>
         <p>
           I've spent more than a decade on the defensive side of enterprise security — from Wells
-          Fargo infrastructure projects and multi-cloud incident response at Lumen, to modernizing
-          cyber-defense platforms at Blue Cross Blue Shield and senior security engineering at
-          Isagenix.
+          Fargo infrastructure projects and multi-cloud incident response at Lumen (formerly
+          CenturyLink), to modernizing cyber-defense platforms at Blue Cross Blue Shield and senior
+          security engineering at Isagenix.
         </p>
         <p>
           I like problems where security and engineering meet: hardening Linux fleets, wiring
@@ -155,19 +167,30 @@ const about: About = {
       {
         company: "Isagenix",
         timeframe: "Oct 2025 – Present",
-        role: "Senior Security Engineer · Gilbert, AZ",
+        role: "Senior Security Engineer",
+        location: "Gilbert, AZ",
+        current: true,
+        summary: <Todo>one-line summary of your scope at Isagenix.</Todo>,
         achievements: [
-          <Todo key="1">one-line summary of your scope at Isagenix.</Todo>,
-          <Todo key="2">highlight #1 (the LinkedIn description for this role wasn't publicly visible).</Todo>,
-          <Todo key="3">highlight #2</Todo>,
-          <Todo key="4">highlight #3</Todo>,
+          <Todo key="1">highlight #1 (the LinkedIn description for this role wasn't publicly visible).</Todo>,
+          <Todo key="2">highlight #2</Todo>,
+          <Todo key="3">highlight #3</Todo>,
         ],
+        tags: [],
         images: [],
       },
       {
         company: "Blue Cross Blue Shield",
         timeframe: "Mar 2024 – Mar 2025",
-        role: "Security Operations Engineer · United States",
+        role: "Security Operations Engineer",
+        location: "United States",
+        summary: (
+          <>
+            Contracted through Covenant Technologies for the cyber-defense team. A six-month
+            engagement to upgrade end-of-life defense infrastructure was extended to a year to
+            support and migrate Linux-based security tooling into AWS.
+          </>
+        ),
         achievements: [
           <>
             Led modernization of cyber-defense infrastructure, upgrading legacy systems off
@@ -190,12 +213,15 @@ const about: About = {
             redesigned its UI, and authored AWS CloudFormation templates for EC2 deployment.
           </>,
         ],
+        tags: ["Splunk", "Imperva", "AppViewX", "RHEL", "Docker", "AWS"],
         images: [],
       },
       {
         company: "Lumen Technologies",
+        formerly: "CenturyLink",
         timeframe: "Dec 2019 – Nov 2023",
-        role: "Security Engineer II · Tempe, AZ",
+        role: "Security Engineer II",
+        location: "Tempe, AZ",
         achievements: [
           <>
             Investigated security alerts across Office 365, Azure and AWS for three distinct business
@@ -215,12 +241,20 @@ const about: About = {
             improving accuracy.
           </>,
         ],
+        tags: ["Incident response", "XSOAR", "CrowdStrike", "Azure", "AWS", "Forensics"],
         images: [],
       },
       {
         company: "Apex Systems — client: Wells Fargo",
         timeframe: "Mar 2019 – Aug 2019",
-        role: "Information Security Engineer · Chandler, AZ",
+        role: "Information Security Engineer",
+        location: "Chandler, AZ",
+        summary: (
+          <>
+            Six-month contract as a Linux engineering resource on Wells Fargo's Crypto Compliance
+            Project, during development of an in-house compliance reporting tool.
+          </>
+        ),
         achievements: [
           <>
             Led deployment of SiteMinder, Apache, Tomcat, MongoDB and MongoDB BI Connector across
@@ -232,19 +266,68 @@ const about: About = {
             Advised on infrastructure design and authored implementation documentation for
             repeatable deployments.
           </>,
+          <>Built PHP tooling to test and validate service availability.</>,
         ],
+        tags: ["SiteMinder", "Tripwire", "Jenkins", "Tomcat", "MongoDB"],
         images: [],
       },
       {
-        company: "Earlier roles",
-        timeframe: "Before 2019",
-        role: "",
+        company: "University of Phoenix",
+        timeframe: "2014 – 2018",
+        role: "Linux Systems Administrator",
         achievements: [
-          <Todo key="pre">
-            LinkedIn lists ~13 years of total experience, but roles before 2019 weren't retrievable.
-            Add earlier positions here in the same shape.
-          </Todo>,
+          <>
+            Supported production Linux/UNIX servers and applications in the IT Operations Center,
+            holding a 99.99% uptime SLA for campus web applications and infrastructure used by
+            students and staff.
+          </>,
+          <>
+            Investigated alerts for system health, performance and service availability across
+            development, testing and production.
+          </>,
+          <>
+            Executed Linux change work under change-management policy during scheduled windows, and
+            wrote standard operating procedures for alerts and processes that lacked a
+            knowledge-base article, following KCS methods.
+          </>,
+          <>
+            Coordinated with datacenter operations on host stand-up and decommissioning,
+            failed-component replacement, and out-of-band access (ILO, ALOM, DRAC, UCS).
+          </>,
         ],
+        tags: ["Linux", "UNIX", "Change management", "IT operations"],
+        images: [],
+      },
+      {
+        company: "Brinkster Communications",
+        timeframe: "2011 – 2014",
+        role: "Help Desk Lead (Overnight)",
+        achievements: [
+          <>
+            Led overnight help-desk support for shared, cloud and dedicated Windows and Linux hosting
+            customers over chat, ticket and phone.
+          </>,
+          <>
+            Administered Linux-based Zimbra mail, MySQL and Apache services, and handled DNS, backups
+            and restores for customer MySQL and Microsoft SQL Server databases.
+          </>,
+          <>Contributed to the OpenStack deployment used for cloud service offerings.</>,
+          <>
+            Maintained the reputation of the shared mail environment and investigated abuse on the
+            Zimbra platform.
+          </>,
+        ],
+        tags: ["Linux", "Windows Server", "Zimbra", "OpenStack", "MySQL"],
+        images: [],
+      },
+      {
+        company: "U.S. Army",
+        timeframe: "2009 – 2012",
+        role: "MOS 91D",
+        location: "Fort Bliss, TX",
+        summary: <>Served at Fort Bliss, TX.</>,
+        achievements: [],
+        tags: ["U.S. Army"],
         images: [],
       },
     ],
@@ -254,9 +337,14 @@ const about: About = {
     title: "Education & Certifications",
     institutions: [
       {
+        name: "Freeport High School",
+        timeframe: "2004",
+        description: <>Diploma</>,
+      },
+      {
         name: "Certifications",
         description: (
-          <Todo>add certifications and education (none were retrievable from LinkedIn), or set studies.display to false.</Todo>
+          <Todo>add certifications (none were listed on the résumé or retrievable from LinkedIn), or remove this entry.</Todo>
         ),
       },
     ],
@@ -339,6 +427,8 @@ const about: About = {
           { name: "Python / Flask", icon: "python" },
           { name: "PostgreSQL", icon: "postgres" },
           { name: "Redis", icon: "redis" },
+          { name: "MongoDB", icon: "mongodb" },
+          { name: "Jenkins", icon: "jenkins" },
           { name: "Git", icon: "git" },
         ],
         images: [],
@@ -347,8 +437,8 @@ const about: About = {
   },
 };
 
-// Blog is disabled (route set to false in once-ui.config.ts and the pages were
-// removed). Kept so the shared types/config still compile.
+// Blog is disabled (route set to false in once-ui.config.ts; pages removed).
+// Kept so the shared types/config still compile.
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
@@ -358,13 +448,16 @@ const blog: Blog = {
 
 const work: Work = {
   path: "/work",
-  label: "Work",
-  title: `Tools & projects – ${person.name}`,
-  description: `Security tools, upcoming SaaS products and infrastructure projects by ${person.name}`,
+  label: "Projects",
+  title: `Projects – ${person.name}`,
+  description: `Security tools and projects built by ${person.name}`,
+  kicker: "Projects",
+  heading: "Security tools",
+  intro: "Security tools I built to solve problems off-the-shelf platforms didn't cover.",
   // Add a project by creating a new .mdx file in src/app/work/projects.
 };
 
-// Gallery is disabled (route set to false and the page removed).
+// Gallery is disabled (route set to false; page removed).
 const gallery: Gallery = {
   path: "/gallery",
   label: "Gallery",
@@ -373,4 +466,11 @@ const gallery: Gallery = {
   images: [],
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery };
+/** Closing call-to-action shown on Home, Projects and About. */
+const contact = {
+  kicker: "Contact",
+  headline: "Let's secure something extraordinary",
+  body: "Open to security architecture and senior security engineering roles.",
+};
+
+export { person, social, newsletter, home, about, blog, work, gallery, contact };

@@ -1,6 +1,7 @@
 import "@once-ui-system/core/css/styles.css";
 import "@once-ui-system/core/css/tokens.css";
 import "@/resources/custom.css";
+import "@/resources/cyber.css";
 
 import type { Viewport } from "next";
 import classNames from "classnames";
@@ -11,7 +12,6 @@ import {
   Flex,
   Meta,
   Opacity,
-  RevealFx,
   SpacingToken,
 } from "@once-ui-system/core";
 import { Footer, Header, RouteGuard, Providers } from "@/components";
@@ -45,12 +45,14 @@ export default async function RootLayout({
       suppressHydrationWarning
       as="html"
       lang={person.locale ?? "en"}
+      data-theme="dark"
       fillWidth
       className={classNames(
         fonts.heading.variable,
         fonts.body.variable,
         fonts.label.variable,
         fonts.code.variable,
+        fonts.display.variable,
       )}
     >
       <head>
@@ -61,7 +63,6 @@ export default async function RootLayout({
               (function() {
                 try {
                   const root = document.documentElement;
-                  const defaultTheme = ${JSON.stringify(style.theme)};
                   
                   // Set defaults from config
                   const config = ${JSON.stringify({
@@ -82,33 +83,11 @@ export default async function RootLayout({
                     root.setAttribute('data-' + key, value);
                   });
                   
-                  // Resolve theme
-                  const resolveTheme = (themeValue) => {
-                    if (!themeValue || themeValue === 'system') {
-                      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-                    }
-                    return themeValue;
-                  };
+                  // Dark-only site: always dark, and persist it so Once UI's
+                  // ThemeProvider never falls back to a saved or OS light theme.
+                  localStorage.setItem('data-theme', 'dark');
+                  root.setAttribute('data-theme', 'dark');
                   
-                  // Apply saved theme
-                  // No saved choice yet: persist the configured default (dark) so
-                  // Once UI's ThemeProvider doesn't fall back to the OS preference.
-                  let savedTheme = localStorage.getItem('data-theme');
-                  if (!savedTheme && defaultTheme !== 'system') {
-                    localStorage.setItem('data-theme', defaultTheme);
-                    savedTheme = defaultTheme;
-                  }
-                  const resolvedTheme = resolveTheme(savedTheme || defaultTheme);
-                  root.setAttribute('data-theme', resolvedTheme);
-                  
-                  // Apply any saved style overrides
-                  const styleKeys = Object.keys(config);
-                  styleKeys.forEach(key => {
-                    const value = localStorage.getItem('data-' + key);
-                    if (value) {
-                      root.setAttribute('data-' + key, value);
-                    }
-                  });
                 } catch (e) {
                   console.error('Failed to initialize theme:', e);
                   document.documentElement.setAttribute('data-theme', 'dark');
@@ -128,7 +107,7 @@ export default async function RootLayout({
           padding="0"
           horizontal="center"
         >
-          <RevealFx fill position="absolute">
+          <Flex fill position="absolute" aria-hidden>
             <Background
               mask={{
                 x: effects.mask.x,
@@ -169,11 +148,11 @@ export default async function RootLayout({
                 color: effects.lines.color,
               }}
             />
-          </RevealFx>
+          </Flex>
           <Header />
           {/* Spacer for the fixed top navigation bar */}
           <Flex fillWidth className="header-spacer" />
-          <Flex as="main" zIndex={0} fillWidth padding="l" horizontal="center" flex={1}>
+          <Flex as="main" id="main" zIndex={0} fillWidth padding="l" s={{ padding: "m" }} horizontal="center" flex={1}>
             <Flex horizontal="center" fillWidth minHeight="0">
               <RouteGuard>{children}</RouteGuard>
             </Flex>

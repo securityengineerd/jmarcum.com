@@ -12,6 +12,10 @@ import {
   HiOutlineDocument,
   HiOutlineGlobeAsiaAustralia,
   HiOutlineRocketLaunch,
+  HiChevronLeft,
+  HiChevronRight,
+  HiXMark,
+  HiArrowsPointingOut,
 } from "react-icons/hi2";
 
 import {
@@ -74,6 +78,8 @@ import {
   TbClipboardCheck,
   TbSearch,
   TbLock,
+  TbBolt,
+  TbServer,
 } from "react-icons/tb";
 
 import { VscAzure } from "react-icons/vsc";
@@ -179,6 +185,13 @@ export const iconLibrary = {
   clipboard: TbClipboardCheck,
   search: TbSearch,
   lock: TbLock,
+  bolt: TbBolt,
+  server: TbServer,
+  chart: TbChartLine,
+  chevronLeft: HiChevronLeft,
+  chevronRight: HiChevronRight,
+  close: HiXMark,
+  expand: HiArrowsPointingOut,
 } satisfies Record<string, IconType>;
 
 export type IconLibrary = typeof iconLibrary;
@@ -189,3 +202,27 @@ export type IconName = keyof IconLibrary;
 declare module "@once-ui-system/core" {
   interface IconLibraryOverrides extends Record<IconName, true> {}
 }
+
+/** Human-readable names for stack icons (project cards and pages). */
+export const iconLabels: Partial<Record<IconName, string>> = {
+  nextjs: "Next.js",
+  typescript: "TypeScript",
+  postgres: "PostgreSQL",
+  docker: "Docker",
+  nginx: "Nginx",
+  java: "Java",
+  okta: "Okta",
+  microsoft: "Microsoft Entra ID",
+  traefik: "Traefik",
+  prometheus: "Prometheus",
+  grafana: "Grafana",
+  letsencrypt: "Let's Encrypt",
+  arch: "Arch Linux",
+  nixos: "NixOS",
+  zfs: "OpenZFS",
+  bash: "Bash",
+  lock: "Secure Boot",
+  react: "React",
+  python: "Python",
+  redis: "Redis",
+};

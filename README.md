@@ -1,15 +1,19 @@
-# Joshua Marcum — Portfolio (Magic Portfolio, Cloudflare Pages edition)
+# Joshua Marcum — Portfolio (Magic Portfolio base, cyber styling)
 
-Personal portfolio for **Joshua Marcum, Senior Security Engineer**, built on
-[Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) by
-[Once UI](https://once-ui.com) (Next.js + Once UI + MDX) and adapted to run as a
-**fully static site on Cloudflare Pages**.
+Personal portfolio for **Joshua Marcum, Senior Security Engineer**. It combines:
 
-> **License / attribution:** Magic Portfolio is © Once UI / Lorant One and licensed
-> **CC BY-NC 4.0** (see `LICENSE`). Attribution is kept in the footer ("Build your
-> portfolio with Once UI") and here. **Changes were made** — see *What changed* below.
-> The NonCommercial clause matters if this site is used to sell services/SaaS; a
-> [Once UI Pro](https://once-ui.com/pricing) license extends it to commercial use.
+- **Structure:** [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) by
+  [Once UI](https://once-ui.com) — multi-page (Home · About · Projects · project pages),
+  MDX projects, the About/résumé layout, static export for **Cloudflare Pages**.
+- **Styling and content:** the earlier single-page *cyber portfolio* — dark-only charcoal and
+  brushed-silver palette, Outfit + Bebas Neue type, glass cards, greyscale headshot, the
+  redacted product screenshots and all profile content.
+- **Motion:** [`motion`](https://motion.dev) (`motion/react`, formerly Framer Motion).
+
+> **Licence / attribution:** Magic Portfolio is © Once UI / Lorant One and licensed
+> **CC BY-NC 4.0** (see `LICENSE`). Attribution with a licence link and a "modified" note is
+> kept in the footer and here. **Changes were made** (see below). Once UI's component
+> library (`@once-ui-system/core`) and `motion` are MIT-licensed.
 
 ## Quick start
 
@@ -17,7 +21,8 @@ Personal portfolio for **Joshua Marcum, Senior Security Engineer**, built on
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # static export -> ./out
-npm run preview    # serve ./out with Cloudflare's local Pages runtime (npx wrangler pages dev out)
+npm run preview    # serve ./out with Cloudflare's local Pages runtime
+python3 -m http.server 4173 -d out & node scripts/screenshot.mjs   # page screenshots
 ```
 
 Requires Node.js 20.9+ (22 recommended; pinned in `.node-version`).
@@ -26,21 +31,37 @@ Requires Node.js 20.9+ (22 recommended; pinned in `.node-version`).
 
 | What | File |
 |---|---|
-| Name, links, home headline, about page, work history, skills | `src/resources/content.tsx` |
-| Theme (dark default, cyan `#00FEFF` brand), routes, header options, `baseURL` | `src/resources/once-ui.config.ts` |
-| Brand colour scale, TODO styling, header spacer | `src/resources/custom.css` |
-| Technology icons (react-icons) | `src/resources/icons.ts` |
-| Projects / tools (one MDX file each) | `src/app/work/projects/*.mdx` |
-| Placeholder avatar, OG images, project covers | `public/images/` (regenerate: `npm run placeholders`) |
-| Security headers / caching | `public/_headers` |
-| Redirects | `public/_redirects` |
+| Name, email, social links, hero, stats, About text, work history, education, skills, contact block | `src/resources/content.tsx` |
+| Projects (one MDX file each; `order`, `status`, `features`, `stack`, `shots` in front-matter) | `src/app/work/projects/*.mdx` |
+| Routes, fonts, Once UI theme (custom neutral/brand), `baseURL` | `src/resources/once-ui.config.ts` |
+| Design tokens (cyber palette mapped onto Once UI scales), grain, metal text, glass | `src/resources/custom.css` |
+| Component styles (hero, cards, gallery/lightbox, timeline, About, project pages) | `src/resources/cyber.css` |
+| Cyber components + motion primitives | `src/components/cyber/` |
+| Header / footer | `src/components/Header.tsx`, `src/components/Footer.tsx` |
+| Open Graph images | `public/images/og/` (regenerate: `python3 scripts/generate-og.py`) |
+| Screenshots of projects (already redacted) | `public/images/projects/<slug>/` |
+| Security headers / caching, redirects | `public/_headers`, `public/_redirects` |
 
-Projects are ordered by their `publishedAt` front-matter (newest first); the date
-is used only as a sort key and is not displayed. Set `baseURL` in
-`once-ui.config.ts` to the final domain before going live (used for canonical
-URLs, sitemap and OG tags).
+Only **EDLforge** carries a "Coming soon" badge (`status` in its MDX). Homelab projects use
+`status: "Homelab"` and are listed in their own section on `/work`.
 
-Anything rendered in **amber italic "TODO: …"** still needs real content.
+Anything rendered in **tan italic "TODO: …"** still needs real content.
+
+## Animations (motion/react)
+
+All animations use only opacity/transform (no layout shift), are ≤ 0.55 s, and honor
+`prefers-reduced-motion` through `<MotionConfig reducedMotion="user">` (`MotionProvider`).
+
+- Page transitions between routes (`src/app/template.tsx` → `PageTransition`; skipped on the
+  first load so static HTML is never hidden).
+- Hero entrance (staggered kicker → headline → tagline → buttons → portrait) on Home, About
+  and project pages.
+- Scroll-in reveals for section headings, the contact panel and project page blocks.
+- Staggered reveals for the stats strip, project cards, timeline entries, education and skills.
+- Hover lift / tap press on project cards, pill buttons and gallery thumbnails.
+- Header active-page indicator that slides between links (`layoutId`).
+- EDLforge (and other) screenshot lightbox: animated open/close, cross-fade between shots,
+  ←/→/Esc keys; portalled to `<body>`, scrollbar gutter reserved so locking scroll doesn't shift layout.
 
 ## Deploying to Cloudflare Pages
 
@@ -76,7 +97,7 @@ npx wrangler pages deploy out      # project name comes from wrangler.toml
     `src/proxy.ts` (middleware), `src/app/locked`, `src/utils/pageAccess*.ts` and the
     `cookies()` check in the work/blog pages. `RouteGuard` now only hides disabled routes.
   - Dynamic OG images (`src/app/api/og/generate` via `next/og`) and the OG proxy/fetch
-    routes → replaced with static PNGs in `public/images/og/` and project covers.
+    routes → replaced with static PNGs in `public/images/og/`.
   - RSS route `src/app/api/rss`.
 - `src/app/work/[slug]`: `generateStaticParams` + `dynamicParams = false`.
 - `sitemap.ts` / `robots.ts`: `dynamic = "force-static"`.
@@ -86,13 +107,23 @@ npx wrangler pages deploy out      # project name comes from wrangler.toml
 - Added `wrangler.toml`, `public/_headers`, `public/_redirects`, `.node-version`.
 - Removed upstream maintainer tooling (Vercel `vercel.json`, preview-flow workflow, FUNDING).
 
-## Design changes
+## Design changes (combined build)
 
-- **Fixed top navigation bar** on every breakpoint (upstream floats a pill that moves to
-  the bottom on mobile), using the same Once UI `ToggleButton`s, with a monogram, location
-  and local time; it blurs/darkens on scroll.
-- Dark theme by default (`theme: "dark"`), neutral `gray`, custom brand scale built around
-  `#00FEFF`, accent `cyan`, `rounded` borders. The theme toggle still works.
+- **Dark-only.** The theme is forced to dark in `layout.tsx`; the theme toggle and saved
+  style overrides were removed.
+- **Cyber tokens on Once UI:** `neutral: "custom"` and `brand: "custom"` scales in
+  `custom.css` (charcoal `#101012` → silver `#e8e8ed`), page/surface/border variables pinned to
+  the cyber values, accent cyan used only for focus/hover.
+- **Fonts:** Outfit (headings/body/labels), Bebas Neue display lines (`.font-display`),
+  Geist Mono for code.
+- **Pages rebuilt in the cyber look on the Magic structure:** Home (hero with greyscale
+  headshot, stats, featured tools, contact), Projects (card grid + homelab section), project
+  pages (gallery + lightbox, MDX body, "Built with", more tools), About (sticky portrait and
+  contents rail, intro, career-history timeline, education, skills), 404.
+- **Fixed top bar:** JM monogram, uppercase links with a sliding active pill, "Let's talk".
+- Old cyan placeholder covers, avatar and Once UI wordmarks removed; OG images regenerated
+  in greyscale.
+- Next.js pinned to 16.4.5 (16.4.2 was flagged by the npm advisory database).
 - Technology icons from `react-icons` (Simple Icons, Font Awesome, Tabler, VS Code icons).
 
 ---

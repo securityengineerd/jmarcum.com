@@ -9,8 +9,22 @@ type Team = {
   linkedIn: string;
 };
 
-type Metadata = {
+export type Shot = { webp: string; jpg: string; alt: string };
+
+export type Metadata = {
   title: string;
+  /** Sort position on the site (1 = first). */
+  order: number;
+  /** Badge text, e.g. "Coming soon" or "Homelab". Omit for no badge. */
+  status?: string;
+  /** Icon name from src/resources/icons.ts */
+  icon?: string;
+  /** Short feature bullets for the card and page. */
+  features: string[];
+  /** Icon names for the stack row. */
+  stack: string[];
+  /** Redacted screenshots (webp + jpg fallback). */
+  shots: Shot[];
   subtitle?: string;
   publishedAt: string;
   summary: string;
@@ -41,6 +55,12 @@ function readMDXFile(filePath: string) {
 
   const metadata: Metadata = {
     title: data.title || "",
+    order: typeof data.order === "number" ? data.order : 999,
+    status: data.status || undefined,
+    icon: data.icon || undefined,
+    features: data.features || [],
+    stack: data.stack || [],
+    shots: data.shots || [],
     subtitle: data.subtitle || "",
     publishedAt: data.publishedAt,
     summary: data.summary || "",
@@ -66,6 +86,15 @@ function getMDXData(dir: string) {
       content,
     };
   });
+}
+
+/** Projects in display order (frontmatter `order`, then newest first). */
+export function getProjects() {
+  return getPosts(["src", "app", "work", "projects"]).sort(
+    (a, b) =>
+      a.metadata.order - b.metadata.order ||
+      new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
+  );
 }
 
 export function getPosts(customPath = ["", "", "", ""]) {
