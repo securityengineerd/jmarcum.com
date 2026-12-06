@@ -61,10 +61,12 @@ import {
   SiApachetomcat,
   SiApache,
   SiOpenid,
+  SiVmware,
 } from "react-icons/si";
 
 import {
   TbShieldLock,
+  TbShieldCheck,
   TbCertificate,
   TbBrain,
   TbChartLine,
@@ -171,6 +173,12 @@ export const iconLibrary = {
   tomcat: SiApachetomcat,
   apache: SiApache,
   openid: SiOpenid,
+  vmware: SiVmware,
+  // Brand marks missing from react-icons — Tabler fallbacks (same pattern as zabbix).
+  wazuh: TbShieldLock,
+  tenable: TbSearch,
+  crowdstrike: TbBug,
+  defender: TbShieldCheck,
   // ── Generic security / ops glyphs ─────────────────────────────────────────
   shield: TbShieldLock,
   certificate: TbCertificate,
@@ -225,4 +233,9 @@ export const iconLabels: Partial<Record<IconName, string>> = {
   react: "React",
   python: "Python",
   redis: "Redis",
+  wazuh: "Wazuh",
+  tenable: "Tenable / Nessus",
+  crowdstrike: "CrowdStrike",
+  defender: "Defender",
+  vmware: "VMware",
 };

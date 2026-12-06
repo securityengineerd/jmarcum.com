@@ -5,12 +5,14 @@ import { getProjects } from "@/utils/utils";
 import {
   ContactCTA,
   Headshot,
+  HeadlineQuotes,
   HeroItem,
   HeroSequence,
   PillButton,
   ProjectCard,
   SectionHeading,
   Sparkle,
+  SpecialtyStrip,
   Stagger,
   StaggerItem,
   Stats,
@@ -54,14 +56,16 @@ export default function Home() {
               <p className="section-kicker">{home.eyebrow}</p>
             </HeroItem>
             <HeroItem>
-              <h1 className="font-display metal-text cy-hero-title">
-                {home.headlineLines.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
+              <h1 className="cy-sr-only">
+                {person.name} — {home.headlineLines.join(" · ")}
               </h1>
+              <HeadlineQuotes />
             </HeroItem>
             <HeroItem>
               <p className="cy-hero-tagline">{home.tagline}</p>
+            </HeroItem>
+            <HeroItem>
+              <SpecialtyStrip />
             </HeroItem>
             <HeroItem className="cy-actions">
               <PillButton href={work.path}>View projects</PillButton>
@@ -78,6 +82,16 @@ export default function Home() {
             <div className="cy-availability">
               <p className="section-kicker">{home.availability.kicker}</p>
               <p className="font-display cy-availability-highlight">{home.availability.highlight}</p>
+              {home.availability.booking && (
+                <PillButton
+                  href={home.availability.booking.href}
+                  variant="ghost"
+                  className="cy-availability-book"
+                >
+                  <Icon name="calendar" size="xs" />
+                  {home.availability.booking.label}
+                </PillButton>
+              )}
             </div>
           </HeroItem>
         </HeroSequence>

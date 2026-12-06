@@ -96,14 +96,23 @@ export interface BasePageConfig {
 export interface Home extends BasePageConfig {
   /** Small uppercase line above the headline */
   eyebrow: string;
-  /** Display headline lines (Bebas Neue, brushed silver) */
+  /** Display headline lines kept for SEO / screen readers */
   headlineLines: readonly string[];
+  /** Rotating security quotes shown in the hero (replaces the large title visually) */
+  quotes: readonly string[];
   /** One-line tagline under the headline */
   tagline: string;
+  /** Technologies shown under the hero tagline */
+  specialties: Array<{ name: string; icon: IconName }>;
   /** Hero stats strip */
   stats: Array<{ value: string; label: string; icon: IconName }>;
   /** Text beside the headshot */
-  availability: { kicker: string; highlight: string };
+  availability: {
+    kicker: string;
+    highlight: string;
+    /** Optional Cal.com (or similar) booking link under the availability line */
+    booking?: { label: string; href: string };
+  };
   /** The image to be displayed in metadata
    *
    * The image needs to be put inside `/public/images/` directory

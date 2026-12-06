@@ -1,9 +1,12 @@
 export { MotionProvider, PageTransition, Reveal, Stagger, StaggerItem, HeroSequence, HeroItem, HoverCard, PillButton } from "./motion";
 export { Headshot, Sparkle } from "./Headshot";
 export { ProjectShots } from "./ProjectShots";
+export { ProjectSlider } from "./ProjectSlider";
 export { ProjectVisual } from "./ProjectVisual";
 export { ProjectCard } from "./ProjectCard";
 export { Stats } from "./Stats";
+export { SpecialtyStrip } from "./SpecialtyStrip";
+export { HeadlineQuotes } from "./HeadlineQuotes";
 export { SectionHeading } from "./SectionHeading";
 export { ContactCTA } from "./ContactCTA";
 export { Timeline } from "./Timeline";

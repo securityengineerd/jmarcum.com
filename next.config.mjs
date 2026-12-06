@@ -16,6 +16,8 @@ const nextConfig = {
   trailingSlash: true,
   pageExtensions: ["ts", "tsx", "md", "mdx"],
   transpilePackages: ["next-mdx-remote"],
+  // Allow LAN devices to use HMR when browsing the local IP in development.
+  allowedDevOrigins: ["192.168.1.221"],
   images: {
     // The Next.js image optimizer needs a server; serve images as-is instead.
     unoptimized: true,

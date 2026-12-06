@@ -1,4 +1,5 @@
 import { ProjectShots } from "./ProjectShots";
+import { ProjectSlider } from "./ProjectSlider";
 import { Reveal } from "./motion";
 import type { ProjectModule } from "@/utils/utils";
 
@@ -26,7 +27,11 @@ export function ProjectModules({ modules }: { modules: ProjectModule[] }) {
           </div>
           {mod.shots.length > 0 && (
             <div className="cy-module-media">
-              <ProjectShots shots={mod.shots} label={mod.title} eager={index === 0} />
+              {mod.shots.length >= 2 ? (
+                <ProjectSlider shots={mod.shots} label={mod.title} eager={index === 0} />
+              ) : (
+                <ProjectShots shots={mod.shots} label={mod.title} eager={index === 0} />
+              )}
             </div>
           )}
         </Reveal>

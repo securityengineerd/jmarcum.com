@@ -1,9 +1,10 @@
 import { Icon } from "@once-ui-system/core";
-import { contact, person, social } from "@/resources";
+import { contact, home, person, social } from "@/resources";
 import { PillButton, Reveal } from "./motion";
 
 export function ContactCTA() {
   const linkedin = social.find((s) => s.name === "LinkedIn")?.link;
+  const talkHref = home.availability.booking?.href ?? `mailto:${person.email}`;
   return (
     <Reveal className="cy-contact metal-panel" id="contact">
       <div className="cy-contact-inner">
@@ -11,7 +12,7 @@ export function ContactCTA() {
         <h2 className="font-display metal-text cy-contact-title">{contact.headline}</h2>
         <p className="cy-contact-body">{contact.body}</p>
         <div className="cy-actions">
-          <PillButton href={`mailto:${person.email}`}>Let’s talk</PillButton>
+          <PillButton href={talkHref}>Let’s talk</PillButton>
           {linkedin && (
             <PillButton href={linkedin} variant="ghost">
               LinkedIn

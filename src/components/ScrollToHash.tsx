@@ -1,23 +1,20 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
 
+/** Scroll to a #hash target after mount. Avoids useRouter so we don't
+ *  dispatch App Router actions during early hydration (can throw
+ *  "Router action dispatched before initialization" in Next.js 16). */
 export function ScrollToHash() {
-  const router = useRouter();
-
   useEffect(() => {
-    // Get the hash from the URL
     const hash = window.location.hash;
-    if (hash) {
-      // Remove the '#' symbol
-      const id = hash.replace("#", "");
-      const element = document.getElementById(id);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
+    if (!hash) return;
+    const id = hash.replace("#", "");
+    const element = document.getElementById(id);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
     }
-  }, [router]);
+  }, []);
 
   return null;
 }

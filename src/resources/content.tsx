@@ -76,9 +76,37 @@ const home: Home = {
     "Security engineer with 10+ years in security engineering and architecture. Security tools, projects and work history.",
   eyebrow: "Cybersecurity portfolio",
   headlineLines: ["Security engineer", "Security architect"],
-  tagline: "Security architecture · Detection & response · Linux automation",
+  quotes: [
+    "In the age of AI, security is architecture — not a control you bolt on later.",
+    "Treat every model, agent, and identity as a new attack surface with blast radius.",
+    "Enterprise defense wins when humans and machines share one standard of accountability.",
+    "AI accelerates everything — including the cost of a bad security decision.",
+    "In the age of AI, remediation has to be automated — agents don’t sleep, and reactive patching can’t keep up.",
+  ],
+  tagline: "Architecture · Monitoring & Detection · AI · Automation",
   headline: <>Security architecture, detection &amp; response, and the tools that run them</>,
-  availability: { kicker: "Available for", highlight: "New opportunities" },
+  availability: {
+    kicker: "Available for",
+    highlight: "New opportunities",
+    booking: {
+      label: "Book a meeting",
+      href: "https://cal.com/joshuamarcum/30-minute-meeting?user=joshuamarcum",
+    },
+  },
+  specialties: [
+    { name: "Microsoft 365", icon: "microsoft" },
+    { name: "Azure", icon: "azure" },
+    { name: "AWS", icon: "aws" },
+    { name: "Cloudflare", icon: "cloudflare" },
+    { name: "Splunk", icon: "splunk" },
+    { name: "Wazuh", icon: "wazuh" },
+    { name: "Tenable / Nessus", icon: "tenable" },
+    { name: "CrowdStrike", icon: "crowdstrike" },
+    { name: "Defender", icon: "defender" },
+    { name: "Docker", icon: "docker" },
+    { name: "Ansible", icon: "ansible" },
+    { name: "VMware", icon: "vmware" },
+  ],
   /**
    * Stats (same figures and reasoning as the cyber portfolio):
    *   • 10+ years in security — LinkedIn About ("10+ years in security
@@ -126,8 +154,8 @@ const about: About = {
     display: true,
   },
   calendar: {
-    display: false, // TODO (optional): set a booking link (e.g. cal.com) and turn this on
-    link: "",
+    display: true,
+    link: "https://cal.com/joshuamarcum/30-minute-meeting?user=joshuamarcum",
   },
   intro: {
     display: true,
@@ -142,22 +170,13 @@ const about: About = {
         <p>
           I've spent more than a decade on the defensive side of enterprise security — from Wells
           Fargo infrastructure projects and multi-cloud incident response at Lumen (formerly
-          CenturyLink), to modernizing cyber-defense platforms at Blue Cross Blue Shield and senior
-          security engineering at Isagenix.
+          CenturyLink), modernizing cyber-defense platforms at Blue Cross Blue Shield, to building a 
+          security operations center from the ground up at Isagenix.
         </p>
         <p>
           I like problems where security and engineering meet: hardening Linux fleets, wiring
-          identity (Okta, Microsoft Entra ID) into the tools people use every day, automating
-          certificate and blocklist lifecycles, and building platforms like Master Forge and OPCON when
-          the off-the-shelf option doesn't fit.
-        </p>
-        <p>
-          Off the clock I run Arch and NixOS on ZFS with Secure Boot, and a self-hosted Traefik /
-          Prometheus / Grafana stack — the same habits of reproducibility and observability I bring
-          to production.
-        </p>
-        <p>
-          <Todo>add a sentence about what you're looking for next (team size, remote/hybrid, domains).</Todo>
+          identity providers into the tools people use every day, automating lifecycle management, 
+          and building platforms and tools when the off-the-shelf option doesn't fit.
         </p>
       </>
     ),
@@ -172,11 +191,26 @@ const about: About = {
         role: "Senior Security Engineer",
         location: "Gilbert, AZ",
         current: true,
-        summary: <Todo>one-line summary of your scope at Isagenix.</Todo>,
+        summary: (
+          <>
+            Led company from no formal security posture to a structured proactive program, documented
+            standard operating procedures, and a working vulnerability management program. By
+            bringing security operations in-house and retiring our outsourced provider and
+            SentinelOne, we were able to budget for purchase of Palo Alto Cortex XDR and still cut costs by
+            $21,000+ a month.
+          </>
+        ),
         achievements: [
-          <Todo key="1">highlight #1 (the LinkedIn description for this role wasn't publicly visible).</Todo>,
-          <Todo key="2">highlight #2</Todo>,
-          <Todo key="3">highlight #3</Todo>,
+          <>
+            Deployed Wazuh on Kubernetes to keep detection running until Cortex XDR was approved, and built out
+            its monitoring and detection rules.
+          </>,
+          <>
+            Rolled out passwordless sign-in with FIDO2 security keys and Windows Hello for
+            Business, a clear win for both security and the user experience.
+          </>,
+          <>Automated baseline configurations for Linux hosts with Ansible.</>,
+          <>Migrated on-prem infrastructure monitoring from SolarWinds to Zabbix, allowing the company to save a significant amount of money on monitoring expenditures.</>,
         ],
         tags: [],
         images: [],
@@ -471,7 +505,7 @@ const gallery: Gallery = {
 /** Closing call-to-action shown on Home, Projects and About. */
 const contact = {
   kicker: "Contact",
-  headline: "Let's secure something extraordinary",
+  headline: "Let's build something extraoridinary",
   body: "Open to security architecture and senior security engineering roles.",
 };
 
