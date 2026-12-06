@@ -12,6 +12,7 @@ features:
   - "Automatic extraction of indicators such as IP addresses and hostnames"
   - "Ticket workflow with status, assignee, priority, containment, outcome and kill-chain stage"
   - "Keyboard-driven queue: j/k to move, enter to open, e to take, c to close"
+  - "Per-user display timezone and color schemes, including a light Daylight theme"
 stack: ["springboot", "kotlin", "vite", "react", "docker"]
 aspect: "1374 / 987"
 images:
@@ -20,6 +21,12 @@ shots:
   - webp: "/images/projects/event-horizon/eventhorizon-queue.webp"
     jpg: "/images/projects/event-horizon/eventhorizon-queue.jpg"
     alt: "Event Horizon ticket queue with an open ticket showing AI triage, AI summary and extracted indicators"
+  - webp: "/images/projects/event-horizon/eventhorizon-ticket.webp"
+    jpg: "/images/projects/event-horizon/eventhorizon-ticket.jpg"
+    alt: "Event Horizon queue with classification and confidence columns above a ticket's properties and triage"
+  - webp: "/images/projects/event-horizon/eventhorizon-profile.webp"
+    jpg: "/images/projects/event-horizon/eventhorizon-profile.jpg"
+    alt: "Event Horizon profile settings with display timezone and color schemes in the Daylight theme"
 ---
 
 ## Overview
@@ -34,6 +41,7 @@ Event Horizon is a **security orchestration, automation and response (SOAR)** pl
 - **Indicator extraction** that pulls IP addresses and hostnames out of the alert
 - **Ticket workflow** with status, assignee, priority, containment, outcome and cyber kill chain stage, plus Work, Notes and Evidence tabs
 - **Keyboard shortcuts** for working the queue quickly (j/k to move, enter to open, e to take, c to close)
+- **Personal workspace settings**: timestamps default to UTC with a per-user display timezone, and color schemes (Midnight, Obsidian, Forest, Copper and the light Daylight theme)
 
 ## Built with
 
