@@ -33,10 +33,22 @@ export function ProjectSlider({
   shots,
   label,
   eager,
+  compact,
+  aspect,
+  autoplayOffset = 0,
+  keyboard = true,
 }: {
   shots: Shot[];
   label: string;
   eager?: boolean;
+  /** Tighter chrome for project cards. */
+  compact?: boolean;
+  /** CSS aspect-ratio for each frame, e.g. "960 / 991". */
+  aspect?: string;
+  /** Extra ms before the first autoplay tick, so multiple sliders stay out of lockstep. */
+  autoplayOffset?: number;
+  /** When false, arrow keys only work inside the lightbox. Default scopes keys to hover/focus. */
+  keyboard?: boolean;
 }) {
   const reduce = useReducedMotion();
   const total = shots.length;
@@ -44,8 +56,10 @@ export function ProjectSlider({
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [hot, setHot] = useState(false);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const suppressScroll = useRef(false);
+  const firstTick = useRef(true);
 
   const shot = shots[active] ?? shots[0];
 
@@ -80,19 +94,29 @@ export function ProjectSlider({
 
   useEffect(() => {
     if (open || paused || reduce || total < 2) return;
-    const id = window.setTimeout(() => step(1), AUTOPLAY_MS);
+    const delay = AUTOPLAY_MS + (firstTick.current ? autoplayOffset : 0);
+    const id = window.setTimeout(() => {
+      firstTick.current = false;
+      step(1);
+    }, delay);
     return () => window.clearTimeout(id);
-  }, [active, open, paused, reduce, step, total]);
+  }, [active, autoplayOffset, open, paused, reduce, step, total]);
 
   useEffect(() => {
-    if (open) return;
+    if (open || total < 2 || !keyboard || !hot) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "ArrowRight") step(1);
-      if (event.key === "ArrowLeft") step(-1);
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        step(1);
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        step(-1);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, step]);
+  }, [hot, keyboard, open, step, total]);
 
   useEffect(() => {
     if (!open) return;
@@ -134,14 +158,29 @@ export function ProjectSlider({
 
   return (
     <div
-      className="cy-slider"
+      className={`cy-slider${compact ? " is-compact" : ""}${total < 2 ? " is-solo" : ""}`}
+      style={aspect ? ({ "--cy-slider-aspect": aspect } as React.CSSProperties) : undefined}
       aria-roledescription="carousel"
       aria-label={`${label} screenshots`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
+      onClick={(event) => event.stopPropagation()}
+      onPointerDown={(event) => event.stopPropagation()}
+      onMouseEnter={() => {
+        setPaused(true);
+        setHot(true);
+      }}
+      onMouseLeave={() => {
+        setPaused(false);
+        setHot(false);
+      }}
+      onFocusCapture={() => {
+        setPaused(true);
+        setHot(true);
+      }}
       onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setPaused(false);
+          setHot(false);
+        }
       }}
     >
       <div className="cy-slider-viewport">
@@ -155,7 +194,8 @@ export function ProjectSlider({
                 className={`cy-slider-card${focused ? " is-active" : ""}`}
                 aria-label={`Enlarge screenshot: ${item.alt}`}
                 aria-current={focused ? "true" : undefined}
-                onClick={() => {
+                onClick={(event) => {
+                  event.stopPropagation();
                   if (index !== active) {
                     goTo(index);
                     return;
@@ -171,43 +211,60 @@ export function ProjectSlider({
           })}
         </div>
 
-        <button
-          type="button"
-          className="cy-slider-arrow is-prev"
-          aria-label="Previous screenshot"
-          onClick={() => step(-1)}
-        >
-          <Icon name="chevronLeft" size="s" />
-        </button>
-        <button
-          type="button"
-          className="cy-slider-arrow is-next"
-          aria-label="Next screenshot"
-          onClick={() => step(1)}
-        >
-          <Icon name="chevronRight" size="s" />
-        </button>
+        {total >= 2 && (
+          <>
+            <button
+              type="button"
+              className="cy-slider-arrow is-prev"
+              aria-label="Previous screenshot"
+              onClick={(event) => {
+                event.stopPropagation();
+                step(-1);
+              }}
+            >
+              <Icon name="chevronLeft" size="s" />
+            </button>
+            <button
+              type="button"
+              className="cy-slider-arrow is-next"
+              aria-label="Next screenshot"
+              onClick={(event) => {
+                event.stopPropagation();
+                step(1);
+              }}
+            >
+              <Icon name="chevronRight" size="s" />
+            </button>
+          </>
+        )}
       </div>
 
       <div className="cy-slider-footer">
-        <div className="cy-slider-dots" role="tablist" aria-label={`${label} screenshots`}>
-          {shots.map((item, index) => (
-            <button
-              key={item.jpg}
-              type="button"
-              role="tab"
-              aria-selected={index === active}
-              aria-label={item.alt}
-              className={`cy-slider-dot${index === active ? " is-active" : ""}`}
-              onClick={() => goTo(index)}
-            />
-          ))}
-        </div>
+        {total >= 2 && (
+          <div className="cy-slider-dots" role="tablist" aria-label={`${label} screenshots`}>
+            {shots.map((item, index) => (
+              <button
+                key={item.jpg}
+                type="button"
+                role="tab"
+                aria-selected={index === active}
+                aria-label={item.alt}
+                className={`cy-slider-dot${index === active ? " is-active" : ""}`}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  goTo(index);
+                }}
+              />
+            ))}
+          </div>
+        )}
         <p className="cy-slider-caption" aria-live="polite">
           {shot.alt}
-          <span className="cy-slider-count">
-            {active + 1} / {total}
-          </span>
+          {total >= 2 && (
+            <span className="cy-slider-count">
+              {active + 1} / {total}
+            </span>
+          )}
         </p>
       </div>
 

@@ -2,8 +2,10 @@ import Link from "next/link";
 import { Icon } from "@once-ui-system/core";
 import { iconLabels, type IconName } from "@/resources/icons";
 import type { Metadata } from "@/utils/utils";
+import { galleryShots } from "@/utils/shots";
 import { HoverCard } from "./motion";
 import { ProjectShots } from "./ProjectShots";
+import { ProjectSlider } from "./ProjectSlider";
 import { ProjectVisual } from "./ProjectVisual";
 
 /** Glass project card in the cyber style (screenshot/gallery on top, details below). */
@@ -20,11 +22,24 @@ export function ProjectCard({
 }) {
   const href = `/work/${slug}`;
   const showSubtitle = metadata.subtitle && metadata.subtitle !== metadata.status;
+  const shots = galleryShots(metadata);
+  // Stable autoplay stagger so two cards on one page don't advance in lockstep.
+  let autoplayOffset = 0;
+  for (let i = 0; i < slug.length; i++) autoplayOffset = (autoplayOffset + slug.charCodeAt(i) * (i + 1)) % 1800;
   return (
     <HoverCard className="cy-card glass">
       <div className="cy-card-media">
-        {metadata.shots.length > 0 ? (
-          <ProjectShots shots={metadata.shots} label={metadata.title} eager={priority} aspect={metadata.aspect} />
+        {shots.length >= 2 ? (
+          <ProjectSlider
+            shots={shots}
+            label={metadata.title}
+            eager={priority}
+            compact
+            aspect={metadata.aspect}
+            autoplayOffset={autoplayOffset}
+          />
+        ) : shots.length > 0 ? (
+          <ProjectShots shots={shots} label={metadata.title} eager={priority} aspect={metadata.aspect} />
         ) : (
           <ProjectVisual slug={slug} title={metadata.title} icon={metadata.icon} />
         )}

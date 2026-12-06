@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getProjects, type Metadata as ProjectMeta, type Shot } from "@/utils/utils";
+import { getProjects } from "@/utils/utils";
+import { galleryShots } from "@/utils/shots";
 import { Icon, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, person, work } from "@/resources";
 import { iconLabels, type IconName } from "@/resources/icons";
@@ -20,18 +21,6 @@ import {
   StaggerItem,
 } from "@/components/cyber";
 import { Metadata } from "next";
-
-/** Hero gallery: project shots plus unique module shots so coverflow can show. */
-function galleryShots(metadata: ProjectMeta): Shot[] {
-  const seen = new Set<string>();
-  const out: Shot[] = [];
-  for (const shot of [...metadata.shots, ...metadata.modules.flatMap((m) => m.shots)]) {
-    if (seen.has(shot.jpg)) continue;
-    seen.add(shot.jpg);
-    out.push(shot);
-  }
-  return out;
-}
 
 // Static export: only the slugs returned below are built; anything else is a 404.
 export const dynamicParams = false;
