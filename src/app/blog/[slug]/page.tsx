@@ -1,0 +1,128 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import { getBlogPosts } from "@/utils/utils";
+import { Icon, Meta, Schema } from "@once-ui-system/core";
+import { baseURL, about, blog, person } from "@/resources";
+import { formatDate } from "@/utils/formatDate";
+import { ScrollToHash, CustomMDX } from "@/components";
+import { ContactCTA, HeroItem, HeroSequence, PostCard, Reveal, SectionHeading, Stagger, StaggerItem } from "@/components/cyber";
+import { Metadata } from "next";
+
+// Static export: only the slugs returned below are built; anything else is a 404.
+export const dynamicParams = false;
+
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  return getBlogPosts().map((post) => ({ slug: post.slug }));
+}
+
+function findPost(slug: string | string[]) {
+  const slugPath = Array.isArray(slug) ? slug.join("/") : slug || "";
+  return getBlogPosts().find((post) => post.slug === slugPath);
+}
+
+function postTag(tag: unknown): string | undefined {
+  if (typeof tag === "string" && tag.trim()) return tag;
+  if (Array.isArray(tag) && typeof tag[0] === "string" && tag[0].trim()) return tag[0];
+  return undefined;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string | string[] }>;
+}): Promise<Metadata> {
+  const post = findPost((await params).slug);
+  if (!post) return {};
+
+  const metadata = Meta.generate({
+    title: post.metadata.title,
+    description: post.metadata.summary,
+    baseURL: baseURL,
+    image: post.metadata.image || "/images/og/home.png",
+    path: `${blog.path}/${post.slug}`,
+  });
+  // Meta.generate writes a canonical only alongside language alternates.
+  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
+}
+
+export default async function BlogPost({
+  params,
+}: {
+  params: Promise<{ slug: string | string[] }>;
+}) {
+  const post = findPost((await params).slug);
+  if (!post) notFound();
+
+  const { metadata } = post;
+  const tag = postTag(metadata.tag);
+  const related = getBlogPosts()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 2);
+
+  return (
+    <div className="cy-page">
+      <Schema
+        as="blogPosting"
+        baseURL={baseURL}
+        path={`${blog.path}/${post.slug}`}
+        title={metadata.title}
+        description={metadata.summary}
+        datePublished={metadata.publishedAt}
+        dateModified={metadata.publishedAt}
+        image={metadata.image || "/images/og/home.png"}
+        author={{
+          name: person.name,
+          url: `${baseURL}${about.path}`,
+          image: `${baseURL}${person.avatar}`,
+        }}
+      />
+      <article className="cy-project">
+        <HeroSequence className="cy-project-head">
+          <HeroItem>
+            <Link href={blog.path} className="cy-back">
+              <Icon name="chevronLeft" size="xs" /> {blog.label}
+            </Link>
+          </HeroItem>
+          <HeroItem>
+            <div className="cy-post-head-meta">
+              {tag && <span className="cy-status">{tag}</span>}
+              {metadata.publishedAt && (
+                <time className="cy-post-date" dateTime={metadata.publishedAt}>
+                  {formatDate(metadata.publishedAt)}
+                </time>
+              )}
+            </div>
+          </HeroItem>
+          <HeroItem>
+            <h1 className="font-display metal-text cy-h cy-h-l">{metadata.title}</h1>
+          </HeroItem>
+          {metadata.summary && (
+            <HeroItem>
+              <p className="cy-project-tagline">{metadata.summary}</p>
+            </HeroItem>
+          )}
+        </HeroSequence>
+
+        <Reveal className="cy-article">
+          <CustomMDX source={post.content} />
+        </Reveal>
+      </article>
+
+      {related.length > 0 && (
+        <section aria-labelledby="more-posts">
+          <SectionHeading id="more-posts" kicker={blog.kicker} title="More writing" size="m" />
+          <Stagger className="cy-post-list">
+            {related.map((p) => (
+              <StaggerItem key={p.slug}>
+                <PostCard slug={p.slug} metadata={p.metadata} />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </section>
+      )}
+
+      <ContactCTA />
+      <ScrollToHash />
+    </div>
+  );
+}

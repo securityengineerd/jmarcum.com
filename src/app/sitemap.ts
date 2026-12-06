@@ -1,4 +1,4 @@
-import { getPosts } from "@/utils/utils";
+import { getBlogPosts, getPosts } from "@/utils/utils";
 import { baseURL, routes as routesConfig } from "@/resources";
 
 // Generated once at build time for the static export.
@@ -10,6 +10,13 @@ export default async function sitemap() {
     lastModified: post.metadata.publishedAt,
   }));
 
+  const posts = routesConfig["/blog"]
+    ? getBlogPosts().map((post) => ({
+        url: `${baseURL}/blog/${post.slug}/`,
+        lastModified: post.metadata.publishedAt,
+      }))
+    : [];
+
   const activeRoutes = Object.keys(routesConfig).filter(
     (route) => routesConfig[route as keyof typeof routesConfig],
   );
@@ -19,5 +26,5 @@ export default async function sitemap() {
     lastModified: new Date().toISOString().split("T")[0],
   }));
 
-  return [...routes, ...works];
+  return [...routes, ...works, ...posts];
 }

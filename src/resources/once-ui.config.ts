@@ -21,10 +21,10 @@ const routes: RoutesConfig = {
   "/": true,
   "/about": true,
   "/work": true,
-  // Blog and gallery pages were removed for this build (no posts / photos yet).
-  // To bring one back, restore src/app/blog or src/app/gallery from upstream
-  // magic-portfolio and set its route to true.
-  "/blog": false,
+  "/blog": true,
+  // Gallery pages were removed for this build (no photos yet).
+  // To bring it back, restore src/app/gallery from upstream magic-portfolio
+  // and set this route to true.
   "/gallery": false,
 };
 

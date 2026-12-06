@@ -1415,3 +1415,47 @@ a.cy-back:hover { color: var(--cy-silver); }
 }
 .cy-module-media .cy-shots-thumb { height: 4.5rem; }
 .cy-module-media .cy-slider-frame { aspect-ratio: 954 / 720; }
+
+/* ── Blog ───────────────────────────────────────────────────────────────── */
+.cy-post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.cy-post-card .cy-card-head {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.cy-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+}
+.cy-post-date {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cy-dim);
+}
+.cy-post-card .cy-card-title {
+  font-size: 1.2rem;
+  line-height: 1.35;
+}
+.cy-post-more {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cy-silver);
+}
+.cy-post-card:hover .cy-post-more {
+  color: var(--cy-accent);
+}
+.cy-post-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+}

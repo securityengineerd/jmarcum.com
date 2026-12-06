@@ -4,6 +4,7 @@ export { ProjectShots } from "./ProjectShots";
 export { ProjectSlider } from "./ProjectSlider";
 export { ProjectVisual } from "./ProjectVisual";
 export { ProjectCard } from "./ProjectCard";
+export { PostCard } from "./PostCard";
 export { Stats } from "./Stats";
 export { SpecialtyStrip } from "./SpecialtyStrip";
 export { HeadlineQuotes } from "./HeadlineQuotes";

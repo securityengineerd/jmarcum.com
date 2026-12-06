@@ -23,7 +23,7 @@ function isRouteEnabled(pathname: string | null): boolean {
     return routes[path as keyof typeof routes];
   }
 
-  const dynamicRoutes = ["/work"] as const;
+  const dynamicRoutes = ["/work", "/blog"] as const;
   for (const route of dynamicRoutes) {
     if (path.startsWith(route) && routes[route]) {
       return true;

@@ -197,6 +197,7 @@ body::before {
 /* MDX article typography on project pages. */
 .cy-article {
   color: var(--cy-muted);
+  max-width: 46rem;
 }
 .cy-article h2,
 .cy-article h3 {

@@ -112,6 +112,14 @@ function getMDXData(dir: string) {
   });
 }
 
+/** Blog posts, newest first. */
+export function getBlogPosts() {
+  return getPosts(["src", "app", "blog", "posts"]).sort(
+    (a, b) =>
+      new Date(b.metadata.publishedAt).getTime() - new Date(a.metadata.publishedAt).getTime(),
+  );
+}
+
 /** Projects in display order (frontmatter `order`, then newest first). */
 export function getProjects() {
   return getPosts(["src", "app", "work", "projects"]).sort(

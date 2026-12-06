@@ -473,13 +473,15 @@ const about: About = {
   },
 };
 
-// Blog is disabled (route set to false in once-ui.config.ts; pages removed).
-// Kept so the shared types/config still compile.
+// Posts live in src/app/blog/posts. The /blog route is enabled in once-ui.config.ts.
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: "Writing",
-  description: `Writing by ${person.name}`,
+  title: `Writing – ${person.name}`,
+  description: `Tutorials and notes on security engineering by ${person.name}`,
+  kicker: "Blog",
+  heading: "Writing",
+  intro: "Tutorials and notes on security engineering.",
 };
 
 const work: Work = {

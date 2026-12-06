@@ -254,7 +254,14 @@ export interface About extends BasePageConfig {
  * Blog page configuration.
  * @description Configuration for the Blog page, including metadata and navigation label.
  */
-export interface Blog extends BasePageConfig {}
+export interface Blog extends BasePageConfig {
+  /** Small uppercase line above the page heading */
+  kicker: string;
+  /** Page heading */
+  heading: string;
+  /** Intro sentence */
+  intro: string;
+}
 
 /**
  * Work/projects page configuration.
