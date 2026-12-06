@@ -52,6 +52,8 @@ export type Metadata = {
   image?: string;
   images: string[];
   tag?: string;
+  /** Icon names from src/resources/icons.ts shown on the post card. */
+  tech: string[];
   team: Team[];
   link?: string;
 };
@@ -91,6 +93,9 @@ function readMDXFile(filePath: string) {
     image: data.image || "",
     images: data.images || [],
     tag: data.tag || [],
+    tech: Array.isArray(data.tech)
+      ? data.tech.filter((t: unknown): t is string => typeof t === "string" && t.trim().length > 0)
+      : [],
     team: data.team || [],
     link: data.link || "",
   };

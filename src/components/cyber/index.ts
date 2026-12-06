@@ -5,6 +5,8 @@ export { ProjectSlider } from "./ProjectSlider";
 export { ProjectVisual } from "./ProjectVisual";
 export { ProjectCard } from "./ProjectCard";
 export { PostCard } from "./PostCard";
+export { SpotlightGrid, SpotlightCard } from "./SpotlightGrid";
+export { TechIcons } from "./TechIcons";
 export { Stats } from "./Stats";
 export { SpecialtyStrip } from "./SpecialtyStrip";
 export { HeadlineQuotes } from "./HeadlineQuotes";

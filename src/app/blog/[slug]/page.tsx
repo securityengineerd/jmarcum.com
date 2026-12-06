@@ -5,7 +5,7 @@ import { Icon, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, blog, person } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
 import { ScrollToHash, CustomMDX } from "@/components";
-import { ContactCTA, HeroItem, HeroSequence, PostCard, Reveal, SectionHeading, Stagger, StaggerItem } from "@/components/cyber";
+import { ContactCTA, HeroItem, HeroSequence, PostCard, Reveal, SectionHeading, SpotlightGrid, Stagger, StaggerItem, TechIcons } from "@/components/cyber";
 import { Metadata } from "next";
 
 // Static export: only the slugs returned below are built; anything else is a 404.
@@ -101,6 +101,11 @@ export default async function BlogPost({
               <p className="cy-project-tagline">{metadata.summary}</p>
             </HeroItem>
           )}
+          {metadata.tech.length > 0 && (
+            <HeroItem>
+              <TechIcons ids={metadata.tech} className="cy-stack cy-post-tech cy-post-tech-header" />
+            </HeroItem>
+          )}
         </HeroSequence>
 
         <Reveal className="cy-article">
@@ -111,13 +116,15 @@ export default async function BlogPost({
       {related.length > 0 && (
         <section aria-labelledby="more-posts">
           <SectionHeading id="more-posts" kicker={blog.kicker} title="More writing" size="m" />
-          <Stagger className="cy-post-list">
-            {related.map((p) => (
-              <StaggerItem key={p.slug}>
-                <PostCard slug={p.slug} metadata={p.metadata} />
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <SpotlightGrid>
+            <Stagger className={`cy-bento-grid ${related.length === 1 ? "cy-bento-grid--solo" : "cy-bento-grid--duo"}`}>
+              {related.map((p) => (
+                <StaggerItem key={p.slug} className="cy-bento-item">
+                  <PostCard slug={p.slug} metadata={p.metadata} />
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </SpotlightGrid>
         </section>
       )}
 

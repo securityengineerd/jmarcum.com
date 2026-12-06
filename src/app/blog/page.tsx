@@ -1,7 +1,15 @@
 import { Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, blog, person } from "@/resources";
 import { getBlogPosts } from "@/utils/utils";
-import { ContactCTA, PostCard, SectionHeading, Stagger, StaggerItem } from "@/components/cyber";
+import { ContactCTA, PostCard, SectionHeading, SpotlightGrid, Stagger, StaggerItem } from "@/components/cyber";
+
+
+function gridMod(count: number): string {
+  if (count <= 1) return "cy-bento-grid--solo";
+  if (count === 2) return "cy-bento-grid--duo";
+  if (count === 3) return "cy-bento-grid--trio";
+  return "cy-bento-grid--many";
+}
 
 export async function generateMetadata() {
   const metadata = Meta.generate({
@@ -37,13 +45,18 @@ export default function Blog() {
         {posts.length === 0 ? (
           <p className="cy-section-intro">No posts yet.</p>
         ) : (
-          <Stagger className="cy-post-list">
-            {posts.map((post) => (
-              <StaggerItem key={post.slug}>
-                <PostCard slug={post.slug} metadata={post.metadata} />
-              </StaggerItem>
-            ))}
-          </Stagger>
+          <SpotlightGrid>
+            <Stagger className={`cy-bento-grid ${gridMod(posts.length)}`}>
+              {posts.map((post, index) => (
+                <StaggerItem
+                  key={post.slug}
+                  className={index === 0 ? "cy-bento-item cy-bento-item--featured" : "cy-bento-item"}
+                >
+                  <PostCard slug={post.slug} metadata={post.metadata} featured={index === 0} />
+                </StaggerItem>
+              ))}
+            </Stagger>
+          </SpotlightGrid>
         )}
       </section>
 
