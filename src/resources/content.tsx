@@ -477,10 +477,10 @@ const about: About = {
 const blog: Blog = {
   path: "/blog",
   label: "Blog",
-  title: `Writing – ${person.name}`,
+  title: `Posts – ${person.name}`,
   description: `Tutorials and notes on security engineering by ${person.name}`,
   kicker: "Blog",
-  heading: "Writing",
+  heading: "Posts",
   intro: "Tutorials and notes on security engineering.",
 };
 
