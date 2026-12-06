@@ -24,7 +24,7 @@ export function ProjectCard({
     <HoverCard className="cy-card glass">
       <div className="cy-card-media">
         {metadata.shots.length > 0 ? (
-          <ProjectShots shots={metadata.shots} label={metadata.title} eager={priority} />
+          <ProjectShots shots={metadata.shots} label={metadata.title} eager={priority} aspect={metadata.aspect} />
         ) : (
           <ProjectVisual slug={slug} title={metadata.title} icon={metadata.icon} />
         )}

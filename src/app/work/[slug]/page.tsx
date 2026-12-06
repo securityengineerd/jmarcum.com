@@ -121,7 +121,7 @@ export default async function Project({
           {heroShots.length >= 2 ? (
             <ProjectSlider shots={heroShots} label={metadata.title} eager />
           ) : heroShots.length > 0 ? (
-            <ProjectShots shots={heroShots} label={metadata.title} eager />
+            <ProjectShots shots={heroShots} label={metadata.title} eager aspect={metadata.aspect} />
           ) : (
             <ProjectVisual slug={post.slug} title={metadata.title} icon={metadata.icon} />
           )}

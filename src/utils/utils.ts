@@ -21,6 +21,8 @@ export type ProjectModule = {
   description?: string;
   features: string[];
   shots: Shot[];
+  /** CSS aspect-ratio for this module's gallery, e.g. "960 / 991". */
+  aspect?: string;
 };
 
 
@@ -42,6 +44,8 @@ export type Metadata = {
   includes?: string;
   /** Named modules on a combined project page (each may have its own gallery). */
   modules: ProjectModule[];
+  /** CSS aspect-ratio for this project's gallery, e.g. "960 / 991". */
+  aspect?: string;
   subtitle?: string;
   publishedAt: string;
   summary: string;
@@ -80,6 +84,7 @@ function readMDXFile(filePath: string) {
     shots: data.shots || [],
     includes: data.includes || undefined,
     modules: data.modules || [],
+    aspect: data.aspect || undefined,
     subtitle: data.subtitle || "",
     publishedAt: data.publishedAt,
     summary: data.summary || "",

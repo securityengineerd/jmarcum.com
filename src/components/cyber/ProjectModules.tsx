@@ -30,7 +30,7 @@ export function ProjectModules({ modules }: { modules: ProjectModule[] }) {
               {mod.shots.length >= 2 ? (
                 <ProjectSlider shots={mod.shots} label={mod.title} eager={index === 0} />
               ) : (
-                <ProjectShots shots={mod.shots} label={mod.title} eager={index === 0} />
+                <ProjectShots shots={mod.shots} label={mod.title} eager={index === 0} aspect={mod.aspect} />
               )}
             </div>
           )}
