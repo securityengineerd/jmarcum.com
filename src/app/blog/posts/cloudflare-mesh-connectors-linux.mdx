@@ -1,0 +1,314 @@
+---
+title: "Deploying Cloudflare Mesh nodes on Linux so WARP users can reach internal apps"
+publishedAt: "2026-12-06"
+summary: "A hands-on walkthrough for installing Cloudflare Mesh nodes (formerly WARP Connector) on Debian, Ubuntu and RHEL hosts, advertising a private subnet, and locking it down with Split Tunnels and Gateway network policies, plus the problems I hit along the way."
+tag: "Cloudflare"
+---
+
+If you already use Cloudflare One (Zero Trust) and your users already run the Cloudflare One Client (WARP), a Mesh node is the piece that lets those users reach servers that live on a private network, without opening inbound ports and without a traditional VPN concentrator.
+
+This post walks through deploying a Mesh node on a Linux host, advertising a private subnet through it, and restricting who can use it. Commands and menu paths come from Cloudflare's current documentation, which is linked in the references at the end. Where the docs are silent and I'm describing something I observed myself, I say so.
+
+## What Cloudflare calls this now
+
+The name has changed. Cloudflare's docs say that **Cloudflare Mesh** was previously known as WARP Connector (and peer-to-peer connectivity), and that existing WARP Connectors are now called **Mesh nodes**. Existing deployments continue to work without migration.
+
+Two things are worth knowing up front:
+
+- A Mesh node is just the Cloudflare One Client running in headless mode on a Linux server. It registers with a connector token instead of a user login, and it joins your Mesh with its own Mesh IP.
+- The `warp-cli` command and the `warp-svc` service are still what you use on the host. The registration command is still `warp-cli connector new`.
+
+Also from the docs: Cloudflare Mesh is the default connector for private access. If you want to publish an HTTP application on the public Internet instead, use Cloudflare Tunnel.
+
+## How the pieces fit together
+
+```text
+ WARP user (laptop)                         Cloudflare                      Your network
+ +------------------+   encrypted tunnel   +---------------+   tunnel   +-------------------+
+ | Cloudflare One   | -------------------> | Gateway       | <--------- | Mesh node (Linux) |
+ | Client           |                      | policies,     |            | forwards packets  |
+ | Split Tunnels:   |                      | identity,     |            | to the subnet     |
+ | 192.0.2.0/24     |                      | posture       |            +---------+---------+
+ +------------------+                      +---------------+                      |
+                                                                                    v
+                                                                  internal app 192.0.2.50
+```
+
+The request flow, in prose:
+
+1. A user on the Cloudflare One Client tries to reach `192.0.2.50`.
+2. Split Tunnels on the client says that range goes through Cloudflare.
+3. Gateway evaluates your network policies, identity and device posture.
+4. If the traffic is allowed, Cloudflare sends it down the Mesh node's connection, and the node delivers it to the host on the local network.
+5. The reply has to find its way back to the Mesh node, which is why return routing matters (more on that below).
+
+The examples in this post use `192.0.2.0/24`, a documentation-only range, as the private subnet. Substitute your own.
+
+## Prerequisites
+
+From the docs:
+
+- A Cloudflare account and a Zero Trust organization with an active subscription. The Free plan counts.
+- A client device that can enroll, such as a laptop or phone.
+- A Linux server for the node. Supported distributions are RHEL 9 (Cloudflare One Client 2026.6.822.0 or later), RHEL 10, Debian 12, Debian 13, Fedora 43, Fedora 44, and Ubuntu 22.04, 24.04 and 26.04 LTS. Rocky Linux and AlmaLinux are not on the list, and Cloudflare says it does not test Mesh nodes on them.
+- Hardware: AMD64 or ARM64, 3 vCPU minimum (4 recommended), 1 GB RAM minimum without a desktop (2 GB recommended), 250 MiB of disk minimum. The docs recommend an MTU of 1381.
+- The node's device profile must use **MASQUE**, which is the default protocol for the client. Hostname routes, IPv6 CIDR routes and high availability do not work if the profile uses WireGuard.
+
+Two cautions from the docs before you start:
+
+- Treat the node token as a secret. Anyone with it can register a host as that node. Don't commit it or paste it into tickets or chat.
+- Don't install the node on a host that runs its own DNS service (Active Directory DNS, Pi-hole, Unbound, BIND, dnsmasq). Mesh nodes run in Traffic and DNS mode, which redirects DNS queries on the host to Gateway and conflicts with those services. Put the node on a separate machine on the same subnet and route to the DNS server instead.
+
+## Step 1: Create the node and get its token
+
+In the dashboard:
+
+1. Go to **Networking > Mesh**.
+2. Select **Add participant > Add node**.
+3. Enter a name for the node, such as `mesh-01`.
+4. Select **Create node**.
+5. Choose **Debian / Ubuntu** or **RHEL**. The dashboard shows install and registration commands, with the token already in the registration command.
+
+The docs also show a CLI route. With the Cloudflare CLI (`cf`) signed in and `jq` installed:
+
+```bash
+NODE_ID=$(cf mesh nodes create --name mesh-01 | jq -r '.id')
+MESH_NODE_TOKEN=$(cf mesh nodes token get "$NODE_ID" | jq -r '.')
+```
+
+If the token request fails after the node was created, retry only the token command with the existing `NODE_ID`. Don't create the node a second time. If you sign in with an API token, the docs say it needs either the `Cloudflare One Connectors Write` or the `Cloudflare One Connector: WARP Write` permission.
+
+If this is the first Mesh node in your account, there are also required account settings (device enrollment, a device profile that uses Split Tunnels in Include mode, unique device IPs, and the Gateway proxy). The dashboard wizard configures those for new accounts. If you automate instead, the Mesh "Get started" page lists them and has API and Terraform examples.
+
+## Step 2: Turn on IP forwarding (only if the node will route a subnet)
+
+You don't need forwarding to reach the node by its own Mesh IP. You do need it if the node advertises CIDR routes, because then it is passing packets between Cloudflare and your local network. The docs give this persistent version, which you can run before or after connecting:
+
+```bash
+printf 'net.ipv4.ip_forward = 1\nnet.ipv6.conf.all.forwarding = 1\nnet.ipv6.conf.all.accept_ra = 2\n' | sudo tee /etc/sysctl.d/99-zzz-cloudflare-warp-connector.conf &&
+sudo sysctl --system
+```
+
+What those three settings do, per the docs:
+
+- `net.ipv4.ip_forward = 1` forwards IPv4 packets between interfaces.
+- `net.ipv6.conf.all.forwarding = 1` forwards IPv6 packets between interfaces.
+- `net.ipv6.conf.all.accept_ra = 2` keeps accepting IPv6 router advertisements after forwarding is on. Without it, the host can lose IPv6 routes.
+
+The `99-zzz-` prefix makes the file load last so other files in `/etc/sysctl.d/` can't override it. The docs warn that older installs used `sysctl -w`, which doesn't survive a reboot. If a node loses route connectivity after a restart, that is the first thing to check.
+
+If the host is in a cloud VPC, you may also need provider settings: enable IP forwarding on GCP and Azure, or disable source/destination checking on AWS.
+
+## Step 3: Install the package
+
+Since client version 2026.9 there is a headless package named `cloudflare-mesh`. It contains the daemon and command-line tools without the GUI. The `cloudflare-warp` package has the same daemon plus the GUI, and the two cannot be installed at the same time. Install from the repository rather than downloading the standalone `.rpm`, so dependencies resolve.
+
+### Debian and Ubuntu
+
+```bash
+curl -fsSL https://pkg.cloudflareclient.com/pubkey.gpg | sudo gpg --yes --dearmor -o /usr/share/keyrings/cloudflare-warp-archive-keyring.gpg
+
+echo "deb [signed-by=/usr/share/keyrings/cloudflare-warp-archive-keyring.gpg] https://pkg.cloudflareclient.com/ $(. /etc/os-release && echo $VERSION_CODENAME) main" | sudo tee /etc/apt/sources.list.d/cloudflare-client.list
+
+sudo apt-get update && sudo apt-get install -y cloudflare-mesh
+```
+
+`$VERSION_CODENAME` resolves to your release, for example `noble` or `trixie`, and that selects the right package build.
+
+### RHEL
+
+```bash
+curl -fsSL https://pkg.cloudflareclient.com/cloudflare-warp-ascii.repo | sudo tee /etc/yum.repos.d/cloudflare-warp.repo
+
+sudo dnf install -y cloudflare-mesh
+```
+
+If you do need the GUI package on RHEL, the docs say `cloudflare-warp` also requires EPEL (and CodeReady Builder), and they give the steps. If a RHEL install fails, run `dnf repolist` and confirm the `cloudflare-warp-stable` repository is enabled.
+
+## Step 4: Register and connect
+
+```bash
+sudo warp-cli --accept-tos connector new <MESH_NODE_TOKEN> && sudo warp-cli --accept-tos connect
+```
+
+What each part does, per the docs:
+
+- `connector new` registers the host as the Mesh node the token identifies. It does not enroll a user device.
+- `connect` connects the node to Cloudflare. The client reconnects automatically after reboots.
+- `--accept-tos` accepts the client terms without an interactive prompt.
+
+If you use the same token on more than one host, each host joins as a replica of the same node. That is how high availability works, and it is covered below. It also means you should be careful about which token goes on which host (see "What went wrong for me").
+
+## Step 5: Verify
+
+On the node:
+
+```bash
+warp-cli status
+```
+
+You want `Status update: Connected`. Then, in the dashboard under **Networking > Mesh**, confirm the node shows as **Online** and note its Mesh IP. With the CLI, `cf mesh nodes get <NODE_ID>` should report a `status` of `healthy`.
+
+The docs make a point that is easy to skim past: **a Connected status does not prove peers can reach the node.** From an enrolled client, test the protocol you actually care about:
+
+```bash
+nc -vz <MESH_IP> 22
+```
+
+## Step 6: Advertise the private subnet
+
+By default, a Mesh node is reachable only by its own Mesh IP. To make other hosts behind it reachable (servers, databases, printers, anything that can't run the client), add a route:
+
+1. Go to **Networking > Mesh** and select your node.
+2. Open the **Routes** tab and select **Add route**.
+3. Enter the private CIDR, for example `192.0.2.0/24`.
+4. Optionally add a description, and optionally pick a virtual network. The default virtual network is preselected.
+5. Select **Add route**.
+
+Within a virtual network, a CIDR can be assigned to only one Mesh node or Cloudflare Tunnel. If you need to route overlapping ranges at different sites, give each site's route its own virtual network. The same page covers IPv6 CIDR routes (MASQUE required) and hostname routes, which attract traffic for a hostname instead of an IP range. I cover hostname routes briefly near the end.
+
+## Step 7: Split Tunnels and device profiles
+
+For traffic to reach your advertised range, the range has to go through Cloudflare on **both** the node and the client devices. Split Tunnels is how you control that. Per the docs:
+
+- **Mesh node profile:** Include mode is recommended. Add the advertised CIDR to the include list. In Exclude mode, remove the CIDR (or its parent range) from the exclude list. The docs give the example that if you advertise `10.0.0.0/24` and exclude `10.0.0.0/8`, you have to remove the `/8` and re-add the parts you don't want tunneled.
+- **Client profiles:** repeat the same configuration on the device profiles your users get.
+
+To edit them, go to **Zero Trust > Team & Resources > Devices > Device profiles > General profiles**, find the profile, select **Configure**, then under **Split Tunnels** select **Manage**. Select **IP Address**, enter the CIDR, and save. The docs say new settings can take up to 10 minutes to propagate to devices.
+
+A few details on the node's own profile, from the Mesh "Get started" page and its API example:
+
+- It should use MASQUE and Traffic and DNS mode (the troubleshooting page says nodes must use Traffic and DNS mode).
+- It should include the Mesh IP range, `100.96.0.0/12`.
+- It matches the node's identity with `identity.email == "warp_connector@<TEAM_NAME>.cloudflareaccess.com"`, and it should sit above broader profiles. Profiles are evaluated top to bottom and the first match wins, so a broader profile above it will quietly take over your nodes.
+- A device profile can use either `include` or `exclude`, never both.
+
+If you use hostname routes, the docs additionally want `100.64.0.0/12` (the Cloudflare source IP range) routed through Cloudflare on both the node and the clients.
+
+## Step 8: Make sure replies can get back
+
+The node forwards inbound traffic to the subnet, but the hosts on that subnet also need a way to answer a Mesh client. The docs describe two cases:
+
+- **The node is the subnet's default gateway** (or sits on the router): nothing more to do.
+- **The node is a regular host on the subnet:** add a static route on the subnet's router for the Mesh range, `100.96.0.0/12`, with the node's local IP as the next hop.
+
+Skipping this is the classic "the route is there, the node is healthy, and nothing works" failure.
+
+## Step 9: Restrict who can use it with Gateway
+
+All Mesh traffic passes through Cloudflare, so Gateway network policies, device posture and identity can govern it. The docs put it this way: connectivity and access are separate, and a participant can be online while policy blocks its traffic.
+
+First, make sure the Gateway proxy is on for the protocols you use. Under **Traffic controls > Traffic settings**, turn on **Allow Secure Web Gateway to proxy traffic** and select TCP. UDP is also needed if you proxy to internal DNS resolvers, and ICMP is optional (useful for `ping` and `traceroute` as diagnostics, but don't use `ping` as your only test).
+
+Then build a default-deny pair of network policies. Go to **Zero Trust > Traffic controls > Firewall policies**, open the **Network** tab, and select **Add a network policy**. Cloudflare's own "restrict access to private networks" example is two policies, adapted here to this post's example range:
+
+1. **Allow company employees**: Destination IP in `192.0.2.0/24` AND User Email matches regex `.*@example.com`, action Allow.
+2. **Block everyone else**: Destination IP in `192.0.2.0/24`, action Block.
+
+Network policies are evaluated top to bottom and the first match applies, so the Allow policy must sit above the Block. You can narrow further with Destination Port or Protocol selectors, and you can add device posture with the Passed Device Posture Checks selector. The selector list also has a Traffic Destination selector with a `mesh` value, which the docs mark as beta.
+
+To see what is actually happening, look at **Zero Trust > Insights > Logs > Network logs**. Per the Mesh docs, traffic from a Mesh node uses the identity `warp_connector@<TEAM_NAME>.cloudflareaccess.com`, and client traffic appears under the enrolled user.
+
+## Step 10: Add a second node for high availability
+
+For production, the docs describe running multiple replicas of one node in active-passive mode. All replicas share the node's identity and advertise the same routes. If the active one goes down, Cloudflare promotes a standby.
+
+How it works:
+
+- Nodes created in the dashboard have high availability enabled by default. With the CLI, add `--ha true` at creation: `cf mesh nodes create --name mesh-01 --ha true`.
+- You install the client on a second Linux host and register it with the **same token** (the dashboard's **Add a replica** button shows the commands).
+- `cf mesh nodes connections list --node-id <NODE_ID>` shows each replica's `ha_status`, either `active` or `passive`.
+- You can promote a replica by hand with `cf mesh nodes failover <NODE_ID> --connector-id <CONNECTOR_ID>`, or from the dashboard with **Promote to active**.
+
+Limits you should plan around, all from the docs:
+
+- High availability is set when the node is created and cannot be changed afterward.
+- You need at least two hosts for any redundancy.
+- HA does not spread traffic. One replica is active at a time, so it isn't load balancing.
+- HA mainly benefits nodes that advertise CIDR routes. A node used only through its Mesh IP gets little from it, because that IP is tied to the individual replica.
+- All replicas must be on the same subnet with the same routing configuration (Split Tunnels and static routes).
+- **Inbound** traffic fails over automatically. **Outbound** traffic from devices on the subnet through the node does not. Your environment has to notice the new active host and update its routing. The docs say there is no client-side failover for that direction at this time.
+
+A different layout is also fine. Mine is two separate nodes, each advertising a different private network, rather than two replicas of one node. That isn't HA, but it was the right shape for two separate networks.
+
+## Hostname routes in one paragraph
+
+Instead of advertising an IP range, you can send traffic for a hostname such as `wiki.internal.local` to a node. Gateway hands the client a token IP from `172.64.128.0/20` and rewrites the destination to the real private IP, which is useful when the app's IP is unknown or ephemeral. The prerequisites in the docs are a Linux client of version 2026.6.822.0 or newer, MASQUE, the Gateway proxy with TCP and UDP on, `100.96.0.0/12` and `100.64.0.0/12` routed through Cloudflare on the node and clients, and the hostname's top-level domain removed from Local Domain Fallback on clients so the DNS query reaches Gateway.
+
+## Day-to-day operations
+
+```bash
+# status, reconnect, version
+warp-cli status
+warp-cli connect
+warp-cli --version
+
+# logs (the client runs as the warp-svc systemd service)
+sudo journalctl -u warp-svc --since "15 minutes ago"
+
+# support bundle for Cloudflare
+warp-diag
+```
+
+To update a node (it briefly disconnects, so use a standby if you have one):
+
+```bash
+# Debian / Ubuntu
+sudo apt-get update && sudo apt-get install --only-upgrade -y cloudflare-mesh
+
+# RHEL
+sudo dnf upgrade -y cloudflare-mesh
+```
+
+To remove a node, run `sudo warp-cli registration delete` on the host, remove the package (`apt-get remove -y cloudflare-mesh` or `dnf remove -y cloudflare-mesh`), optionally delete the sysctl file you created, and delete the node in **Networking > Mesh** (or with `cf mesh nodes delete <NODE_ID>`).
+
+Don't run another VPN or mesh client on the same host (Tailscale, WireGuard, OpenVPN, AnyConnect and similar). The docs say they compete for the routing table and the result is unpredictable.
+
+## Troubleshooting checklist
+
+The Mesh troubleshooting page has a good order of operations, and the key point is not to trust "Online" on its own:
+
+1. **Node offline:** `warp-cli status`, then `warp-cli connect`, then check that the host can reach Cloudflare's client IPs and ports, then read the service logs.
+2. **Node registered as a regular client device:** you probably ran the registration with the wrong kind of token. Run `sudo warp-cli registration delete`, then register again with the node token.
+3. **Mesh IP works, subnet doesn't:** confirm the CIDR route exists on the right node, the source's Split Tunnels send the CIDR through Cloudflare, `sysctl net.ipv4.ip_forward net.ipv6.conf.all.forwarding` both return `1`, the host firewall allows forwarded traffic between the client interface and the LAN interface, and the destination has a return path to `100.96.0.0/12`.
+4. **Private IP works, hostname doesn't:** CIDR routes don't create DNS records. Test by IP first to separate DNS from routing.
+5. **Small requests work, big ones stall:** encapsulation overhead and MTU. The docs recommend an MTU of 1280 on source devices, or TCP MSS clamping at 1240 on your router.
+6. **Nothing in the logs:** check Split Tunnels and Gateway logging before you touch policies.
+
+## What went wrong for me
+
+These are things I ran into on my own nodes. The docs only cover some of them, so treat these as field notes rather than documented behavior.
+
+- **A stale device profile caught the nodes.** An older, auto-generated onboarding profile matched the same node identity and sat above the Mesh profile, so the nodes got the wrong settings. In my case that profile left part of the Mesh address range out of the tunnel, so replies went out the LAN gateway instead of back through Cloudflare. Profiles are first-match, so the order of the list matters as much as the contents.
+- **My hardening baseline disabled IPv6, and the nodes wouldn't carry traffic until I re-enabled it.** The docs don't say IPv6 is required. They only tell you to keep `accept_ra = 2` when you turn forwarding on. If your base image disables IPv6, build a Mesh-node exception into it and test.
+- **The host firewall was dropping forwarded traffic.** The node's forward policy was set to drop and there were no rules allowing traffic between the tunnel interface and the LAN interface. With UFW that means `ufw route` rules rather than ordinary allow rules. The docs say to check that your firewall allows forwarded traffic, but they don't show the commands, so I won't invent them here.
+- **I used NAT instead of a router change.** I didn't control the subnet's router, so I masqueraded Mesh traffic on the node itself. That works, because replies go straight back to the node, but it is not the documented default (the docs recommend the static route), and internal hosts then see the node's IP rather than the real client IP in their logs. Existing flows kept their old connection tracking state until they expired, which made the first tests look like it still wasn't working.
+- **Browsers to internal HTTPS sites closed the connection mid-stream.** Gateway was inspecting HTTPS to the private hosts. A **Do Not Inspect** rule for the internal domain fixed it. If you have TLS decryption on, expect to need rules like that for internal apps.
+- **Re-registering a host with another node's token swaps identities.** While rebuilding two nodes I registered each host under the wrong node, and one of them showed Online from a stale session while neither was actually passing traffic. Label your tokens, and re-register a host only with the token for the node it is supposed to be.
+
+## Things the docs leave open
+
+- The docs don't say whether a Mesh node works with IPv6 disabled on the host. Test it in your environment.
+- The firewall guidance is general. There are no distro-specific firewall commands in the Mesh pages, so nftables, firewalld and UFW rules are yours to work out.
+- Some Mesh pages show different client-version requirements for different features (2026.6.822.0 for RHEL and hostname routes, 2026.9 for the `cloudflare-mesh` package). Check your version with `warp-cli --version` before assuming a feature is there.
+- Cloudflare moves its dashboard around often. The menu paths above matched the docs when I wrote this, on 2026-12-06.
+
+## References
+
+- [Cloudflare Mesh overview](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/)
+- [Get started with Cloudflare Mesh](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/get-started/)
+- [Run Mesh on Linux](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/guides/run-mesh-on-linux/)
+- [How Cloudflare Mesh works](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/concepts/)
+- [Configure routes for Cloudflare Mesh](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/routes/)
+- [High availability for Cloudflare Mesh nodes](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/high-availability/)
+- [Cloudflare Mesh best practices](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/tips/)
+- [Troubleshoot Cloudflare Mesh connectivity](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-mesh/troubleshooting/)
+- [Install from the Linux package repository](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/download/linux-package-repository/)
+- [Cloudflare WARP packages (pkg.cloudflareclient.com)](https://pkg.cloudflareclient.com/)
+- [Split Tunnels](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/route-traffic/split-tunnels/)
+- [Device profiles](https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/configure/device-profiles/)
+- [Network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/)
+- [Common network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/)
+- [Set up network filtering](https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/network/)
+- [HTTP policies (Do Not Inspect)](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/)
+- [Order of enforcement](https://developers.cloudflare.com/cloudflare-one/traffic-controls/order-of-enforcement/)
