@@ -86,9 +86,8 @@ npx wrangler pages deploy out      # project name comes from wrangler.toml
 
 `wrangler.toml` sets `name = "jmarcum-com-portfolio"` and
 `pages_build_output_dir = "out"`. The site's `baseURL` in `src/resources/once-ui.config.ts`
-is currently `https://jmarcum-com-portfolio.pages.dev` (Pages names can't contain dots, so
-the project is `jmarcum-com-portfolio` rather than `jmarcum.com-portfolio`). Change that
-one constant when a custom domain is added. No Functions, bindings or environment variables are needed.
+is `https://jmarcum.com`. Change that one constant if the public site URL changes. No
+Functions, bindings or environment variables are needed.
 
 ## What changed vs. upstream (static / Cloudflare compatibility)
 

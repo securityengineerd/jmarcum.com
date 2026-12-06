@@ -14,8 +14,8 @@ import {
 import { home, person, social } from "./content";
 
 // Used for SEO in meta tags, schema, sitemap and robots.
-// Change this one constant when a custom domain is added.
-const baseURL: string = "https://jmarcum-com-portfolio.pages.dev";
+// This is the public site URL. Change it if the domain changes.
+const baseURL: string = "https://jmarcum.com";
 
 const routes: RoutesConfig = {
   "/": true,
