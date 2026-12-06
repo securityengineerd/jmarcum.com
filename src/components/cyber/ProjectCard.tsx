@@ -8,7 +8,7 @@ import { ProjectShots } from "./ProjectShots";
 import { ProjectSlider } from "./ProjectSlider";
 import { ProjectVisual } from "./ProjectVisual";
 
-/** Glass project card in the cyber style (screenshot/gallery on top, details below). */
+/** Glass project card in the cyber style (title and tagline on top, then screenshot/gallery, details below). */
 export function ProjectCard({
   slug,
   metadata,
@@ -28,6 +28,22 @@ export function ProjectCard({
   for (let i = 0; i < slug.length; i++) autoplayOffset = (autoplayOffset + slug.charCodeAt(i) * (i + 1)) % 1800;
   return (
     <HoverCard className="cy-card glass">
+      <div className="cy-card-head">
+        <div className="cy-card-titlerow">
+          <h3 className="cy-card-title">
+            {metadata.icon && (
+              <span className="cy-icon-badge">
+                <Icon name={metadata.icon as IconName} size="xs" />
+              </span>
+            )}
+            <Link href={href} className="cy-card-link">
+              {metadata.title}
+            </Link>
+          </h3>
+          {metadata.status && <span className="cy-status">{metadata.status}</span>}
+        </div>
+        {showSubtitle && <p className="cy-card-tagline">{metadata.subtitle}</p>}
+      </div>
       <div className="cy-card-media">
         {shots.length >= 2 ? (
           <ProjectSlider
@@ -45,20 +61,6 @@ export function ProjectCard({
         )}
       </div>
       <div className="cy-card-body">
-        <div className="cy-card-titlerow">
-          <h3 className="cy-card-title">
-            {metadata.icon && (
-              <span className="cy-icon-badge">
-                <Icon name={metadata.icon as IconName} size="xs" />
-              </span>
-            )}
-            <Link href={href} className="cy-card-link">
-              {metadata.title}
-            </Link>
-          </h3>
-          {metadata.status && <span className="cy-status">{metadata.status}</span>}
-        </div>
-        {showSubtitle && <p className="cy-card-tagline">{metadata.subtitle}</p>}
         {metadata.includes && <p className="cy-card-includes">{metadata.includes}</p>}
         {!compact && metadata.summary && <p className="cy-card-summary">{metadata.summary}</p>}
         {!compact && metadata.features.length > 0 && (
