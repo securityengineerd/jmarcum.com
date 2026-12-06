@@ -62,6 +62,9 @@ import {
   SiApache,
   SiOpenid,
   SiVmware,
+  SiKotlin,
+  SiSpringboot,
+  SiVite,
 } from "react-icons/si";
 
 import {
@@ -156,6 +159,9 @@ export const iconLibrary = {
   java: FaJava,
   typescript: SiTypescript,
   react: SiReact,
+  kotlin: SiKotlin,
+  springboot: SiSpringboot,
+  vite: SiVite,
   python: SiPython,
   flask: SiFlask,
   okta: SiOkta,
@@ -231,6 +237,9 @@ export const iconLabels: Partial<Record<IconName, string>> = {
   bash: "Bash",
   lock: "Secure Boot",
   react: "React",
+  kotlin: "Kotlin",
+  springboot: "Spring Boot",
+  vite: "Vite",
   python: "Python",
   redis: "Redis",
   wazuh: "Wazuh",
