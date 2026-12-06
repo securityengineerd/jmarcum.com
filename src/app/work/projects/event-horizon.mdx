@@ -4,13 +4,13 @@ subtitle: "A SOAR platform for triaging and working security tickets."
 publishedAt: "2026-12-06"
 order: 2
 icon: "pulse"
-summary: "A security orchestration, automation and response (SOAR) platform. Every new ticket is summarized by AI, which also extracts every IP address and hostname and checks them automatically against VirusTotal. AI helps prioritize incidents and can auto-close non-actionable alerts."
+summary: "A security orchestration, automation and response (SOAR) platform. Every new ticket is summarized by AI, which also extracts every IP address and hostname and checks them automatically against VirusTotal. AI helps prioritize incidents, and noise alerts judged non-actionable are closed within a minute or two of creation."
 features:
   - "Prioritized ticket queue with saved views for my tickets, open, closed and high-priority work"
   - "AI summary of every new ticket: the event, trigger, target and result"
   - "AI extraction of every IP address and hostname, each checked automatically against VirusTotal"
   - "AI-assisted incident prioritization with a confidence score"
-  - "Auto-close of non-actionable alerts"
+  - "Noise alerts are still ticketed and reviewed by AI, and non-actionable ones close within a minute or two"
   - "Ticket workflow with status, assignee, priority, containment, outcome and kill-chain stage"
   - "Keyboard-driven queue: j/k to move, enter to open, e to take, c to close"
   - "Per-user display timezone and color schemes, including a light Daylight theme"
@@ -32,7 +32,7 @@ shots:
 
 ## Overview
 
-Event Horizon is a **security orchestration, automation and response (SOAR)** platform. Incoming alerts become tickets in a prioritized queue. Every new ticket is summarized by AI, which also extracts every IP address and hostname and checks each one against VirusTotal automatically. AI helps prioritize incidents and can auto-close non-actionable alerts, so analysts spend their time on the tickets that matter. Each ticket opens beside the queue with its properties, triage result, AI summary, the original message body and the indicators extracted from it.
+Event Horizon is a **security orchestration, automation and response (SOAR)** platform. Incoming alerts become tickets in a prioritized queue. Every new ticket is summarized by AI, which also extracts every IP address and hostname and checks each one against VirusTotal automatically. AI helps prioritize incidents. Noise alerts still get a ticket number and an AI review, and any judged non-actionable are closed out within a minute or two of creation. Each ticket opens beside the queue with its properties, triage result, AI summary, the original message body and the indicators extracted from it.
 
 ## Key features
 
@@ -40,7 +40,7 @@ Event Horizon is a **security orchestration, automation and response (SOAR)** pl
 - **AI summary of every new ticket**: the event, timestamp, who initiated it, the target, the source IP and the result
 - **Indicator extraction and enrichment**: AI pulls every IP address and hostname out of the alert, and each one is checked automatically against VirusTotal
 - **AI-assisted prioritization** that classifies incidents and shows a confidence score
-- **Auto-close** of non-actionable alerts, so they never reach an analyst's queue
+- **Auto-close for noise**: noise alerts still get a ticket number and an AI review, and the ones judged non-actionable are closed within a minute or two of creation
 - **Ticket workflow** with status, assignee, priority, containment, outcome and cyber kill chain stage, plus Work, Notes and Evidence tabs
 - **Keyboard shortcuts** for working the queue quickly (j/k to move, enter to open, e to take, c to close)
 - **Personal workspace settings**: timestamps default to UTC with a per-user display timezone, and color schemes (Midnight, Obsidian, Forest, Copper and the light Daylight theme)
