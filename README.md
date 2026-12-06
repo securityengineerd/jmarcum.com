@@ -119,7 +119,7 @@ one constant when a custom domain is added. No Functions, bindings or environmen
 - **Fonts:** Outfit (headings/body/labels), Bebas Neue display lines (`.font-display`),
   Geist Mono for code.
 - **Pages rebuilt in the cyber look on the Magic structure:** Home (hero with greyscale
-  headshot, stats, featured tools, contact), Projects (card grid of Master Forge, OPCON and SnapPass Pro), project
+  headshot, stats, featured tools, contact), Projects (card grid of Master Forge, Event Horizon and SnapPass Pro), project
   pages (gallery + lightbox, MDX body, "Built with", more tools), About (sticky portrait and
   contents rail, intro, career-history timeline, education, skills), 404.
 - **Fixed top bar:** JM monogram, uppercase links with a sliding active pill, "Let's talk".

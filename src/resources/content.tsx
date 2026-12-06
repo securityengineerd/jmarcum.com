@@ -454,7 +454,7 @@ const about: About = {
       },
       {
         title: "Development",
-        description: <>The stacks behind Master Forge, OPCON and internal tooling.</>,
+        description: <>The stacks behind Master Forge, Event Horizon and internal tooling.</>,
         tags: [
           { name: "TypeScript", icon: "typescript" },
           { name: "React", icon: "react" },

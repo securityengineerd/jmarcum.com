@@ -31,7 +31,7 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
-  // Home shows the first two projects (Master Forge, OPCON); /work has all.
+  // Home shows the first two projects (Master Forge, Event Horizon); /work has all.
   const featured = getProjects().slice(0, 2);
   return (
     <div className="cy-page">
