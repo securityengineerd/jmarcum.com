@@ -111,10 +111,18 @@ const home: Home = {
    * Stats (same figures and reasoning as the cyber portfolio):
    *   • 10+ years in security — LinkedIn About ("10+ years in security
    *     engineering and architecture").
-   *   • 4 security tools built — Master Forge (including its EDL and PKI
-   *     modules, formerly standalone as EDLforge and PKIforge) and OPCON
-   *     (SnapPass Pro is a modified upstream project and not counted).
-   *     The figure is unchanged: the tools were merged for presentation, not
+   *   • 6 security tools built, counted as:
+   *       1. Master Forge — EDL management (formerly EDLforge)
+   *       2. Master Forge — PK-Fidelity (formerly PKIforge)
+   *       3. Master Forge — Asset Management (CMDB)
+   *       4. Event Horizon (replaced OPCON; same slot, count unchanged)
+   *       5. AutoFire
+   *       6. ServiceRoute
+   *     The previous "4" comment listed only EDL, PKI and OPCON, which is 3;
+   *     Asset Management was already a Master Forge module on the site and is
+   *     the fourth item that makes that earlier figure add up. AutoFire and
+   *     ServiceRoute bring the total to 6. SnapPass Pro is a modified upstream
+   *     project and is not counted. Tools were merged for presentation, not
    *     dropped.
    *   • 6 employers — civilian only (Army not counted): Isagenix, Blue Cross
    *     Blue Shield, Lumen, Apex Systems / Wells Fargo, University of Phoenix,
@@ -123,7 +131,7 @@ const home: Home = {
    */
   stats: [
     { value: "10+", label: "years in security", icon: "shield" },
-    { value: "4", label: "security tools built", icon: "bolt" },
+    { value: "6", label: "security tools built", icon: "bolt" },
     { value: "6", label: "employers", icon: "server" },
     { value: "15+", label: "years total experience", icon: "chart" },
   ],
@@ -507,7 +515,21 @@ const gallery: Gallery = {
 /** Closing call-to-action shown on Home, Projects and About. */
 const contact = {
   kicker: "Contact",
-  headline: "Let's build something extraoridinary",
+  headline: "I bring security operations in-house and build the tools to run them.",
+  points: [
+    {
+      title: "A SOC built from zero",
+      body: "At Isagenix I built the security operations center from the ground up in under a year: monitoring, detection, and baseline standard operating procedures, plus formal ticketing and vulnerability remediation where none existed.",
+    },
+    {
+      title: "$21,000+ a month saved",
+      body: "I convinced the company to retire its MSSP — which only sent alerts and remediated nothing — along with The Nine Minds group and SentinelOne. That freed budget for Palo Alto Cortex XDR and still cut costs by $21,000+ a month. In the interim I deployed Wazuh on Kubernetes and built the monitoring and detections.",
+    },
+    {
+      title: "Six tools, shipped",
+      body: "When the off-the-shelf option doesn't fit, I build my own security and automation tools. The six on this site are Master Forge's EDL, PKI and asset management modules, Event Horizon, AutoFire and ServiceRoute.",
+    },
+  ],
   body: "Open to security architecture and senior security engineering roles.",
 };
 

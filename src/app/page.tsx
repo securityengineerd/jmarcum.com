@@ -31,8 +31,14 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
-  // Home shows the first two projects (Master Forge, Event Horizon); /work has all.
-  const featured = getProjects().slice(0, 2);
+  // Home features Master Forge, Event Horizon and AutoFire by slug so
+  // SnapPass Pro (order 3, a modified upstream project) is skipped.
+  // /work lists every project.
+  const featuredSlugs = ["masterforge", "event-horizon", "autofire"] as const;
+  const projects = getProjects();
+  const featured = featuredSlugs
+    .map((slug) => projects.find((project) => project.slug === slug))
+    .filter((project): project is NonNullable<typeof project> => Boolean(project));
   return (
     <div className="cy-page">
       <Schema
@@ -107,10 +113,10 @@ export default function Home() {
           title="Featured tools"
           intro={work.intro}
         />
-        <Stagger className="cy-grid">
+        <Stagger className="cy-grid cy-grid-featured">
           {featured.map((p, i) => (
             <StaggerItem key={p.slug}>
-              <ProjectCard slug={p.slug} metadata={p.metadata} priority={i === 0} />
+              <ProjectCard slug={p.slug} metadata={p.metadata} priority={i < 2} />
             </StaggerItem>
           ))}
         </Stagger>

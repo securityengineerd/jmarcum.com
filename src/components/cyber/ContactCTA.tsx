@@ -9,8 +9,20 @@ export function ContactCTA() {
     <Reveal className="cy-contact metal-panel" id="contact">
       <div className="cy-contact-inner">
         <p className="section-kicker">{contact.kicker}</p>
-        <h2 className="font-display metal-text cy-contact-title">{contact.headline}</h2>
-        <p className="cy-contact-body">{contact.body}</p>
+        <h2 className="font-display metal-text cy-contact-title cy-contact-title-sentence">
+          {contact.headline}
+        </h2>
+        {contact.points?.length ? (
+          <div className="cy-contact-points">
+            {contact.points.map((point) => (
+              <article key={point.title} className="cy-contact-point">
+                <h3 className="cy-contact-point-title">{point.title}</h3>
+                <p>{point.body}</p>
+              </article>
+            ))}
+          </div>
+        ) : null}
+        {contact.body && <p className="cy-contact-body">{contact.body}</p>}
         <div className="cy-actions">
           <PillButton href={talkHref}>Let’s talk</PillButton>
           {linkedin && (
