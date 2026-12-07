@@ -40,7 +40,7 @@ export type Metadata = {
   stack: string[];
   /** Redacted screenshots (webp + jpg fallback). */
   shots: Shot[];
-  /** Short card note, e.g. "Includes EDLforge and PK-Fidelity". */
+  /** Short card note, e.g. "Includes EDLforge and PKI". */
   includes?: string;
   /** Named modules on a combined project page (each may have its own gallery). */
   modules: ProjectModule[];

@@ -113,7 +113,7 @@ const home: Home = {
    *     engineering and architecture").
    *   • 6 security tools built, counted as:
    *       1. Master Forge — EDL management (formerly EDLforge)
-   *       2. Master Forge — PK-Fidelity (formerly PKIforge)
+   *       2. Master Forge — PKI (formerly PKIforge)
    *       3. Master Forge — Asset Management (CMDB)
    *       4. Event Horizon (replaced OPCON; same slot, count unchanged)
    *       5. AutoFire
@@ -137,7 +137,7 @@ const home: Home = {
   ],
   featured: {
     display: true,
-    title: <>Master Forge · includes EDLforge and PK-Fidelity</>,
+    title: <>Master Forge · includes EDLforge and PKI</>,
     href: "/work/masterforge",
   },
   subline: (
