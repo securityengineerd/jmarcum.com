@@ -528,8 +528,8 @@ const contact = {
     },
     {
       title: "$21,000+ a month saved",
-      body: "By opting to discontinue our MSSP and bring security in-house, we were able to upgrade our security stack and cut expenditures by $21K+ a month."
-d    },
+      body: "By opting to discontinue our MSSP and bring security in-house, we were able to upgrade our security stack and cut expenditures by $21K+ a month.",
+    },
     {
       title: "Innovate, Automate, and Secure",
       body: "When the off-the-shelf option doesn't fit, I build my own security and automation tools. There is no project too large or small. The six on this site are Master Forge's EDL, PKI and asset management modules, Event Horizon, AutoFire and ServiceRoute.",
