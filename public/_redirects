@@ -2,8 +2,9 @@
 # Handy short links
 /linkedin   https://linkedin.com/in/securityengineerd   302
 /github     https://github.com/securityengineerd        302
-# Blog and gallery from the original template are disabled; send old links home.
-/blog       /   302
+# Gallery is still disabled; send leftover gallery links home.
+# /blog used to be redirected the same way — that was removed when the
+# blog section went live, otherwise the header Blog link would bounce
+# back to the homepage.
 /gallery    /   302
-/blog/*     /   302
 /gallery/*  /   302
