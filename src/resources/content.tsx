@@ -210,6 +210,11 @@ const about: About = {
         ),
         achievements: [
           <>
+            Responded to an AWS access-key compromise used for cryptocurrency mining; negotiated
+            with AWS Support to reverse $24,000 in fraudulent charges, then audited the full AWS
+            environment and revoked 29 stale access keys.
+          </>,
+          <>
             Deployed Wazuh on Kubernetes to keep detection running until Cortex XDR was approved, and built out
             its monitoring and detection rules.
           </>,
