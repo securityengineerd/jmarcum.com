@@ -518,16 +518,16 @@ const contact = {
   headline: "I bring security operations in-house and build the tools to run them.",
   points: [
     {
-      title: "A SOC built from zero",
+      title: "A SOC built from scratch",
       body: "At Isagenix I built the security operations center from the ground up in under a year: monitoring, detection, and baseline standard operating procedures, plus formal ticketing and vulnerability remediation where none existed.",
     },
     {
       title: "$21,000+ a month saved",
-      body: "I convinced the company to retire its MSSP — which only sent alerts and remediated nothing — along with The Nine Minds group and SentinelOne. That freed budget for Palo Alto Cortex XDR and still cut costs by $21,000+ a month. In the interim I deployed Wazuh on Kubernetes and built the monitoring and detections.",
-    },
+      body: "By opting to discontinue our MSSP and bring security in-house, we were able to upgrade our security stack and cut expenditures by $21K+ a month."
+d    },
     {
-      title: "Six tools, shipped",
-      body: "When the off-the-shelf option doesn't fit, I build my own security and automation tools. The six on this site are Master Forge's EDL, PKI and asset management modules, Event Horizon, AutoFire and ServiceRoute.",
+      title: "Innovate, Automate, and Secure",
+      body: "When the off-the-shelf option doesn't fit, I build my own security and automation tools. There is no project too large or small. The six on this site are Master Forge's EDL, PKI and asset management modules, Event Horizon, AutoFire and ServiceRoute.",
     },
   ],
   body: "Open to security architecture and senior security engineering roles.",
