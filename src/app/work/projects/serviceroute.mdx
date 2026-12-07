@@ -1,0 +1,48 @@
+---
+title: "ServiceRoute"
+subtitle: "A service desk catalog that routes requests to the right team and ticket system."
+publishedAt: "2026-12-06"
+order: 5
+icon: "clipboard"
+summary: "A service desk catalog for making specific requests. It unifies tooling so tickets can be routed to the right team, in whichever system they work in — ServiceNow, Jira, Zammad, or the like."
+features:
+  - "A requester catalog organized by IT Services and Workplace categories, with search"
+  - "Requests go straight to the right team, in whichever ticket system they work in"
+  - "Catalog items can require approval, such as a new laptop or application access"
+  - "An admin dashboard with counts for approval, team queues, delivery and closed work, plus requests by team and a last-7-days chart"
+  - "Flags requests that could not be routed to any team"
+  - "Admin sections for requests, catalog items, catalogs and categories, teams, routing rules, ticket systems and users"
+  - "A catalog-item editor with fulfillment templates, form fields and approval settings"
+aspect: "1268 / 768"
+images:
+  - "/images/projects/serviceroute/serviceroute-catalog.jpg"
+shots:
+  - webp: "/images/projects/serviceroute/serviceroute-catalog.webp"
+    jpg: "/images/projects/serviceroute/serviceroute-catalog.jpg"
+    alt: "ServiceRoute requester catalog asking how we can help, with IT Services and Workplace categories and items such as SSL Certificate Request and New Laptop"
+  - webp: "/images/projects/serviceroute/serviceroute-dashboard.webp"
+    jpg: "/images/projects/serviceroute/serviceroute-dashboard.jpg"
+    alt: "ServiceRoute admin dashboard in a demo environment, with mock ticket systems, request counts, a requests-by-team table and a last-7-days chart"
+  - webp: "/images/projects/serviceroute/serviceroute-items.webp"
+    jpg: "/images/projects/serviceroute/serviceroute-items.jpg"
+    alt: "ServiceRoute catalog items list showing category, default team, field count, approval required and an active toggle"
+  - webp: "/images/projects/serviceroute/serviceroute-new-item.webp"
+    jpg: "/images/projects/serviceroute/serviceroute-new-item.jpg"
+    alt: "ServiceRoute new catalog item editor with basics, fulfillment templates and a form fields builder"
+---
+
+## Overview
+
+ServiceRoute is a **service desk catalog** for making specific requests. Requesters pick a service, and the platform sends the request straight to the right team — whichever system they work in. The aim is to unify tooling so tickets can be routed to systems such as ServiceNow, Jira or Zammad. The screenshots show a demo environment that uses mock ticket systems; a banner on the admin dashboard prompts you to connect ServiceNow or Zammad and point teams at them.
+
+The catalog asks "How can we help?" and groups services under IT Services (Security, Hardware, Software, Access and Network) and Workplace (Facilities and HR). Visible items include an SSL certificate request for any PKI work (a certificate signing request or a certificate), a new laptop request that needs approval, reporting broken hardware, and software installation. The top navigation covers the catalog, my requests, approvals and admin.
+
+## Key features
+
+- **Requester catalog** with search and category browsing, so people pick a service instead of guessing which ticket system to use
+- **Routing to the team's system**: fulfillment can send the ticket to a default team when no routing rule picks one, using title and description templates with tokens such as `{{requested_for}}`, `{{requester.name}}`, `{{requester.email}}` and `{{item.name}}`
+- **Approvals**: items can require approval before fulfillment; in the demo catalog, New Laptop and Application Access are marked as requiring approval
+- **Admin dashboard** with counts for awaiting approval, open in team queues, queued for delivery, delivery failed, and resolved or closed, a requests-by-team table (each team's ticket system, plus open, failed and total counts), a submitted-last-7-days chart, and a flag when a request could not be routed to any team
+- **Catalog item management**: a list of items with category, default team, number of fields, whether approval is required, and an active toggle
+- **New-item editor** for name, short and full descriptions, category, sort order, visibility in the catalog, approval, default team and priority, ticket templates, extra ticket fields, and a form-field builder (label, name, type, required, help text, and reorder)
+- **Admin navigation** for requests, catalog items, catalogs and categories, teams, routing rules, ticket systems and users
