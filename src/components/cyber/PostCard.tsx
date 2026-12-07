@@ -1,53 +1,68 @@
 import Link from "next/link";
 import type { Metadata } from "@/utils/utils";
-import { formatDate } from "@/utils/formatDate";
-import { SpotlightCard } from "./SpotlightGrid";
+import { getPostStats } from "@/utils/postStats";
+import { resolveTech } from "@/utils/tech";
+import { ShaderCanvas } from "./ShaderCanvas";
 import { TechIcons } from "./TechIcons";
 
-function postTag(tag: Metadata["tag"] | unknown): string | undefined {
-  if (typeof tag === "string" && tag.trim()) return tag;
-  if (Array.isArray(tag) && typeof tag[0] === "string" && tag[0].trim()) return tag[0];
-  return undefined;
+/** Most segments drawn in the bottom bar; the accessible name keeps the real count. */
+const MAX_SEGMENTS = 16;
+
+function shortDate(date: string): string {
+  const d = new Date(date.includes("T") ? date : `${date}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
-/** Bento blog-post card: tag, date, title, summary and technology icons. */
+/**
+ * Story-style blog card: an animated silk-gradient shader behind the post title,
+ * a date · reading-time line, the post's technology icons, and one progress
+ * segment per `##` section. The whole card is the link to the article.
+ */
 export function PostCard({
   slug,
   metadata,
-  featured = false,
+  content,
+  index = 0,
+  headingLevel = 2,
 }: {
   slug: string;
   metadata: Metadata;
-  featured?: boolean;
+  content: string;
+  /** Position in the list; picks the colour palette and shader seed. */
+  index?: number;
+  headingLevel?: 2 | 3;
 }) {
-  const href = `/blog/${slug}`;
-  const tag = postTag(metadata.tag);
-  const classes = ["cy-bento-card", "glass", featured ? "cy-bento-card--featured" : ""]
-    .filter(Boolean)
-    .join(" ");
+  const { sections, readingMinutes } = getPostStats(content);
+  const date = metadata.publishedAt ? shortDate(metadata.publishedAt) : "";
+  const meta = [date, `${readingMinutes} min read`].filter(Boolean).join(" · ");
+  const segments = Math.min(sections, MAX_SEGMENTS);
+  const palette = index % 3;
+  const Heading = headingLevel === 3 ? "h3" : "h2";
+  const hasTech = resolveTech(metadata.tech).length > 0;
 
   return (
-    <SpotlightCard className={classes}>
-      <Link href={href} className="cy-bento-link">
-        <div className="cy-bento-top">
-          <div className="cy-post-meta">
-            {tag && <span className="cy-status">{tag}</span>}
-          </div>
-          {metadata.publishedAt && (
-            <time className="cy-post-date" dateTime={metadata.publishedAt}>
-              {formatDate(metadata.publishedAt)}
-            </time>
-          )}
-        </div>
-        <div className="cy-bento-body">
-          <h2 className="cy-bento-title">{metadata.title}</h2>
-          {metadata.summary && <p className="cy-bento-summary">{metadata.summary}</p>}
-          <div className="cy-bento-foot">
-            <TechIcons ids={metadata.tech} className="cy-stack cy-post-tech" />
-            <span className="cy-post-more">Read the post</span>
-          </div>
-        </div>
-      </Link>
-    </SpotlightCard>
+    <Link
+      href={`/blog/${slug}`}
+      className="cy-story-card"
+      data-palette={palette}
+      aria-label={`${metadata.title}. ${meta}. ${sections} ${sections === 1 ? "section" : "sections"}.`}
+    >
+      <ShaderCanvas palette={palette} seed={index} />
+      <span className="cy-story-scrim" aria-hidden="true" />
+      <span className="cy-story-spacer" aria-hidden="true" />
+      <span className="cy-story-text">
+        <Heading className="cy-story-title">{metadata.title}</Heading>
+        <span className="cy-story-meta">{meta}</span>
+      </span>
+      {hasTech && <TechIcons ids={metadata.tech} className="cy-stack cy-story-tech" />}
+      <span className="cy-story-bars" aria-hidden="true">
+        {Array.from({ length: segments }, (_, i) => (
+          <span key={i} className="cy-story-seg" style={{ ["--i" as string]: i }}>
+            <span className="cy-story-fill" />
+          </span>
+        ))}
+      </span>
+    </Link>
   );
 }
