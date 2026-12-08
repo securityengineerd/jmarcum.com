@@ -16,7 +16,7 @@
  *  Projects live in src/app/work/projects/*.mdx (one file per project).
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/types";
+import { About, Blog, Gallery, Home, Person, Social, Work } from "@/types";
 
 /** Visible placeholder for content that still needs Joshua's input. */
 const Todo = ({ children }: { children: React.ReactNode }) => (
@@ -36,13 +36,6 @@ const person: Person = {
   locationLabel: "Mesa, Arizona",
   languages: [],
   locale: "en",
-};
-
-const newsletter: Newsletter = {
-  // Disabled: there is no newsletter.
-  display: false,
-  title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: <>Notes on security engineering and the tools I build</>,
 };
 
 const social: Social = [
@@ -538,4 +531,4 @@ const contact = {
   body: "Open to security architecture and senior security engineering roles.",
 };
 
-export { person, social, newsletter, home, about, blog, work, gallery, contact };
+export { person, social, home, about, blog, work, gallery, contact };

@@ -186,14 +186,6 @@ body::before {
   flex-shrink: 0;
 }
 
-/* Once UI Tag / Badge: hairline silver pills like the cyber site. */
-[data-theme="dark"] .cy-tags [class*="Tag"],
-[data-theme="dark"] .cy-tags [class*="tag"] {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: var(--cy-line);
-  color: var(--cy-muted);
-}
-
 /* MDX article typography on project pages. */
 .cy-article {
   color: var(--cy-muted);

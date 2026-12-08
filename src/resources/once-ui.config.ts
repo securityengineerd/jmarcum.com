@@ -3,8 +3,6 @@ import {
   DisplayConfig,
   EffectsConfig,
   FontsConfig,
-  NewsletterFormConfig,
-  ProtectedRoutesConfig,
   RoutesConfig,
   SameAsConfig,
   SchemaConfig,
@@ -34,10 +32,6 @@ const displayConfig: DisplayConfig = {
   // Dark-only site: no theme switcher.
   themeSwitcher: false,
 };
-
-// Password-protected routes were removed: they need API routes, a signed
-// cookie and middleware, none of which exist in a static Cloudflare Pages export.
-const protectedRoutes: ProtectedRoutesConfig = {};
 
 // Fonts from the cyber portfolio: Outfit for headings/body/labels, Bebas Neue
 // for display lines (exposed as --font-display, used by .font-display), and
@@ -153,53 +147,6 @@ const effects: EffectsConfig = {
   },
 };
 
-// Newsletter signups go straight into your Aveiro audience (https://www.aveiro.app),
-// where you can write and send the newsletter too. In Aveiro, open Audience → Embed,
-// create a form, add this site's domain to its allowed sites and paste the form's public ID here.
-const newsletterForm: NewsletterFormConfig = {
-  aveiroEmbedId: "",
-  effects: {
-    mask: {
-      cursor: true,
-      x: 50,
-      y: 0,
-      radius: 100,
-    },
-    gradient: {
-      display: true,
-      opacity: 90,
-      x: 50,
-      y: 0,
-      width: 50,
-      height: 50,
-      tilt: 0,
-      colorStart: "accent-background-strong",
-      colorEnd: "static-transparent",
-    },
-    dots: {
-      display: true,
-      opacity: 20,
-      size: "2",
-      color: "brand-on-background-weak",
-    },
-    grid: {
-      display: false,
-      opacity: 100,
-      color: "neutral-alpha-medium",
-      width: "0.25rem",
-      height: "0.25rem",
-    },
-    lines: {
-      display: false,
-      opacity: 100,
-      color: "neutral-alpha-medium",
-      size: "16",
-      thickness: 1,
-      angle: 90,
-    },
-  },
-};
-
 // default schema data — pulls from content.tsx so there's one source of truth
 const schema: SchemaConfig = {
   logo: "",
@@ -234,9 +181,7 @@ const socialSharing: SocialSharingConfig = {
 
 export {
   displayConfig as display,
-  newsletterForm,
   routes,
-  protectedRoutes,
   baseURL,
   fonts,
   style,

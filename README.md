@@ -104,7 +104,7 @@ Functions, bindings or environment variables are needed.
 - `sitemap.ts` / `robots.ts`: `dynamic = "force-static"`.
 - **Blog and gallery disabled**: routes set to `false` and `src/app/blog`, `src/app/gallery`
   (plus their components and demo posts/photos) removed — restore from upstream to re-enable.
-- Newsletter block hidden (`newsletter.display = false`).
+- Unused newsletter config removed.
 - Added `wrangler.toml`, `public/_headers`, `public/_redirects`, `.node-version`.
 - Removed upstream maintainer tooling (Vercel `vercel.json`, preview-flow workflow, FUNDING).
 
@@ -194,10 +194,6 @@ Docs available at: [docs.once-ui.com](https://docs.once-ui.com/docs/magic-portfo
 - Enable or disable pages for blog, work, gallery and about / CV
 - Generate and display social links automatically
 - Write math in posts with LaTeX between `$$` signs, rendered with KaTeX
-
-### Newsletter
-- Signups from the home page and blog go straight into your [Aveiro](https://www.aveiro.app) audience, where you also write and send the newsletter
-- Create an embed form in Aveiro under Audience → Embed and paste its public ID as `aveiroEmbedId` in `src/resources/once-ui.config.ts`
 
 ### Localization
 - A localized, earlier version of Magic Portfolio is available with the next-intl library
