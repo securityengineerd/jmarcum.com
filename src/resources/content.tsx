@@ -112,14 +112,14 @@ const home: Home = {
    *   • 10+ years in security — LinkedIn About ("10+ years in security
    *     engineering and architecture").
    *   • 6 security tools built, counted as:
-   *       1. Master Forge — EDL management (formerly EDLforge)
-   *       2. Master Forge — PKI (formerly PKIforge)
-   *       3. Master Forge — Asset Management (CMDB)
+   *       1. Forge — EDL (formerly EDLforge)
+   *       2. Forge — PKI (formerly PKIforge)
+   *       3. Forge — CMDB
    *       4. Event Horizon (replaced OPCON; same slot, count unchanged)
    *       5. AutoFire
    *       6. ServiceRoute
    *     The previous "4" comment listed only EDL, PKI and OPCON, which is 3;
-   *     Asset Management was already a Master Forge module on the site and is
+   *     The CMDB module was already part of Forge on the site and is
    *     the fourth item that makes that earlier figure add up. AutoFire and
    *     ServiceRoute bring the total to 6. SnapPass Pro is a modified upstream
    *     project and is not counted. Tools were merged for presentation, not
@@ -137,8 +137,8 @@ const home: Home = {
   ],
   featured: {
     display: true,
-    title: <>Master Forge · includes EDLforge and PKI</>,
-    href: "/work/masterforge",
+    title: <>Forge · includes EDL, PKI and CMDB</>,
+    href: "/work/forge",
   },
   subline: (
     <>
@@ -467,7 +467,7 @@ const about: About = {
       },
       {
         title: "Development",
-        description: <>The stacks behind Master Forge, Event Horizon and internal tooling.</>,
+        description: <>The stacks behind Forge, Event Horizon and internal tooling.</>,
         tags: [
           { name: "TypeScript", icon: "typescript" },
           { name: "React", icon: "react" },
@@ -532,7 +532,7 @@ const contact = {
     },
     {
       title: "Innovate, Automate, and Secure",
-      body: "When the off-the-shelf option doesn't fit, I build my own security and automation tools. There is no project too large or small. The six on this site are Master Forge's EDL, PKI and asset management modules, Event Horizon, AutoFire and ServiceRoute.",
+      body: "When the off-the-shelf option doesn't fit, I build my own security and automation tools. There is no project too large or small. The six on this site are Forge's EDL, PKI and CMDB modules, Event Horizon, AutoFire and ServiceRoute.",
     },
   ],
   body: "Open to security architecture and senior security engineering roles.",

@@ -31,10 +31,10 @@ export async function generateMetadata() {
 }
 
 export default function Home() {
-  // Home features Master Forge, Event Horizon and AutoFire by slug so
+  // Home features Forge, Event Horizon and AutoFire by slug so
   // SnapPass Pro (order 3, a modified upstream project) is skipped.
   // /work lists every project.
-  const featuredSlugs = ["masterforge", "event-horizon", "autofire"] as const;
+  const featuredSlugs = ["forge", "event-horizon", "autofire"] as const;
   const projects = getProjects();
   const featured = featuredSlugs
     .map((slug) => projects.find((project) => project.slug === slug))

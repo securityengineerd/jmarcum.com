@@ -8,3 +8,6 @@
 # back to the homepage.
 /gallery    /   302
 /gallery/*  /   302
+# Old Master Forge project URL, renamed to Forge.
+/work/masterforge    /work/forge/   301
+/work/masterforge/   /work/forge/   301

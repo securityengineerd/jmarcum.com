@@ -61,8 +61,8 @@ for (const vp of viewports) {
     await page.screenshot({ path: file, fullPage: true });
     written.push(file);
   }
-  // Master Forge EDL-module lightbox (animated open), viewport-sized.
-  await page.goto(base + "/work/masterforge/", { waitUntil: "networkidle" });
+  // Forge EDL-module lightbox (animated open), viewport-sized.
+  await page.goto(base + "/work/forge/", { waitUntil: "networkidle" });
   const edl = page.locator("#edl-management .cy-shots-main");
   await edl.scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);

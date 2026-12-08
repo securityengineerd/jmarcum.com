@@ -3,7 +3,7 @@ import { ProjectSlider } from "./ProjectSlider";
 import { Reveal } from "./motion";
 import type { ProjectModule } from "@/utils/utils";
 
-/** Combined-platform modules (e.g. EDL management and PKI on Master Forge). */
+/** Combined-platform modules (e.g. EDL and PKI on Forge). */
 export function ProjectModules({ modules }: { modules: ProjectModule[] }) {
   if (modules.length === 0) return null;
   return (

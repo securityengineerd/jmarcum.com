@@ -42,7 +42,7 @@ Requires Node.js 20.9+ (22 recommended; pinned in `.node-version`).
 | Screenshots of projects (already redacted) | `public/images/projects/<slug>/` |
 | Security headers / caching, redirects | `public/_headers`, `public/_redirects` |
 
-The **EDL management** module on Master Forge (formerly the standalone EDLforge project) is the only item labelled **Coming soon**. It is not applied to Master Forge as a whole.
+The **EDL** module on Forge (formerly the standalone EDLforge project) is the only item labelled **Coming soon**. It is not applied to Forge as a whole.
 
 Anything rendered in **tan italic "TODO: …"** still needs real content.
 
@@ -59,7 +59,7 @@ All animations use only opacity/transform (no layout shift), are ≤ 0.55 s, and
 - Staggered reveals for the stats strip, project cards, timeline entries, education and skills.
 - Hover lift / tap press on project cards, pill buttons and gallery thumbnails.
 - Header active-page indicator that slides between links (`layoutId`).
-- Screenshot lightbox (including the EDL gallery on Master Forge): animated open/close, cross-fade between shots,
+- Screenshot lightbox (including the EDL gallery on Forge): animated open/close, cross-fade between shots,
   ←/→/Esc keys; portalled to `<body>`, scrollbar gutter reserved so locking scroll doesn't shift layout.
 
 ## Deploying to Cloudflare Pages
@@ -118,7 +118,7 @@ Functions, bindings or environment variables are needed.
 - **Fonts:** Outfit (headings/body/labels), Bebas Neue display lines (`.font-display`),
   Geist Mono for code.
 - **Pages rebuilt in the cyber look on the Magic structure:** Home (hero with greyscale
-  headshot, stats, featured tools, contact), Projects (card grid of Master Forge, Event Horizon and SnapPass Pro), project
+  headshot, stats, featured tools, contact), Projects (card grid of Forge, Event Horizon and SnapPass Pro), project
   pages (gallery + lightbox, MDX body, "Built with", more tools), About (sticky portrait and
   contents rail, intro, career-history timeline, education, skills), 404.
 - **Fixed top bar:** JM monogram, uppercase links with a sliding active pill, "Let's talk".
