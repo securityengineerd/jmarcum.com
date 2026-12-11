@@ -212,6 +212,11 @@ const about: About = {
             its monitoring and detection rules.
           </>,
           <>
+            Implemented Palo Alto External Dynamic Lists (EDLs) and built a web interface for easily managing
+            blocklists and other custom lists published for intranet or public access, aggregating threat-intel
+            feeds into versioned IP/URL lists with approvals and an audit trail of every change.
+          </>,
+          <>
             Rolled out passwordless sign-in with FIDO2 security keys and Windows Hello for
             Business, a clear win for both security and the user experience.
           </>,
@@ -402,9 +407,16 @@ const about: About = {
         ),
         tags: [
           { name: "Splunk", icon: "splunk" },
+          { name: "Wazuh", icon: "wazuh" },
+          { name: "Palo Alto Cortex XDR", icon: "paloalto" },
+          { name: "Cortex XSOAR", icon: "paloalto" },
+          { name: "CrowdStrike", icon: "crowdstrike" },
+          { name: "Microsoft Defender", icon: "defender" },
+          { name: "Tenable / Nessus", icon: "tenable" },
           { name: "Firewall EDLs", icon: "network" },
           { name: "Qualys", icon: "qualys" },
           { name: "Incident response", icon: "pulse" },
+          { name: "Forensics", icon: "eye" },
           { name: "Vulnerability mgmt", icon: "clipboard" },
           { name: "PKI / certificates", icon: "certificate" },
         ],
@@ -416,6 +428,7 @@ const about: About = {
         tags: [
           { name: "Okta", icon: "okta" },
           { name: "Microsoft Entra ID", icon: "microsoft" },
+          { name: "FIDO2 / Windows Hello for Business", icon: "fingerprint" },
           { name: "TOTP / MFA", icon: "key" },
           { name: "Secure Boot", icon: "lock" },
         ],
@@ -439,7 +452,10 @@ const about: About = {
         title: "Cloud & containers",
         description: <>Hybrid-cloud operations, containers and edge/reverse proxies.</>,
         tags: [
+          { name: "Microsoft 365", icon: "microsoft" },
           { name: "Docker / Compose", icon: "docker" },
+          { name: "Kubernetes", icon: "server" },
+          { name: "VMware", icon: "vmware" },
           { name: "AWS", icon: "aws" },
           { name: "Azure", icon: "azure" },
           { name: "Cloudflare", icon: "cloudflare" },
@@ -465,6 +481,7 @@ const about: About = {
           { name: "TypeScript", icon: "typescript" },
           { name: "React", icon: "react" },
           { name: "Next.js", icon: "nextjs" },
+          { name: "Kotlin / Spring Boot", icon: "kotlin" },
           { name: "Java / JavaFX", icon: "java" },
           { name: "Python / Flask", icon: "python" },
           { name: "PostgreSQL", icon: "postgres" },
