@@ -74,7 +74,7 @@ const home: Home = {
     "Treat every model, agent, and identity as a new attack surface with blast radius.",
     "Enterprise defense wins when humans and machines share one standard of accountability.",
     "AI accelerates everything — including the cost of a bad security decision.",
-    "In the age of AI, remediation has to be automated — agents don’t sleep, and reactive patching can’t keep up.",
+    "With rapid exploitation of vulnerabilities in the age of artificial intelligence, automated remediation is not optional, but essential.",
   ],
   tagline: "Architecture · Monitoring & Detection · AI · Automation",
   headline: <>Security architecture, detection &amp; response, and the tools that run them</>,
