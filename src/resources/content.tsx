@@ -382,7 +382,7 @@ const about: About = {
   },
   studies: {
     display: true,
-    title: "Education & Certifications",
+    title: "Education & Military Service",
     institutions: [
       {
         name: "Freeport High School",
@@ -390,10 +390,9 @@ const about: About = {
         description: <>Diploma</>,
       },
       {
-        name: "Certifications",
-        description: (
-          <Todo>add certifications (none were listed on the résumé or retrievable from LinkedIn), or remove this entry.</Todo>
-        ),
+        name: "Military Service",
+        timeframe: "2009 – 2012",
+        description: <>U.S. Army · MOS 91D · Fort Bliss, TX</>,
       },
     ],
   },
