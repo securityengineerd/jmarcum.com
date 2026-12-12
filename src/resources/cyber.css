@@ -1084,6 +1084,12 @@ a.cy-more:hover { color: var(--cy-accent); gap: 0.55rem; }
   line-height: 0.98;
   letter-spacing: 0.03em;
 }
+.cy-contact-points-label {
+  margin: 2rem 0 0;
+}
+.cy-contact-points-label + .cy-contact-points {
+  margin-top: 0.75rem;
+}
 .cy-contact-points {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

@@ -12,6 +12,9 @@ export function ContactCTA() {
         <h2 className="font-display metal-text cy-contact-title cy-contact-title-sentence">
           {contact.headline}
         </h2>
+        {contact.points?.length && contact.pointsLabel ? (
+          <p className="section-kicker cy-contact-points-label">{contact.pointsLabel}</p>
+        ) : null}
         {contact.points?.length ? (
           <div className="cy-contact-points">
             {contact.points.map((point) => (

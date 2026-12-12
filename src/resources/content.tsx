@@ -521,18 +521,19 @@ const gallery: Gallery = {
 const contact = {
   kicker: "Contact",
   headline: "I bring security operations in-house and build the tools to run them.",
+  pointsLabel: "How I can help",
   points: [
     {
-      title: "A SOC built from scratch",
-      body: "At Isagenix I built the security operations center from the ground up in under a year: monitoring, detection, and baseline standard operating procedures, plus formal ticketing and vulnerability remediation where none existed.",
+      title: "Stand up detection and response",
+      body: "I build security operations from the ground up: monitoring, detection, standard operating procedures, ticketing, and vulnerability remediation. At Isagenix, I did exactly that in under a year, bringing security in-house from an MSSP.",
     },
     {
-      title: "$21,000+ a month saved",
-      body: "By opting to discontinue our MSSP and bring security in-house, we were able to upgrade our security stack and cut expenditures by $21K+ a month.",
+      title: "Automate remediation",
+      body: "I turn findings into automated fixes and baseline enforcement with SOAR and automation, including Event Horizon, the SOAR platform I built, and AutoFire. That keeps patching in step with vulnerabilities exploited at AI speed.",
     },
     {
-      title: "Innovate, Automate, and Secure",
-      body: "When the off-the-shelf option doesn't fit, I build my own security and automation tools. There is no project too large or small. The six on this site are Forge's EDL, PKI and CMDB modules, Event Horizon, AutoFire and ServiceRoute.",
+      title: "Build the tools you're missing",
+      body: "When an off-the-shelf product doesn't fit, I build what the team needs. Examples include Forge, with its EDL, PKI, and CMDB modules, SnapPass Pro, and ServiceRoute.",
     },
   ],
   body: "Open to security architecture and senior security engineering roles.",
