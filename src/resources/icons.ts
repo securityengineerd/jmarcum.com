@@ -67,6 +67,8 @@ import {
   SiKotlin,
   SiSpringboot,
   SiVite,
+  SiExpress,
+  SiSqlite,
 } from "react-icons/si";
 
 import {
@@ -184,6 +186,8 @@ export const iconLibrary = {
   apache: SiApache,
   openid: SiOpenid,
   vmware: SiVmware,
+  express: SiExpress,
+  sqlite: SiSqlite,
   // Brand marks missing from react-icons — Tabler fallbacks (same pattern as zabbix).
   wazuh: TbShieldLock,
   tenable: TbSearch,
@@ -249,6 +253,9 @@ export const iconLabels: Partial<Record<IconName, string>> = {
   kotlin: "Kotlin",
   springboot: "Spring Boot",
   vite: "Vite",
+  express: "Express",
+  javascript: "JavaScript",
+  sqlite: "SQLite",
   python: "Python",
   redis: "Redis",
   wazuh: "Wazuh",
