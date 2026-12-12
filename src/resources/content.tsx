@@ -368,16 +368,6 @@ const about: About = {
         tags: ["Linux", "Windows Server", "Zimbra", "OpenStack", "MySQL"],
         images: [],
       },
-      {
-        company: "U.S. Army",
-        timeframe: "2009 – 2012",
-        role: "MOS 91D",
-        location: "Fort Bliss, TX",
-        summary: <>Served at Fort Bliss, TX.</>,
-        achievements: [],
-        tags: ["U.S. Army"],
-        images: [],
-      },
     ],
   },
   studies: {
