@@ -163,12 +163,12 @@ Within a virtual network, a CIDR can be assigned to only one Mesh node or Cloudf
 
 ## Step 7: Split Tunnels and device profiles
 
-For traffic to reach your advertised range, the range has to go through Cloudflare on **both** the node and the client devices. Split Tunnels is how you control that. Per the docs:
+For traffic to reach your advertised range, the range has to go through Cloudflare on **both** the node and the client devices:
 
-- **Mesh node profile:** Include mode is recommended. Add the advertised CIDR to the include list. In Exclude mode, remove the CIDR (or its parent range) from the exclude list. The docs give the example that if you advertise `10.0.0.0/24` and exclude `10.0.0.0/8`, you have to remove the `/8` and re-add the parts you don't want tunneled.
+- **Mesh node profile:** Include mode is recommended. Add the advertised CIDR to the include list. In Exclude mode, remove the CIDR (or its parent range) from the exclude list. 
 - **Client profiles:** repeat the same configuration on the device profiles your users get.
 
-To edit them, go to **Zero Trust > Team & Resources > Devices > Device profiles > General profiles**, find the profile, select **Configure**, then under **Split Tunnels** select **Manage**. Select **IP Address**, enter the CIDR, and save. The docs say new settings can take up to 10 minutes to propagate to devices.
+To edit them, go to **Zero Trust > Team & Resources > Devices > Device profiles > General profiles**, find the profile, select **Configure**, then under **Split Tunnels** select                                                                         **Manage**. Select **IP Address**, enter the CIDR, and save. The docs say new settings can take up to 10 minutes to propagate to devices.
 
 A few details on the node's own profile, from the Mesh "Get started" page and its API example:
 
@@ -214,22 +214,22 @@ How it works:
 - `cf mesh nodes connections list --node-id <NODE_ID>` shows each replica's `ha_status`, either `active` or `passive`.
 - You can promote a replica by hand with `cf mesh nodes failover <NODE_ID> --connector-id <CONNECTOR_ID>`, or from the dashboard with **Promote to active**.
 
-Limits you should plan around, all from the docs:
+Optional Considerations:
 
 - High availability is set when the node is created and cannot be changed afterward.
-- You need at least two hosts for any redundancy.
-- HA does not spread traffic. One replica is active at a time, so it isn't load balancing.
-- HA mainly benefits nodes that advertise CIDR routes. A node used only through its Mesh IP gets little from it, because that IP is tied to the individual replica.
-- All replicas must be on the same subnet with the same routing configuration (Split Tunnels and static routes).
-- **Inbound** traffic fails over automatically. **Outbound** traffic from devices on the subnet through the node does not. Your environment has to notice the new active host and update its routing. The docs say there is no client-side failover for that direction at this time.
-
-A different layout is also fine. Mine is two separate nodes, each advertising a different private network, rather than two replicas of one node. That isn't HA, but it was the right shape for two separate networks.
+- Minimum of two hosts for any redundancy.
+    - HA does not spread traffic. One replica is active at a time, so it isn't load balancing.
+    - HA mainly benefits nodes that advertise CIDR routes. A node used only through its Mesh IP gets little from it, because that IP is tied to the individual replica.
+    - All replicas must be on the same subnet with the same routing configuration (Split Tunnels and static routes).
+    - **Inbound** traffic fails over automatically. **Outbound** traffic from devices on the subnet through the node does not. Your environment has to notice the new active host and update its routing.
 
 ## Hostname routes in one paragraph
 
 Instead of advertising an IP range, you can send traffic for a hostname such as `wiki.internal.local` to a node. Gateway hands the client a token IP from `172.64.128.0/20` and rewrites the destination to the real private IP, which is useful when the app's IP is unknown or ephemeral. The prerequisites in the docs are a Linux client of version 2026.6.822.0 or newer, MASQUE, the Gateway proxy with TCP and UDP on, `100.96.0.0/12` and `100.64.0.0/12` routed through Cloudflare on the node and clients, and the hostname's top-level domain removed from Local Domain Fallback on clients so the DNS query reaches Gateway.
 
-## Day-to-day operations
+## Command Line Interface
+
+Usually once setup, interaction is pretty minimal. In the event you do need to interact with it here are some basic commands.
 
 ```bash
 # status, reconnect, version
@@ -258,9 +258,9 @@ To remove a node, run `sudo warp-cli registration delete` on the host, remove th
 
 Don't run another VPN or mesh client on the same host (Tailscale, WireGuard, OpenVPN, AnyConnect and similar). The docs say they compete for the routing table and the result is unpredictable.
 
-## Troubleshooting checklist
+## Troubleshooting
 
-The Mesh troubleshooting page has a good order of operations, and the key point is not to trust "Online" on its own:
+In the event any issues are to arise, the following list is a solid order of operations:
 
 1. **Node offline:** `warp-cli status`, then `warp-cli connect`, then check that the host can reach Cloudflare's client IPs and ports, then read the service logs.
 2. **Node registered as a regular client device:** you probably ran the registration with the wrong kind of token. Run `sudo warp-cli registration delete`, then register again with the node token.
@@ -269,9 +269,9 @@ The Mesh troubleshooting page has a good order of operations, and the key point 
 5. **Small requests work, big ones stall:** encapsulation overhead and MTU. The docs recommend an MTU of 1280 on source devices, or TCP MSS clamping at 1240 on your router.
 6. **Nothing in the logs:** check Split Tunnels and Gateway logging before you touch policies.
 
-## What went wrong for me
+## Common Issues
 
-These are things I ran into on my own nodes. The docs only cover some of them, so treat these as field notes rather than documented behavior.
+The following are some issues I encountered when setting up ZTNA for my last organization. The docs only cover some of them, so treat these as field notes rather than documented behavior.
 
 - **A stale device profile caught the nodes.** An older, auto-generated onboarding profile matched the same node identity and sat above the Mesh profile, so the nodes got the wrong settings. In my case that profile left part of the Mesh address range out of the tunnel, so replies went out the LAN gateway instead of back through Cloudflare. Profiles are first-match, so the order of the list matters as much as the contents.
 - **My hardening baseline disabled IPv6, and the nodes wouldn't carry traffic until I re-enabled it.** The docs don't say IPv6 is required. They only tell you to keep `accept_ra = 2` when you turn forwarding on. If your base image disables IPv6, build a Mesh-node exception into it and test.
@@ -305,4 +305,5 @@ These are things I ran into on my own nodes. The docs only cover some of them, s
 - [Common network policies](https://developers.cloudflare.com/cloudflare-one/traffic-controls/network-policies/common-policies/)
 - [Set up network filtering](https://developers.cloudflare.com/cloudflare-one/traffic-controls/get-started/network/)
 - [HTTP policies (Do Not Inspect)](https://developers.cloudflare.com/cloudflare-one/traffic-controls/http-policies/)
-- [Order of enforcement](https://developers.cloudflare.com/cloudflare-one/traffic-controls/order-of-enforcement/)
+- [Order of enforcement](https://developers.cloudflare.com/cloudflare-one/traffic-c   ontrols/order-of-enforcement/)
+ 
