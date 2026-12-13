@@ -1,0 +1,91 @@
+---
+title: "10 AI Prompts for Shipping Code Securely"
+publishedAt: "2026-12-13"
+summary: "Ten prompts developers can paste into an AI coding assistant to catch secrets, vulnerabilities, and supply-chain risks before code is committed, merged, or published."
+tag: "Secure Development"
+tech: [ai, git, github, shield, lock]
+---
+
+AI coding assistants make it much faster to write code, which also means mistakes can ship faster. As a senior security engineer, I use them in the other direction too: to review changes for secrets, vulnerabilities, and supply-chain risks before anything is committed, merged, or published. Here are ten prompts you can paste into your assistant at each stage, from writing code to release.
+
+## 1. Pre-commit secrets scan
+
+Run this on your staged changes before every commit.
+
+```text
+Review the staged changes for secrets: API keys, tokens, passwords, private keys, connection strings, and internal hostnames or IPs. For each finding, give the file, the line, and the type, and say how to remove it and rotate it. Then check whether .gitignore covers .env files, key files, and local config, and suggest any missing entries.
+```
+
+## 2. Secure code review
+
+Use this when a change is ready for review and you want a security-focused pass.
+
+```text
+Act as an application security reviewer. Check this code against the OWASP Top 10: injection, broken authentication and access control, insecure deserialization, SSRF, and missing input validation. For each issue, give the location, the severity (Critical, High, Medium, or Low), how it could be exploited, and a minimal fix. Don't report style issues.
+```
+
+## 3. Auth and authorization check
+
+Use this after adding or changing routes, endpoints, or server actions.
+
+```text
+List every route, endpoint, and server action in this project. For each one, say whether it requires authentication, what role or permission it checks, and whether it validates that the caller owns the resource. Flag any endpoint that returns data or changes state without these checks.
+```
+
+## 4. Dependency and supply chain audit
+
+Use this when you add or update dependencies, and periodically on the whole project.
+
+```text
+Analyze the dependency manifests and lockfiles. Flag packages with known CVEs, packages that are unmaintained or have been abandoned, typosquat-looking names, and versions that aren't pinned. Recommend upgrades in priority order, and note any breaking changes I should test.
+```
+
+## 5. Pre-publish history check
+
+Use this before making a repository public.
+
+```text
+I'm about to make this repository public. Give me the commands to search the entire git history, including deleted files, for secrets, credentials, internal URLs, customer data, and personal information, using tools like gitleaks or trufflehog. If anything turns up, explain how to rewrite the history safely and which credentials to rotate first.
+```
+
+## 6. CI/CD pipeline hardening
+
+Use this when you create or change CI workflows.
+
+```text
+Review these CI workflows for security risks: secrets exposed in logs or to pull requests from forks, third-party actions that aren't pinned to a commit SHA, overly broad GITHUB_TOKEN permissions, untrusted input used in shell steps, and missing branch protection. Give a corrected workflow file.
+```
+
+## 7. Container and config review
+
+Use this before deploying a container or changing deployment configuration.
+
+```text
+Review the Dockerfile and deployment config. Check for: running as root, secrets in image layers or build args, unpinned base images, unnecessary packages or open ports, and missing health checks. Also check for debug modes, permissive CORS, and missing security headers. Give a hardened version.
+```
+
+## 8. Logging and data exposure
+
+Use this when you add logging, error handling, or telemetry.
+
+```text
+Find every place this code logs, returns errors, or sends telemetry. Flag anything that could leak tokens, passwords, PII, stack traces, or internal paths to logs or to users. Suggest redaction and generic error messages that keep enough detail for debugging.
+```
+
+## 9. Pre-release checklist
+
+Use this as a final gate before a release.
+
+```text
+Write a security release checklist for this project covering: secrets scan, dependency audit, SAST results, authentication and authorization review, license compliance, signed commits and tags, a generated SBOM, and a rollback plan. Mark each item pass or fail based on what you can verify in the repo, and list what needs a manual check.
+```
+
+## 10. Threat model a new feature
+
+Use this early, while a new feature is still being designed.
+
+```text
+Threat model this feature using STRIDE. List the assets, trust boundaries, entry points, and the top five threats ranked by likelihood and impact. Give a concrete mitigation for each, and say which ones should block release.
+```
+
+These prompts work with Cursor, Copilot Chat, or any AI coding assistant, and they work best as a gate before merge or release.
