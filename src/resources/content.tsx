@@ -535,8 +535,12 @@ const contact = {
       title: "Artificial Intelligence",
       body: "When an off-the-shelf product doesn't fit, we build it from the ground up leveraging artificial intelligence to improve operational efficiency. Examples include Forge, a suite for managing EDLs (blocklists) and other custom lists published for intranet or public access, PKI lifecycle management, and a configuration management database. Other notable solutions include SnapPass Pro for secure credential and file sharing, and ServiceRoute to unify ticketing across multiple platforms.",
     },
+    {
+      title: "Cloud Hardening",
+      body: "Improve security posture of cloud infrastructure and applications to prevent unauthorized access and data breaches.",
+    },
   ],
-  body: "Ready to take your security to the next level? Let's chat about how I can help you build an affordable security solution that doesn't break the budget.",
+  body: "Let me show you how I can build an effective, efficient security solution that doesn't break the budget.",
 };
 
 export { person, social, home, about, blog, work, gallery, contact };
