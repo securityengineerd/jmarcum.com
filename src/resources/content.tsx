@@ -520,23 +520,23 @@ const gallery: Gallery = {
 /** Closing call-to-action shown on Home, Projects and About. */
 const contact = {
   kicker: "Contact",
-  headline: "I bring security operations in-house and build the tools to run them.",
-  pointsLabel: "How I can help",
+  headline: "Custom cyber-security solutions and tools for businesses of any size.",
+  pointsLabel: "Services",
   points: [
     {
-      title: "Stand up detection and response",
-      body: "I build security operations from the ground up: monitoring, detection, standard operating procedures, ticketing, and vulnerability remediation. At Isagenix, I did exactly that in under a year, bringing security in-house from an MSSP.",
+      title: "SOC Implementation",
+      body: "I build security operations from the ground up: monitoring, detection, standard operating procedures, ticketing, and vulnerability remediation. At Isagenix, I did exactly that in under a year, bringing security in-house from an MSSP. We were able to reduce expenses by $21K a month while upgrading our toolstack.",
     },
     {
-      title: "Automate remediation",
+      title: "Vulnerability Management",
       body: "I turn findings into automated fixes and baseline enforcement with SOAR and automation, including Event Horizon, the SOAR platform I built, and AutoFire. That keeps patching in step with vulnerabilities exploited at AI speed.",
     },
     {
-      title: "Build the tools you're missing",
-      body: "When an off-the-shelf product doesn't fit, I build what the team needs. Examples include Forge, with its EDL, PKI, and CMDB modules, SnapPass Pro, and ServiceRoute.",
+      title: "Artificial Intelligence",
+      body: "When an off-the-shelf product doesn't fit, we build it from the ground up leveraging artificial intelligence to improve operational efficiency. Examples include Forge, a suite for managing EDLs (blocklists) and other custom lists published for intranet or public access, PKI lifecycle management, and a configuration management database. Other notable solutions include SnapPass Pro for secure credential and file sharing, and ServiceRoute to unify ticketing across multiple platforms.",
     },
   ],
-  body: "Open to security architecture and senior security engineering roles.",
+  body: "Ready to take your security to the next level? Let's chat about how I can help you build an affordable security solution that doesn't break the budget.",
 };
 
 export { person, social, home, about, blog, work, gallery, contact };
