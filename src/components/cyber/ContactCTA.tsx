@@ -27,7 +27,7 @@ export function ContactCTA() {
         ) : null}
         {contact.body && <p className="cy-contact-body">{contact.body}</p>}
         <div className="cy-actions">
-          <PillButton href={talkHref}>Let’s talk</PillButton>
+          <PillButton href={talkHref} calPopup>Let’s talk</PillButton>
           {linkedin && (
             <PillButton href={linkedin} variant="ghost">
               LinkedIn

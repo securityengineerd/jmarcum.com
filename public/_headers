@@ -1,8 +1,9 @@
 # Cloudflare Pages response headers — https://developers.cloudflare.com/pages/configuration/headers/
 # 'unsafe-inline' for scripts is required: Next.js static export inlines its RSC
-# payload and the theme-init script. No third-party origins are loaded.
+# payload and the theme-init script. The only third-party origin allowed is
+# Cal.com, for the booking popup on the "Let's talk" buttons.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://app.cal.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://app.cal.com https://cal.com; font-src 'self' data: https://cal.com; connect-src 'self' https://app.cal.com https://cal.com https://api.cal.com; frame-src https://app.cal.com https://cal.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

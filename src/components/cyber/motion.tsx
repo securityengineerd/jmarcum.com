@@ -12,6 +12,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MotionConfig, motion, type HTMLMotionProps } from "motion/react";
 import { useEffect, type ReactNode } from "react";
+import { CAL_TRIGGER_PROPS, onCalTriggerClick } from "@/components/CalEmbed";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -151,10 +152,12 @@ type PillProps = {
   external?: boolean;
   className?: string;
   "aria-label"?: string;
+  /** Open the Cal.com booking popup on click (needs <CalEmbed /> in the layout). */
+  calPopup?: boolean;
 };
 
 /** Cyber pill button with hover lift and tap press. */
-export function PillButton({ href, children, variant = "solid", external, className, "aria-label": ariaLabel }: PillProps) {
+export function PillButton({ href, children, variant = "solid", external, className, "aria-label": ariaLabel, calPopup }: PillProps) {
   const cls = `cy-pill ${variant === "solid" ? "cy-pill-solid" : "cy-pill-ghost"} ${className ?? ""}`;
   const motionProps = {
     whileHover: { y: -2 },
@@ -167,6 +170,7 @@ export function PillButton({ href, children, variant = "solid", external, classN
         href={href}
         className={cls}
         {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(calPopup ? { ...CAL_TRIGGER_PROPS, onClick: onCalTriggerClick } : {})}
         aria-label={ariaLabel}
         {...motionProps}
       >

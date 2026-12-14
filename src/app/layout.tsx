@@ -15,6 +15,7 @@ import {
   SpacingToken,
 } from "@once-ui-system/core";
 import { Footer, Header, RouteGuard, Providers } from "@/components";
+import { CalEmbed } from "@/components/CalEmbed";
 import { baseURL, effects, fonts, style, dataStyle, home, person } from "@/resources";
 
 export async function generateMetadata() {
@@ -150,6 +151,8 @@ export default async function RootLayout({
             />
           </Flex>
           <Header />
+          {/* Cal.com booking popup for the "Let's talk" buttons */}
+          <CalEmbed />
           {/* Spacer for the fixed top navigation bar */}
           <Flex fillWidth className="header-spacer" />
           <Flex as="main" id="main" zIndex={0} fillWidth padding="l" s={{ padding: "m" }} horizontal="center" flex={1}>

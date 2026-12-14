@@ -79,7 +79,7 @@ export const Header = () => {
         </ul>
 
         <div className={styles.cta}>
-          <PillButton href={talkHref} className={styles.talk}>
+          <PillButton href={talkHref} className={styles.talk} calPopup>
             Let’s talk
           </PillButton>
         </div>
