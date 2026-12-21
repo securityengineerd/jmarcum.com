@@ -65,12 +65,13 @@ void main(){
 `;
 
 const PALETTES: [number[], number[], number[]][] = [
-  // steel blue
-  [[0.02, 0.05, 0.12], [0.1, 0.32, 0.6], [0.62, 0.8, 1.0]],
-  // deep teal
-  [[0.015, 0.07, 0.07], [0.06, 0.42, 0.4], [0.55, 0.95, 0.86]],
-  // indigo
-  [[0.04, 0.03, 0.1], [0.27, 0.22, 0.65], [0.75, 0.7, 1.0]],
+  // Greyscale silk: blog cards stay monochrome (base, mid fold, highlight).
+  // graphite
+  [[0.05, 0.05, 0.05], [0.34, 0.34, 0.34], [0.86, 0.86, 0.86]],
+  // charcoal
+  [[0.03, 0.03, 0.03], [0.26, 0.26, 0.26], [0.76, 0.76, 0.76]],
+  // slate grey
+  [[0.07, 0.07, 0.07], [0.42, 0.42, 0.42], [0.92, 0.92, 0.92]],
 ];
 
 function compile(gl: WebGLRenderingContext, type: number, src: string) {

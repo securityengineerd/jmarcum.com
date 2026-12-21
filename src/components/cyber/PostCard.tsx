@@ -15,9 +15,10 @@ function shortDate(date: string): string {
 }
 
 /**
- * Story-style blog card: an animated silk-gradient shader behind the post title,
- * a date · reading-time line, the post's technology icons, and one progress
- * segment per `##` section. The whole card is the link to the article.
+ * Story-style blog card: the post's image (greyscale) or, without one, an
+ * animated greyscale silk-gradient shader behind the post title, a date ·
+ * reading-time line, the post's technology icons, and one progress segment per
+ * section. The whole card is the link to the article.
  */
 export function PostCard({
   slug,
@@ -40,15 +41,21 @@ export function PostCard({
   const palette = index % 3;
   const Heading = headingLevel === 3 ? "h3" : "h2";
   const hasTech = resolveTech(metadata.tech).length > 0;
+  const image = typeof metadata.image === "string" && metadata.image.trim() ? metadata.image : undefined;
 
   return (
     <Link
       href={`/blog/${slug}`}
-      className="cy-story-card"
+      className={image ? "cy-story-card cy-story-card-image" : "cy-story-card"}
       data-palette={palette}
       aria-label={`${metadata.title}. ${meta}. ${sections} ${sections === 1 ? "section" : "sections"}.`}
     >
-      <ShaderCanvas palette={palette} seed={index} />
+      {image ? (
+        // Decorative: the card's accessible name already includes the title.
+        <img className="cy-story-image" src={image} alt="" width={1280} height={720} loading="lazy" decoding="async" />
+      ) : (
+        <ShaderCanvas palette={palette} seed={index} />
+      )}
       <span className="cy-story-scrim" aria-hidden="true" />
       <span className="cy-story-spacer" aria-hidden="true" />
       <span className="cy-story-text">

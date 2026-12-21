@@ -108,6 +108,12 @@ export default async function BlogPost({
           )}
         </HeroSequence>
 
+        {metadata.image && (
+          <Reveal className="cy-post-cover">
+            <img src={metadata.image} alt="" width={1280} height={720} decoding="async" />
+          </Reveal>
+        )}
+
         <Reveal className="cy-article">
           <CustomMDX source={post.content} />
         </Reveal>
