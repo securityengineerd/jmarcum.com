@@ -520,7 +520,7 @@ const featuredContent = {
   lead: "SnapPro has gone live at",
   url: "https://snappro.app",
   trail: "Give it a try!",
-  cta: "Visit SnapPro",
+  cta: "Try SnapPro.app",
   image: "/images/featured/snappro.png",
   imageAlt:
     "SnapPro.app homepage: the SnapPro logo above the form for entering sensitive details, choosing an expiration and attaching files",

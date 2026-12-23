@@ -1690,21 +1690,28 @@ a.cy-back:hover { color: var(--cy-silver); }
   padding: 1.5rem 1.75rem;
   border-radius: 1rem;
 }
-/* Text + button on the left, screenshot preview on the right. */
+/* Desktop: the card is half the section width, aligned left with the heading.
+   Text and button stack on the left, screenshot on the right. */
+@media (min-width: 56.01rem) {
+  .cy-featured-content {
+    width: 50%;
+    align-items: stretch;
+  }
+}
 .cy-featured-content-body {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem 2rem;
-  flex: 1 1 24rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  flex: 1 1 14rem;
   min-width: 0;
 }
 /* Portrait screenshot (749x908): keep its aspect ratio, never crop. */
 .cy-featured-content-shot {
   display: block;
   flex: 0 0 auto;
-  width: clamp(13rem, 24vw, 17rem);
+  width: clamp(10rem, 15vw, 12.5rem);
   border-radius: 0.75rem;
   overflow: hidden;
   border: 1px solid var(--cy-line-strong);
