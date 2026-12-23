@@ -31,7 +31,6 @@ const person: Person = {
   // Greyscale, silver-tinted headshot from the cyber portfolio (jpg fallback;
   // webp/avif siblings are used by <Headshot>).
   avatar: "/images/headshot/joshua-marcum.jpg",
-  email: "josh@jmarcum.com", // Public contact address Joshua chose.
   location: "America/Phoenix", // IANA time zone, used for the clock in the header
   locationLabel: "Mesa, Arizona",
   languages: [],
@@ -55,7 +54,10 @@ const social: Social = [
   {
     name: "Email",
     icon: "email",
-    link: `mailto:${person.email}`,
+    // No mail link — the "Email" buttons open the contact form modal
+    // (src/components/contact/ContactModal.tsx), so the address isn't published.
+    link: "",
+    contact: true,
     essential: true,
   },
 ];

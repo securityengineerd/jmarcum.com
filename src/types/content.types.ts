@@ -21,8 +21,8 @@ export type Person = {
   role: string;
   /** Path to avatar image */
   avatar: string;
-  /** Email address */
-  email: string;
+  /** Email address (optional; not published on the site — contact uses the form modal) */
+  email?: string;
   /** IANA time zone location */
   location: IANATimeZone;
   /** Human-readable location shown in the header and on the About page (optional) */
@@ -54,6 +54,8 @@ export type Social = Array<{
    * The link is not validated by code, make sure it's correct
    */
   link: string;
+  /** Opens the contact form modal instead of navigating (used by the "Email" item) */
+  contact?: boolean;
   /** Whether this social link is essential and should be displayed on the about page */
   essential?: boolean;
 }>;

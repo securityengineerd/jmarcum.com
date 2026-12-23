@@ -164,7 +164,7 @@ export function PillButton({ href, children, variant = "solid", external, classN
     whileTap: { scale: 0.96 },
     transition: { type: "spring" as const, stiffness: 500, damping: 30 },
   };
-  if (external || href.startsWith("mailto:") || href.startsWith("http")) {
+  if (external || href.startsWith("http")) {
     return (
       <motion.a
         href={href}

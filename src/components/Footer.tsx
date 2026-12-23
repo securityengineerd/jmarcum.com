@@ -1,5 +1,6 @@
-import { IconButton } from "@once-ui-system/core";
+import { Icon, IconButton } from "@once-ui-system/core";
 import { person, social } from "@/resources";
+import { EmailTrigger } from "@/components/contact/ContactModal";
 import styles from "./Footer.module.scss";
 
 export const Footer = () => {
@@ -29,8 +30,12 @@ export const Footer = () => {
           </span>
         </p>
         <div className={styles.social}>
-          {social.map(
-            (item) =>
+          {social.map((item) =>
+            item.contact ? (
+              <EmailTrigger key={item.name} look="icon" aria-label={item.name} title={item.name}>
+                <Icon name={item.icon} size="s" />
+              </EmailTrigger>
+            ) : (
               item.link && (
                 <IconButton
                   key={item.name}
@@ -41,7 +46,8 @@ export const Footer = () => {
                   size="s"
                   variant="ghost"
                 />
-              ),
+              )
+            ),
           )}
         </div>
       </div>

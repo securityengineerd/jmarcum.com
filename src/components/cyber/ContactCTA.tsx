@@ -1,10 +1,11 @@
 import { Icon } from "@once-ui-system/core";
 import { contact, home, person, social } from "@/resources";
+import { EmailTrigger } from "@/components/contact/ContactModal";
 import { PillButton, Reveal } from "./motion";
 
 export function ContactCTA() {
   const linkedin = social.find((s) => s.name === "LinkedIn")?.link;
-  const talkHref = home.availability.booking?.href ?? `mailto:${person.email}`;
+  const talkHref = home.availability.booking?.href ?? "#contact";
   return (
     <Reveal className="cy-contact metal-panel" id="contact">
       <div className="cy-contact-inner">
@@ -36,8 +37,7 @@ export function ContactCTA() {
         </div>
         <ul className="cy-contact-meta">
           <li>
-            <Icon name="email" size="xs" />
-            <a href={`mailto:${person.email}`}>{person.email}</a>
+            <EmailTrigger look="link" />
           </li>
           <li>
             <Icon name="globe" size="xs" />

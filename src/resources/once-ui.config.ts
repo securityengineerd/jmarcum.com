@@ -156,7 +156,8 @@ const schema: SchemaConfig = {
   type: "Person",
   name: person.name,
   description: home.description,
-  email: person.email,
+  // No email: the address is deliberately not published (contact form instead).
+  email: "",
 };
 
 // social links — derived from the social array in content.tsx to avoid duplication

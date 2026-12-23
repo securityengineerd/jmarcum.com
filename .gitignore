@@ -36,3 +36,9 @@ yarn-error.log*
 next-env.d.ts
 # cloudflare
 .wrangler/
+
+# contact Worker (workers/contact) — local installs, generated types, real config
+workers/**/node_modules/
+workers/**/worker-configuration.d.ts
+workers/**/wrangler.jsonc
+workers/**/.dev.vars

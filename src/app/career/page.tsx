@@ -1,5 +1,6 @@
 import { Icon, Meta, Schema } from "@once-ui-system/core";
 import { baseURL, about, person, social } from "@/resources";
+import { EmailTrigger } from "@/components/contact/ContactModal";
 import {
   ContactCTA,
   Headshot,
@@ -90,13 +91,17 @@ export default function About() {
             </HeroItem>
             <HeroItem className="cy-actions" style={{ marginTop: "1.5rem" }}>
               {social
-                .filter((s) => s.essential && s.link)
-                .map((s, i) => (
-                  <PillButton key={s.name} href={s.link} variant={i === 0 ? "solid" : "ghost"}>
-                    <Icon name={s.icon} size="xs" />
-                    {s.name === "Email" ? person.email : s.name}
-                  </PillButton>
-                ))}
+                .filter((s) => s.essential && (s.link || s.contact))
+                .map((s, i) =>
+                  s.contact ? (
+                    <EmailTrigger key={s.name} look={i === 0 ? "pill" : "pill-ghost"} />
+                  ) : (
+                    <PillButton key={s.name} href={s.link} variant={i === 0 ? "solid" : "ghost"}>
+                      <Icon name={s.icon} size="xs" />
+                      {s.name}
+                    </PillButton>
+                  ),
+                )}
             </HeroItem>
           </HeroSequence>
 

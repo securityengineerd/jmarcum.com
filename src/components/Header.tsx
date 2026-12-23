@@ -9,7 +9,7 @@ import { routes, person, about, blog, work, gallery, home } from "@/resources";
 import { PillButton } from "./cyber/motion";
 import styles from "./Header.module.scss";
 
-const talkHref = home.availability.booking?.href ?? `mailto:${person.email}`;
+const talkHref = home.availability.booking?.href ?? "/#contact";
 
 // Pages in the menu, in order. A page shows when its route is enabled in
 // src/resources/once-ui.config.ts.

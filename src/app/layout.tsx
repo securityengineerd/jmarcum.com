@@ -16,6 +16,7 @@ import {
 } from "@once-ui-system/core";
 import { Footer, Header, RouteGuard, Providers } from "@/components";
 import { CalEmbed } from "@/components/CalEmbed";
+import { ContactProvider } from "@/components/contact/ContactModal";
 import { baseURL, effects, fonts, style, dataStyle, home, person } from "@/resources";
 
 export async function generateMetadata() {
@@ -99,6 +100,7 @@ export default async function RootLayout({
         />
       </head>
       <Providers>
+        <ContactProvider>
         <Column
           as="body"
           background="page"
@@ -162,6 +164,7 @@ export default async function RootLayout({
           </Flex>
           <Footer />
         </Column>
+        </ContactProvider>
       </Providers>
     </Flex>
   );
