@@ -143,39 +143,25 @@ export default function Home() {
           kicker={featuredContent.kicker}
           title={featuredContent.title}
         />
-        <Reveal className="cy-featured-content glass">
-          <div className="cy-featured-content-body">
-            <div className="cy-featured-content-main">
-              <span className="cy-icon-badge cy-icon-badge-lg" aria-hidden="true">
-                <Icon name="rocket" size="s" />
-              </span>
-              <p className="cy-featured-content-text">
-                {featuredContent.lead}{" "}
-                <a
-                  href={featuredContent.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cy-featured-content-link"
-                >
-                  {featuredContent.url}
-                </a>
-                . {featuredContent.trail}
-              </p>
-            </div>
-            <PillButton
+        <Reveal className="cy-featured-content cy-story-card cy-story-card-image">
+          <p className="cy-featured-content-text">
+            {featuredContent.lead}{" "}
+            <a
               href={featuredContent.url}
-              external
-              aria-label="Visit SnapPro at https://snappro.app (opens in a new tab)"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cy-featured-content-link"
             >
-              {featuredContent.cta} <Icon name="arrowUpRight" size="xs" />
-            </PillButton>
-          </div>
+              {featuredContent.url}
+            </a>
+            . {featuredContent.trail}
+          </p>
           <a
             href={featuredContent.url}
             target="_blank"
             rel="noopener noreferrer"
             className="cy-featured-content-shot"
-            aria-label="Visit SnapPro at https://snappro.app (opens in a new tab)"
+            aria-label="Try SnapPro.app at https://snappro.app (opens in a new tab)"
           >
             <img
               src={featuredContent.image}
@@ -186,6 +172,15 @@ export default function Home() {
               decoding="async"
             />
           </a>
+          <div className="cy-featured-content-actions">
+            <PillButton
+              href={featuredContent.url}
+              external
+              aria-label="Try SnapPro.app at https://snappro.app (opens in a new tab)"
+            >
+              {featuredContent.cta} <Icon name="arrowUpRight" size="xs" />
+            </PillButton>
+          </div>
         </Reveal>
       </section>
 
