@@ -89,7 +89,7 @@ export default function Home() {
             <HeroItem className="cy-actions">
               <PillButton href={work.path}>View projects</PillButton>
               <PillButton href={about.path} variant="ghost">
-                About &amp; experience
+                Career &amp; experience
               </PillButton>
             </HeroItem>
           </div>

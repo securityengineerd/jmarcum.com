@@ -15,7 +15,7 @@ const talkHref = home.availability.booking?.href ?? `mailto:${person.email}`;
 // src/resources/once-ui.config.ts.
 const navItems: { href: keyof typeof routes; label: string }[] = [
   { href: "/", label: "Home" },
-  { href: "/about", label: about.label },
+  { href: "/career", label: about.label },
   { href: "/work", label: work.label },
   { href: "/blog", label: blog.label },
   { href: "/gallery", label: gallery.label },

@@ -148,9 +148,9 @@ const home: Home = {
 };
 
 const about: About = {
-  path: "/about",
-  label: "About",
-  title: `About – ${person.name}`,
+  path: "/career",
+  label: "Career",
+  title: `Career – ${person.name}`,
   description: `Meet ${person.name}, ${person.role} based in Mesa, Arizona`,
   tableOfContent: {
     display: true,

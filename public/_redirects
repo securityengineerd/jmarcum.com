@@ -11,3 +11,6 @@
 # Old Master Forge project URL, renamed to Forge.
 /work/masterforge    /work/forge/   301
 /work/masterforge/   /work/forge/   301
+# About page renamed to Career.
+/about     /career/   301
+/about/    /career/   301

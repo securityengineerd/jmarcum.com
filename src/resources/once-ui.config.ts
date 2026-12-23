@@ -17,6 +17,9 @@ const baseURL: string = "https://jmarcum.com";
 
 const routes: RoutesConfig = {
   "/": true,
+  "/career": true,
+  // Old About URL: kept enabled so the redirect page in src/app/about renders
+  // instead of the 404 guard; excluded from the sitemap.
   "/about": true,
   "/work": true,
   "/blog": true,
