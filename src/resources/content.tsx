@@ -100,6 +100,10 @@ const home: Home = {
     { name: "Docker", icon: "docker" },
     { name: "Ansible", icon: "ansible" },
     { name: "VMware", icon: "vmware" },
+    { name: "Kubernetes", icon: "kubernetes" },
+    { name: "Terraform", icon: "terraform" },
+    { name: "Palo Alto Networks", icon: "paloalto" },
+    { name: "Panorama", icon: "paloalto" },
   ],
   /**
    * Stats (same figures and reasoning as the cyber portfolio):
@@ -404,6 +408,7 @@ const about: About = {
           { name: "Microsoft Defender", icon: "defender" },
           { name: "Tenable / Nessus", icon: "tenable" },
           { name: "Firewall EDLs", icon: "network" },
+          { name: "Palo Alto Panorama", icon: "paloalto" },
           { name: "Qualys", icon: "qualys" },
           { name: "Incident response", icon: "pulse" },
           { name: "Forensics", icon: "eye" },
@@ -444,7 +449,8 @@ const about: About = {
         tags: [
           { name: "Microsoft 365", icon: "microsoft" },
           { name: "Docker / Compose", icon: "docker" },
-          { name: "Kubernetes", icon: "server" },
+          { name: "Kubernetes", icon: "kubernetes" },
+          { name: "Terraform", icon: "terraform" },
           { name: "VMware", icon: "vmware" },
           { name: "AWS", icon: "aws" },
           { name: "Azure", icon: "azure" },
