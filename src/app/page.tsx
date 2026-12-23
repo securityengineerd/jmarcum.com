@@ -1,7 +1,16 @@
 import Link from "next/link";
 import { Icon, Meta, Schema } from "@once-ui-system/core";
-import { home, about, person, baseURL, work } from "@/resources";
-import { getProjects } from "@/utils/utils";
+import {
+  home,
+  about,
+  person,
+  baseURL,
+  work,
+  blog,
+  featuredContent,
+  recentPosts,
+} from "@/resources";
+import { getProjects, getBlogPosts } from "@/utils/utils";
 import {
   ContactCTA,
   Headshot,
@@ -9,7 +18,9 @@ import {
   HeroItem,
   HeroSequence,
   PillButton,
+  PostCard,
   ProjectCard,
+  Reveal,
   SectionHeading,
   Sparkle,
   SpecialtyStrip,
@@ -36,6 +47,8 @@ export default function Home() {
   // /work lists every project.
   const featuredSlugs = ["forge", "event-horizon", "autofire"] as const;
   const projects = getProjects();
+  // Home previews the newest blog posts; /blog lists all of them.
+  const latestPosts = getBlogPosts().slice(0, recentPosts.limit);
   const featured = featuredSlugs
     .map((slug) => projects.find((project) => project.slug === slug))
     .filter((project): project is NonNullable<typeof project> => Boolean(project));
@@ -126,6 +139,64 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <section aria-labelledby="featured-content">
+        <SectionHeading
+          id="featured-content"
+          kicker={featuredContent.kicker}
+          title={featuredContent.title}
+        />
+        <Reveal className="cy-featured-content glass">
+          <div className="cy-featured-content-main">
+            <span className="cy-icon-badge cy-icon-badge-lg" aria-hidden="true">
+              <Icon name="rocket" size="s" />
+            </span>
+            <p className="cy-featured-content-text">
+              {featuredContent.lead}{" "}
+              <a
+                href={featuredContent.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cy-featured-content-link"
+              >
+                {featuredContent.url}
+              </a>
+              . {featuredContent.trail}
+            </p>
+          </div>
+          <PillButton
+            href={featuredContent.url}
+            external
+            aria-label="Visit SnapPro at https://snappro.app (opens in a new tab)"
+          >
+            {featuredContent.cta} <Icon name="arrowUpRight" size="xs" />
+          </PillButton>
+        </Reveal>
+      </section>
+
+      {latestPosts.length > 0 && (
+        <section aria-labelledby="recent-posts">
+          <SectionHeading id="recent-posts" kicker={recentPosts.kicker} title={recentPosts.title} />
+          <Stagger className="cy-story-grid">
+            {latestPosts.map((post, index) => (
+              <StaggerItem key={post.slug} className="cy-story-item">
+                <PostCard
+                  slug={post.slug}
+                  metadata={post.metadata}
+                  content={post.content}
+                  index={index}
+                  headingLevel={3}
+                />
+              </StaggerItem>
+            ))}
+          </Stagger>
+          <div style={{ marginTop: "1.75rem", display: "flex", justifyContent: "center" }}>
+            <Link href={blog.path} className="cy-more">
+              {recentPosts.more} <Icon name="arrowRight" size="xs" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       <ContactCTA />
     </div>

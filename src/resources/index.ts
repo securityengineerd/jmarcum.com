@@ -8,6 +8,8 @@ export {
   work,
   gallery,
   contact,
+  featuredContent,
+  recentPosts,
 } from "./content";
 
 export {

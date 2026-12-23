@@ -497,6 +497,28 @@ const blog: Blog = {
   intro: "Tutorials and notes on security engineering.",
 };
 
+/**
+ * Homepage "Featured Content" section: an announcement card for something
+ * newly launched. The URL is shown as a link and repeated by the button.
+ */
+const featuredContent = {
+  kicker: "Now live",
+  title: "Featured Content",
+  lead: "SnapPro has gone live at",
+  url: "https://snappro.app",
+  trail: "Give it a try!",
+  cta: "Visit SnapPro",
+};
+
+/** Homepage "Recent Posts" section: a preview of the newest blog posts. */
+const recentPosts = {
+  kicker: "Blog",
+  title: "Recent Posts",
+  /** How many of the newest posts the homepage preview shows. */
+  limit: 3,
+  more: "View all posts",
+};
+
 const work: Work = {
   path: "/work",
   label: "Projects",
@@ -547,4 +569,15 @@ const contact = {
   body: "Let me show you how I can build an effective, efficient security solution that doesn't break the budget.",
 };
 
-export { person, social, home, about, blog, work, gallery, contact };
+export {
+  person,
+  social,
+  home,
+  about,
+  blog,
+  work,
+  gallery,
+  contact,
+  featuredContent,
+  recentPosts,
+};

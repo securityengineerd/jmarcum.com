@@ -1679,3 +1679,43 @@ a.cy-back:hover { color: var(--cy-silver); }
     transform: scaleX(1);
   }
 }
+
+/* ── Home: Featured Content announcement ────────────────────────────────── */
+.cy-featured-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  padding: 1.5rem 1.75rem;
+  border-radius: 1rem;
+}
+.cy-featured-content-main {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-width: 0;
+  flex: 1 1 22rem;
+}
+.cy-featured-content-text {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--cy-silver);
+}
+.cy-featured-content-link {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 160ms ease;
+}
+.cy-featured-content-link:hover { text-decoration-color: #fff; }
+.cy-featured-content-link:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  border-radius: 0.2rem;
+}
+@media (max-width: 40rem) {
+  .cy-featured-content { padding: 1.25rem; }
+}
