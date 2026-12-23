@@ -1695,7 +1695,9 @@ a.cy-back:hover { color: var(--cy-silver); }
 @media (min-width: 56.01rem) {
   .cy-featured-content {
     width: 50%;
-    align-items: stretch;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
   }
 }
 .cy-featured-content-body {
@@ -1711,6 +1713,7 @@ a.cy-back:hover { color: var(--cy-silver); }
 .cy-featured-content-shot {
   display: block;
   flex: 0 0 auto;
+  align-self: center;
   width: clamp(10rem, 15vw, 12.5rem);
   border-radius: 0.75rem;
   overflow: hidden;
