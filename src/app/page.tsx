@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Icon, Meta, Schema } from "@once-ui-system/core";
+import { Icon, Meta } from "@once-ui-system/core";
 import {
   home,
   about,
@@ -11,6 +11,8 @@ import {
   recentPosts,
 } from "@/resources";
 import { getProjects, getBlogPosts } from "@/utils/utils";
+import { JsonLd } from "@/components";
+import { homeGraph } from "@/utils/structuredData";
 import {
   ContactCTA,
   Headshot,
@@ -54,18 +56,14 @@ export default function Home() {
     .filter((project): project is NonNullable<typeof project> => Boolean(project));
   return (
     <div className="cy-page">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={home.path}
-        title={home.title}
-        description={home.description}
-        image={home.image}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
+      <JsonLd
+        id="schema-home"
+        data={homeGraph({
+          path: home.path,
+          title: home.title,
+          description: home.description,
+          image: home.image,
+        })}
       />
 
       <section>

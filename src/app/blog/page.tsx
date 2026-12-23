@@ -1,6 +1,8 @@
-import { Meta, Schema } from "@once-ui-system/core";
-import { baseURL, about, blog, person } from "@/resources";
+import { Meta } from "@once-ui-system/core";
+import { baseURL, blog } from "@/resources";
 import { getBlogPosts } from "@/utils/utils";
+import { JsonLd } from "@/components";
+import { collectionGraph } from "@/utils/structuredData";
 import { ContactCTA, PostCard, SectionHeading, Stagger, StaggerItem } from "@/components/cyber";
 
 
@@ -20,18 +22,17 @@ export default function Blog() {
   const posts = getBlogPosts();
   return (
     <div className="cy-page">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={blog.path}
-        title={blog.title}
-        description={blog.description}
-        image="/images/og/home.png"
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
+      <JsonLd
+        id="schema-blog"
+        data={collectionGraph(
+          {
+            path: blog.path,
+            title: blog.title,
+            description: blog.description,
+            image: "/images/og/home.png",
+          },
+          "Blog",
+        )}
       />
       <section style={{ paddingTop: "1.5rem" }}>
         <SectionHeading as="h1" size="xl" kicker={blog.kicker} title={blog.heading} intro={blog.intro} />

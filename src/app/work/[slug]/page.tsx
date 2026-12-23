@@ -2,10 +2,11 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProjects } from "@/utils/utils";
 import { galleryShots } from "@/utils/shots";
-import { Icon, Meta, Schema } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
+import { Icon, Meta } from "@once-ui-system/core";
+import { baseURL, work } from "@/resources";
 import { iconLabels, type IconName } from "@/resources/icons";
-import { ScrollToHash, CustomMDX } from "@/components";
+import { ScrollToHash, CustomMDX, JsonLd } from "@/components";
+import { projectGraph } from "@/utils/structuredData";
 import {
   ContactCTA,
   ProjectSlider,
@@ -69,20 +70,16 @@ export default async function Project({
 
   return (
     <div className="cy-page">
-      <Schema
-        as="blogPosting"
-        baseURL={baseURL}
-        path={`${work.path}/${post.slug}`}
-        title={metadata.title}
-        description={metadata.summary}
-        datePublished={metadata.publishedAt}
-        dateModified={metadata.publishedAt}
-        image={metadata.image || metadata.images[0] || "/images/og/work.png"}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
+      <JsonLd
+        id={`schema-work-${post.slug}`}
+        data={projectGraph({
+          path: `${work.path}/${post.slug}`,
+          slugPath: `${work.path}/${post.slug}`,
+          title: metadata.title,
+          description: metadata.summary,
+          publishedAt: metadata.publishedAt,
+          image: metadata.image || metadata.images[0] || "/images/og/work.png",
+        })}
       />
       <article className="cy-project">
         <HeroSequence className="cy-project-head">

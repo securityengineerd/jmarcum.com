@@ -1,6 +1,8 @@
-import { Meta, Schema } from "@once-ui-system/core";
-import { baseURL, about, person, work } from "@/resources";
+import { Meta } from "@once-ui-system/core";
+import { baseURL, work } from "@/resources";
 import { getProjects } from "@/utils/utils";
+import { JsonLd } from "@/components";
+import { collectionGraph } from "@/utils/structuredData";
 import { ContactCTA, ProjectCard, SectionHeading, Stagger, StaggerItem } from "@/components/cyber";
 
 export async function generateMetadata() {
@@ -19,18 +21,14 @@ export default function Work() {
   const projects = getProjects();
   return (
     <div className="cy-page">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        path={work.path}
-        title={work.title}
-        description={work.description}
-        image="/images/og/work.png"
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
+      <JsonLd
+        id="schema-work"
+        data={collectionGraph({
+          path: work.path,
+          title: work.title,
+          description: work.description,
+          image: "/images/og/work.png",
+        })}
       />
       <section id="projects" style={{ paddingTop: "1.5rem" }}>
         <SectionHeading as="h1" size="xl" kicker={work.kicker} title={work.heading} intro={work.intro} />

@@ -1,10 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getBlogPosts } from "@/utils/utils";
-import { Icon, Meta, Schema } from "@once-ui-system/core";
-import { baseURL, about, blog, person } from "@/resources";
+import { Icon, Meta } from "@once-ui-system/core";
+import { baseURL, blog } from "@/resources";
 import { formatDate } from "@/utils/formatDate";
-import { ScrollToHash, CustomMDX } from "@/components";
+import { ScrollToHash, CustomMDX, JsonLd } from "@/components";
+import { blogPostingGraph } from "@/utils/structuredData";
 import { ContactCTA, HeroItem, HeroSequence, PostCard, Reveal, SectionHeading, Stagger, StaggerItem, TechIcons } from "@/components/cyber";
 import { Metadata } from "next";
 
@@ -42,7 +43,11 @@ export async function generateMetadata({
     path: `${blog.path}/${post.slug}`,
   });
   // Meta.generate writes a canonical only alongside language alternates.
-  return { ...metadata, alternates: { canonical: metadata.openGraph.url } };
+  return {
+    ...metadata,
+    alternates: { canonical: metadata.openGraph.url },
+    openGraph: { ...metadata.openGraph, type: "article", publishedTime: post.metadata.publishedAt },
+  };
 }
 
 export default async function BlogPost({
@@ -61,20 +66,17 @@ export default async function BlogPost({
 
   return (
     <div className="cy-page">
-      <Schema
-        as="blogPosting"
-        baseURL={baseURL}
-        path={`${blog.path}/${post.slug}`}
-        title={metadata.title}
-        description={metadata.summary}
-        datePublished={metadata.publishedAt}
-        dateModified={metadata.publishedAt}
-        image={metadata.image || "/images/og/home.png"}
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
+      <JsonLd
+        id={`schema-blog-${post.slug}`}
+        data={blogPostingGraph({
+          path: `${blog.path}/${post.slug}`,
+          slugPath: `${blog.path}/${post.slug}`,
+          title: metadata.title,
+          description: metadata.summary,
+          publishedAt: metadata.publishedAt,
+          image: metadata.image || "/images/og/home.png",
+          keywords: tag ? [tag] : undefined,
+        })}
       />
       <article className="cy-project">
         <HeroSequence className="cy-project-head">

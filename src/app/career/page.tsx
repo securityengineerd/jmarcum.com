@@ -1,5 +1,7 @@
-import { Icon, Meta, Schema } from "@once-ui-system/core";
+import { Icon, Meta } from "@once-ui-system/core";
 import { baseURL, about, person, social } from "@/resources";
+import { JsonLd } from "@/components";
+import { profileGraph } from "@/utils/structuredData";
 import { EmailTrigger } from "@/components/contact/ContactModal";
 import {
   ContactCTA,
@@ -38,18 +40,14 @@ export default function About() {
 
   return (
     <div className="cy-page">
-      <Schema
-        as="webPage"
-        baseURL={baseURL}
-        title={about.title}
-        description={about.description}
-        path={about.path}
-        image="/images/og/about.png"
-        author={{
-          name: person.name,
-          url: `${baseURL}${about.path}`,
-          image: `${baseURL}${person.avatar}`,
-        }}
+      <JsonLd
+        id="schema-career"
+        data={profileGraph({
+          path: about.path,
+          title: about.title,
+          description: about.description,
+          image: "/images/og/about.png",
+        })}
       />
       <div className="cy-about">
         {/* Left rail (Magic Portfolio layout): portrait, location, contents. */}
