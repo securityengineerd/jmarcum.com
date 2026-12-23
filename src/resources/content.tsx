@@ -521,6 +521,9 @@ const featuredContent = {
   url: "https://snappro.app",
   trail: "Give it a try!",
   cta: "Visit SnapPro",
+  image: "/images/featured/snappro.png",
+  imageAlt:
+    "SnapPro.app homepage: the SnapPro logo above the form for entering sensitive details, choosing an expiration and attaching files",
 };
 
 /** Homepage "Recent Posts" section: a preview of the newest blog posts. */
