@@ -512,14 +512,13 @@ const blog: Blog = {
 
 /**
  * Homepage "Featured Content" section: an announcement card for something
- * newly launched. The URL is shown as a link and repeated by the button.
+ * newly launched. The screenshot and the button link to the URL.
  */
 const featuredContent = {
   kicker: "Now live",
   title: "Featured Content",
-  lead: "SnapPro has gone live at",
+  headline: "SnapPro now available to the public!",
   url: "https://snappro.app",
-  trail: "Give it a try!",
   cta: "Try SnapPro.app",
   image: "/images/featured/snappro.png",
   imageAlt:

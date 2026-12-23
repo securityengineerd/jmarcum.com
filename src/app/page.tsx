@@ -144,18 +144,7 @@ export default function Home() {
           title={featuredContent.title}
         />
         <Reveal className="cy-featured-content cy-story-card cy-story-card-image">
-          <p className="cy-featured-content-text">
-            {featuredContent.lead}{" "}
-            <a
-              href={featuredContent.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="cy-featured-content-link"
-            >
-              {featuredContent.url}
-            </a>
-            . {featuredContent.trail}
-          </p>
+          <p className="cy-featured-content-text">{featuredContent.headline}</p>
           <a
             href={featuredContent.url}
             target="_blank"
