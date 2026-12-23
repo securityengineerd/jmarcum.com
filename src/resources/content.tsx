@@ -105,7 +105,8 @@ const home: Home = {
     { name: "Kubernetes", icon: "kubernetes" },
     { name: "Terraform", icon: "terraform" },
     { name: "Palo Alto Networks", icon: "paloalto" },
-    { name: "Panorama", icon: "paloalto" },
+    { name: "Zabbix", icon: "zabbix" },
+    { name: "SolarWinds", icon: "solarwinds" },
   ],
   /**
    * Stats (same figures and reasoning as the cyber portfolio):

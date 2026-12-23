@@ -79,6 +79,7 @@ import {
   TbCertificate,
   TbBrain,
   TbChartLine,
+  TbSun,
   TbFingerprint,
   TbKey,
   TbTerminal2,
@@ -164,6 +165,7 @@ export const iconLibrary = {
   prometheus: SiPrometheus,
   grafana: SiGrafana,
   zabbix: TbChartLine, // no Zabbix brand icon in react-icons; generic chart
+  solarwinds: TbSun, // no SolarWinds brand icon in react-icons; generic sun
   postgres: SiPostgresql,
   redis: SiRedis,
   mongodb: SiMongodb,
