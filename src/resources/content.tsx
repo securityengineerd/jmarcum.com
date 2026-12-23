@@ -69,7 +69,7 @@ const home: Home = {
   title: `${person.name} — ${person.role}`,
   description:
     "Security engineer with 10+ years in security engineering and architecture. Security tools, projects and work history.",
-  eyebrow: "Cybersecurity portfolio",
+  eyebrow: "Portfolio of Joshua Marcum",
   headlineLines: ["Security engineer", "Security architect"],
   quotes: [
     "Security isn't a product you buy; it's a system you build and keep tuning.",
