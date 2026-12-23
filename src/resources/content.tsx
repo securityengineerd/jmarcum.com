@@ -423,6 +423,11 @@ const about: About = {
         tags: [
           { name: "Okta", icon: "okta" },
           { name: "Microsoft Entra ID", icon: "microsoft" },
+          { name: "App Registrations", icon: "microsoft" },
+          { name: "SSO", icon: "shield" },
+          { name: "OIDC", icon: "openid" },
+          { name: "SAML", icon: "certificate" },
+          { name: "OAuth", icon: "oauth" },
           { name: "FIDO2 / Windows Hello for Business", icon: "fingerprint" },
           { name: "TOTP / MFA", icon: "key" },
           { name: "Secure Boot", icon: "lock" },

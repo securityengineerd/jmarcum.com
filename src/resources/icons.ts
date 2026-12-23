@@ -91,6 +91,7 @@ import {
   TbLock,
   TbBolt,
   TbServer,
+  TbBrandOauth,
 } from "react-icons/tb";
 
 import { VscAzure } from "react-icons/vsc";
@@ -189,6 +190,7 @@ export const iconLibrary = {
   tomcat: SiApachetomcat,
   apache: SiApache,
   openid: SiOpenid,
+  oauth: TbBrandOauth,
   vmware: SiVmware,
   express: SiExpress,
   sqlite: SiSqlite,
