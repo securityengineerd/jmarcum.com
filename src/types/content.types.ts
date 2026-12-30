@@ -266,6 +266,18 @@ export interface Work extends BasePageConfig {
 }
 
 /**
+ * Services page configuration.
+ */
+export interface Services extends BasePageConfig {
+  /** Small uppercase line above the page heading */
+  kicker: string;
+  /** Page heading */
+  heading: string;
+  /** Service cards, in display order */
+  items: Array<{ title: string; body: string }>;
+}
+
+/**
  * Gallery page configuration.
  * @description Configuration for the Gallery page, including metadata, navigation label, and image list.
  */

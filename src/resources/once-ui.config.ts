@@ -22,6 +22,7 @@ const routes: RoutesConfig = {
   // instead of the 404 guard; excluded from the sitemap.
   "/about": true,
   "/work": true,
+  "/services": true,
   "/blog": true,
   // Gallery pages were removed for this build (no photos yet).
   // To bring it back, restore src/app/gallery from upstream magic-portfolio

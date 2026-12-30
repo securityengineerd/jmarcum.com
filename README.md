@@ -31,7 +31,7 @@ Requires Node.js 20.9+ (22 recommended; pinned in `.node-version`).
 
 | What | File |
 |---|---|
-| Name, email, social links, hero, stats, About text, work history, education, skills, contact block | `src/resources/content.tsx` |
+| Name, email, social links, hero, stats, About text, work history, education, skills, services, contact block | `src/resources/content.tsx` |
 | Projects (one MDX file each; `order`, `status`, `features`, `stack`, `shots` in front-matter) | `src/app/work/projects/*.mdx` |
 | Routes, fonts, Once UI theme (custom neutral/brand), `baseURL` | `src/resources/once-ui.config.ts` |
 | Design tokens (cyber palette mapped onto Once UI scales), grain, metal text, glass | `src/resources/custom.css` |

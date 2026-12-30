@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 
-import { routes, person, about, blog, work, gallery, home } from "@/resources";
+import { routes, person, about, blog, work, services, gallery, home } from "@/resources";
 import { PillButton } from "./cyber/motion";
 import styles from "./Header.module.scss";
 
@@ -17,6 +17,7 @@ const navItems: { href: keyof typeof routes; label: string }[] = [
   { href: "/", label: "Home" },
   { href: "/career", label: about.label },
   { href: "/work", label: work.label },
+  { href: "/services", label: services.label },
   { href: "/blog", label: blog.label },
   { href: "/gallery", label: gallery.label },
 ];

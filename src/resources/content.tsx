@@ -16,7 +16,7 @@
  *  Projects live in src/app/work/projects/*.mdx (one file per project).
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import { About, Blog, Gallery, Home, Person, Social, Work } from "@/types";
+import { About, Blog, Gallery, Home, Person, Services, Social, Work } from "@/types";
 
 /** Visible placeholder for content that still needs Joshua's input. */
 const Todo = ({ children }: { children: React.ReactNode }) => (
@@ -555,12 +555,14 @@ const gallery: Gallery = {
   images: [],
 };
 
-/** Closing call-to-action shown on Home, Projects and About. */
-const contact = {
-  kicker: "Contact",
-  headline: "Custom cyber-security solutions and tools for businesses of any size.",
-  pointsLabel: "Services",
-  points: [
+const services: Services = {
+  path: "/services",
+  label: "Services",
+  title: `Services – ${person.name}`,
+  description: `Cyber-security services from ${person.name}: SOC implementation, vulnerability management, AI, cloud hardening and Zero Trust Network Access.`,
+  kicker: "Services",
+  heading: "Custom cyber-security solutions and tools for businesses of any size.",
+  items: [
     {
       title: "SOC Implementation",
       body: "I build security operations from the ground up: monitoring, detection, standard operating procedures, ticketing, and vulnerability remediation. At Isagenix, I did exactly that in under a year, bringing security in-house from an MSSP. We were able to reduce expenses by $21K a month while upgrading our toolstack.",
@@ -579,9 +581,15 @@ const contact = {
     },
     {
       title: "Zero Trust Network Access",
-      body: "Improve your organization's security posture while redicomg VPN dependencies leveraging Cloudflare ZTNA.",
+      body: "Improve your organization's security posture while reducing VPN dependencies leveraging Cloudflare ZTNA.",
     },
   ],
+};
+
+/** Closing call-to-action shown at the bottom of each page. */
+const contact = {
+  kicker: "Contact",
+  headline: services.heading,
   body: "Let me show you how I can build an effective, efficient security solution that doesn't break the budget.",
 };
 
@@ -593,6 +601,7 @@ export {
   blog,
   work,
   gallery,
+  services,
   contact,
   featuredContent,
   recentPosts,

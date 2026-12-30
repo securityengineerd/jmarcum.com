@@ -32,6 +32,7 @@ const pages = [
   { name: "home", path: "/" },
   { name: "about", path: "/about/" },
   { name: "work", path: "/work/" },
+  { name: "services", path: "/services/" },
   ...slugs.map((s) => ({ name: `work-${s}`, path: `/work/${s}/` })),
   // Cloudflare Pages serves out/404.html for unknown paths; load it directly.
   { name: "404", path: "/404.html" },

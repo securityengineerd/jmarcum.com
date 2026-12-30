@@ -1,34 +1,42 @@
 import { Icon } from "@once-ui-system/core";
-import { contact, home, person, social } from "@/resources";
+import { contact, home, person, routes, services, social } from "@/resources";
 import { EmailTrigger } from "@/components/contact/ContactModal";
 import { PillButton, Reveal } from "./motion";
 
-export function ContactCTA() {
+/**
+ * Contact panel. By default it is the compact closing call-to-action with a
+ * link to /services. With `withServices` it is the main content of /services:
+ * the headline becomes the page h1 and the service cards are shown.
+ */
+export function ContactCTA({ withServices = false }: { withServices?: boolean }) {
   const linkedin = social.find((s) => s.name === "LinkedIn")?.link;
   const talkHref = home.availability.booking?.href ?? "#contact";
+  const Heading = withServices ? "h1" : "h2";
   return (
     <Reveal className="cy-contact metal-panel" id="contact">
       <div className="cy-contact-inner">
-        <p className="section-kicker">{contact.kicker}</p>
-        <h2 className="font-display metal-text cy-contact-title cy-contact-title-sentence">
-          {contact.headline}
-        </h2>
-        {contact.points?.length && contact.pointsLabel ? (
-          <p className="section-kicker cy-contact-points-label">{contact.pointsLabel}</p>
-        ) : null}
-        {contact.points?.length ? (
+        <p className="section-kicker">{withServices ? services.kicker : contact.kicker}</p>
+        <Heading className="font-display metal-text cy-contact-title cy-contact-title-sentence">
+          {withServices ? services.heading : contact.headline}
+        </Heading>
+        {withServices && services.items.length > 0 && (
           <div className="cy-contact-points">
-            {contact.points.map((point) => (
-              <article key={point.title} className="cy-contact-point">
-                <h3 className="cy-contact-point-title">{point.title}</h3>
-                <p>{point.body}</p>
+            {services.items.map((item) => (
+              <article key={item.title} className="cy-contact-point">
+                <h2 className="cy-contact-point-title">{item.title}</h2>
+                <p>{item.body}</p>
               </article>
             ))}
           </div>
-        ) : null}
+        )}
         {contact.body && <p className="cy-contact-body">{contact.body}</p>}
         <div className="cy-actions">
           <PillButton href={talkHref} calPopup>Let’s talk</PillButton>
+          {!withServices && routes["/services"] && (
+            <PillButton href={services.path} variant="ghost">
+              View services
+            </PillButton>
+          )}
           {linkedin && (
             <PillButton href={linkedin} variant="ghost">
               LinkedIn
