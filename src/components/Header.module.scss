@@ -1,64 +1,54 @@
 @use "./breakpoints.scss" as breakpoints;
 
-// Fixed top bar. Height is mirrored by .header-spacer in custom.css.
+// Fixed full-width bar. Height is mirrored by .header-spacer in custom.css.
+// Layout follows navbar10: brand | centered links | CTA, collapsing at 1024px.
+$bar-height: 5rem;
+
 .bar {
   position: fixed;
   inset: 0 0 auto 0;
-  z-index: 40;
+  z-index: 50;
   padding-top: env(safe-area-inset-top, 0px);
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+  background: var(--cy-bg);
+  border-bottom: 1px solid var(--cy-line);
 }
 
-.scrolled {
-  background: rgba(16, 16, 18, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
+.barOpen {
+  background: var(--cy-bg-card);
+  border-bottom-color: transparent;
 }
 
 .inner {
-  max-width: 72rem;
-  height: 4.25rem;
-  margin: 0 auto;
-  padding: 0 2rem;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 80rem;
+  height: $bar-height;
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
 a.brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  text-decoration: none;
   min-width: 0;
-  flex: 1 1 0;
+  text-decoration: none;
+  color: var(--cy-silver);
 }
 
-.monogram {
-  display: inline-grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--cy-silver);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  flex-shrink: 0;
+.brandMark {
+  display: block;
+  height: 2.35rem;
+  width: auto;
+  max-width: min(14.5rem, 42vw);
+  object-fit: contain;
+  object-position: left center;
 }
 
-.brandName {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--cy-silver);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.desktopNav {
+  display: none;
 }
 
 .links {
@@ -67,108 +57,525 @@ a.brand {
   padding: 0;
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0.15rem;
+}
+
+.links:hover a.link:not(:hover):not(.pill) {
+  opacity: 0.5;
 }
 
 a.link {
-  position: relative;
-  display: inline-block;
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--cy-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--cy-radius, 0.375rem);
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--cy-silver) 62%, transparent);
   text-decoration: none;
-  transition: color 160ms ease;
+  transition: color 160ms ease, opacity 200ms ease, background-color 160ms ease;
+
+  &:hover {
+    color: var(--cy-silver);
+    background: rgba(255, 255, 255, 0.04);
+  }
+}
+
+a.trigger {
+  border-radius: 999px;
+}
+
+a.pill,
+a.pill:hover {
+  color: #111111;
+  background: #ececec;
+  opacity: 1;
+}
+
+a.active {
+  color: var(--cy-accent);
 
   &:hover {
     color: var(--cy-accent);
   }
 }
 
-a.active {
-  color: var(--cy-silver);
+a.pill.active,
+a.pill.active:hover {
+  color: #111111;
+}
 
-  &:hover {
-    color: var(--cy-silver);
+.chevron {
+  width: 0.85rem;
+  height: 0.85rem;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.panel {
+  display: none;
+}
+
+.panelClip {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.panelInner {
+  display: grid;
+  grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr) minmax(13rem, 16rem);
+  gap: 0 2.25rem;
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.6rem 2rem 1.75rem;
+  opacity: 0;
+  transform: translateY(-0.45rem);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.panelLead,
+.panelAside {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.panelLead {
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-right: 0.5rem;
+}
+
+.panelAside {
+  padding-left: 2.25rem;
+  border-left: 1px solid var(--cy-line);
+}
+
+.panelKicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cy-dim);
+}
+
+.panelDesc {
+  margin: 0.75rem 0 0;
+  color: var(--cy-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.panelAction,
+a.panelLink {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--cy-silver);
+  font-size: 0.92rem;
+  line-height: 1.35;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--cy-accent);
   }
 }
 
-.indicator {
-  position: absolute;
-  inset: 0;
+.panelAction {
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--cy-line);
+}
+
+.panelLead {
+  padding-bottom: 0;
+}
+
+.menuArrow {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--cy-silver);
+  color: var(--cy-bg);
+
+  svg {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
 }
 
-.linkText {
-  position: relative;
-}
-
-.cta {
-  flex: 1 1 0;
+.panelMain {
   display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--cy-line);
+}
+
+.panelGrid,
+.panelList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.panelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 0.35rem 1.25rem;
+}
+
+a.panelService {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-height: 2.6rem;
+  padding: 0.35rem 0;
+  color: var(--cy-silver);
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--cy-accent);
+  }
+}
+
+.panelServiceIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+  color: var(--cy-muted);
+  font-size: 1.15rem;
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+a.panelService:hover .panelServiceIcon,
+a.panelService:focus-visible .panelServiceIcon {
+  color: var(--cy-accent);
+}
+
+a.panelLink {
+  padding: 0.42rem 0;
+}
+
+.panelAsideFoot {
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+.panelHighlight {
+  margin: 0.45rem 0 0.9rem;
+  color: var(--cy-silver);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 0.35rem;
 }
 
-.talk {
-  padding: 0.5rem 1rem;
-  font-size: 0.8rem;
+a.talk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-@media (max-width: breakpoints.$m) {
-  .brandName {
+.talkIcon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+a.talkDesktop {
+  display: none;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--cy-radius, 0.375rem);
+  color: var(--cy-silver);
+  transition: color 160ms ease, background-color 160ms ease;
+
+  &:hover {
+    color: var(--cy-accent);
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+a.talkPanel {
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--cy-radius, 0.375rem);
+  color: var(--cy-silver);
+  background: rgba(255, 255, 255, 0.05);
+
+  &:hover {
+    color: var(--cy-accent);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.menuToggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cy-radius, 0.375rem);
+  background: transparent;
+  color: var(--cy-silver);
+  cursor: pointer;
+
+  svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--cy-accent);
+  }
+}
+
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(#{$bar-height} + env(safe-area-inset-top, 0px));
+  background: var(--cy-bg);
+  opacity: 0;
+  transform: translateY(-0.5rem);
+  pointer-events: none;
+  transition: opacity 0.28s var(--cy-ease), transform 0.28s var(--cy-ease);
+}
+
+.sheetOpen {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sheetInner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1.5rem 1.5rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+.mobileLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobileRow {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mobileRow a.mobileLink {
+  flex: 1;
+}
+
+.mobileExpand {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--cy-radius, 0.375rem);
+  background: transparent;
+  color: var(--cy-silver);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--cy-accent);
+    background: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.mobileChevron {
+  width: 1.1rem;
+  height: 1.1rem;
+  transition: transform 160ms ease;
+}
+
+.mobileChevronOpen {
+  transform: rotate(180deg);
+}
+
+.mobileChildren {
+  list-style: none;
+  margin: 0 0 0.35rem;
+  padding: 0 0 0.35rem 0.85rem;
+}
+
+a.mobileChild {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0;
+  font-size: 0.95rem;
+  color: var(--cy-muted);
+  text-decoration: none;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    color: var(--cy-accent);
+  }
+}
+
+a.mobileLink {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.35rem 0;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--cy-silver);
+  text-decoration: none;
+  border-radius: var(--cy-radius, 0.375rem);
+
+  &:hover {
+    color: var(--cy-accent);
+  }
+}
+
+a.talkMobile {
+  justify-content: center;
+  width: 100%;
+  margin-top: auto;
+  padding: 0.8rem 1.1rem;
+  border-radius: var(--cy-radius, 0.375rem);
+  background: #ececec;
+  color: #111111;
+
+  &:hover {
+    background: #ffffff;
+    color: #111111;
+  }
+}
+
+@media (min-width: 1025px) {
+  .inner {
+    grid-template-columns: 1fr auto 1fr;
+    padding: 0 2rem;
+  }
+
+  .desktopNav {
+    display: flex;
+    justify-content: center;
+  }
+
+  a.talkDesktop {
+    display: inline-flex;
+  }
+
+  .menuToggle,
+  .sheet {
     display: none;
+  }
+
+  .panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--cy-bg-card);
+    border-bottom: 1px solid transparent;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      grid-template-rows 280ms ease,
+      visibility 280ms ease,
+      border-color 280ms ease;
+  }
+
+  .panelOpen {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    pointer-events: auto;
+    border-bottom-color: var(--cy-line-strong);
+
+    .panelInner {
+      opacity: 1;
+      transform: none;
+    }
   }
 }
 
 @media (max-width: breakpoints.$s) {
+  .brandMark {
+    height: 1.95rem;
+    max-width: min(12.25rem, 62vw);
+  }
+
   .inner {
     padding: 0 1rem;
-    height: 4rem;
   }
-  a.link {
-    padding: 0.45rem 0.6rem;
-    font-size: 0.68rem;
-    letter-spacing: 0.1em;
-  }
-  .cta {
-    display: none;
-  }
-  .brand {
-    flex: 0 0 auto;
+
+  .sheetInner {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }
 
-/* Five nav items (Home, Career, Projects, Services, Blog) need tighter spacing on phones. */
-@media (max-width: 480px) {
-  .inner {
-    padding: 0 0.75rem;
-    gap: 0.4rem;
-  }
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panelInner,
+  .chevron,
+  .mobileChevron,
   a.link {
-    padding: 0.5rem 0.42rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.05em;
-  }
-  .links {
-    gap: 0;
-  }
-}
-
-@media (max-width: 359px) {
-  .inner {
-    padding: 0 0.5rem;
-  }
-  a.link {
-    padding: 0.5rem 0.32rem;
-    font-size: 0.66rem;
-    letter-spacing: 0.02em;
-  }
-  .monogram {
-    width: 2rem;
-    height: 2rem;
+    transition: none;
   }
 }
